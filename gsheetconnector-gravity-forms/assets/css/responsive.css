@@ -143,6 +143,33 @@
   }
  /***End Dashboard Section***/
 }
+
+/**Start Form chart-graph Section**/
+@media (max-width: 1024px) {
+  /* minmax(0, 1fr): a plain 1fr can't shrink below its content (e.g. the Date Wise row). */
+  .gsgf-free .gsc-dashboard .gfgs-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Grid items default to min-width:auto, so a Chart.js canvas that was sized
+     at a wider viewport keeps the card wide and it overflows its parent.
+     min-width:0 lets the card (and the canvas wrapper) shrink with the track. */
+  .gsgf-free .gsc-dashboard .gfgs-chart-card,
+  .gsgf-free .gsc-dashboard .gfgs-chart-canvas-wrap {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-canvas-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-canvas-wrap canvas {
+    max-width: 100% !important;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 992px) {
   /***Start Extra CSS***/
   .gsgf-free [data-tooltip-length="medium"]:after {
@@ -397,4 +424,60 @@
   grid-template-columns: repeat(1, minmax(0, 1fr));
   }
   /**End Dashboard Section**/
+   .gsgf-free .gsc-dashboard .gfgs-chart-card-head > .weekly {
+    width: 100%;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-card-head > .weekly #gfgs-chart-period {
+    width: 100%;
+    max-width: 100%;
+  }
+  .gsgf-free #gfgs-chart-period-custom {
+    width: 100%;
+  }
+  .gsgf-free #gfgs-chart-period-custom .gsc-input-code {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .gsgf-free #gfgs-chart-period-custom #gfgs-chart-period-apply {
+    flex: 0 0 auto;
+  }
+  .gsgf-free .weekly .loading {
+    left: auto;
+    right: 8px;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-type-switcher {
+    flex-wrap: wrap;
+  }
+  /* Entries dashboard: tighter spacing so the stat cards and charts fit phones */
+  .gsgf-free .gsc-dashboard .gfgs-stat-grid,
+  .gsgf-free .gsc-dashboard .gfgs-chart-grid {
+    gap: 12px;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-card {
+    padding: 15px !important;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-card-head {
+    margin-bottom: 12px;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-card-pie canvas {
+    max-height: 200px;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-view-all-entries {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 480px) {
+  .gsgf-free .gsc-dashboard .gfgs-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gsgf-free .gsc-dashboard .gfgs-filter-form {
+    flex-wrap: wrap;
+  }
+  .gsgf-free .gsc-dashboard .gfgs-chart-card .para-heading {
+    font-size: 14px;
+  }
 }

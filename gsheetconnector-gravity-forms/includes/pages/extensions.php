@@ -388,14 +388,14 @@ if (!defined('ABSPATH')) {
                     'easy-digital-downloads/easy-digital-downloads.php' => [
                         'connector' => 'gsheetconnector-easy-digital-downloads/gsheetconnector-easy-digital-downloads.php',
                         'connector-pro' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
-                        'name' => __('Easy Digital Downloads Google Sheet Connector', 'gsheetconnector-for-fluentform-pro'),
+                        'name' => __('Easy Digital Downloads Google Sheet Connector', 'gsheetconnector-gravity-forms'),
                         'link' => 'https://www.gsheetconnector.com/easy-digital-downloads-google-sheet-connector-pro',
                         'img' => esc_url(GRAVITY_GOOGLESHEET_URL) . '/assets/image/pro-edd-gsc.webp',
-                        'text' => __('Automatically send Easy Digital Downloads (EDD) order details to Google Sheets. Track digital product sales, monitor transactions, and manage customer data effortlessly with real-time spreadsheet integration.', 'gsheetconnector-for-fluentform-pro'),
+                        'text' => __('Automatically send Easy Digital Downloads (EDD) order details to Google Sheets. Track digital product sales, monitor transactions, and manage customer data effortlessly with real-time spreadsheet integration.', 'gsheetconnector-gravity-forms'),
                         'pro_plugin_active' => 'gsheetconnector-easy-digital-downloads-pro/gsheetconnector-easy-digital-downloads-pro.php',
                         'url' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
-                        'button' => __('Install', 'gsheetconnector-for-fluentform-pro'),
-                        'badge' => __('PRO', 'gsheetconnector-for-fluentform-pro'),
+                        'button' => __('Install', 'gsheetconnector-gravity-forms'),
+                        'badge' => __('PRO', 'gsheetconnector-gravity-forms'),
                         'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-easy-digital-downloads/',
                         'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-easy-digital-downloads.zip',
                         'buyLink' => 'https://www.gsheetconnector.com/edd-google-sheet-connector-pro',
@@ -404,6 +404,25 @@ if (!defined('ABSPATH')) {
                         'docs' => 'https://www.gsheetconnector.com/docs/edd-gsheetconnector',
                         'demo' => 'https://demo.gsheetconnector.com/easydigitaldownloads-google-sheet-connector-pro'
                     ],
+                    'jetformbuilder/jet-form-builder.php' => [
+                        'connector' => 'gsheetconnector-for-jetform/gsheetconnector-for-jetform.php',
+                        'connector-pro' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                        'name' => __('Jetform Google Sheet Connector', 'gsheetconnector-gravity-forms'),
+                        'link' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                        'img' => esc_url(GRAVITY_GOOGLESHEET_URL) . '/assets/image/gsc-pro-jet-form-f.webp',
+                        'text' => __('Automatically send JetFormBuilder form submissions to Google Sheets. Sync form entries, manage submitted data, and organize your form responses with smooth Google Sheets integration.', 'gsheetconnector-gravity-forms'),
+                        'pro_plugin_active' => 'gsheetconnector-for-jetform-pro/gsheetconnector-for-jetform-pro.php',
+                        'url' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                        'button' => __('Install', 'gsheetconnector-gravity-forms'),
+                        'badge' => __('PRO', 'gsheetconnector-gravity-forms'),
+                        'freeLink' => 'https://wordpress.org/plugins/gsheetconnector-for-jetform/',
+                        'downloadLink' => 'https://downloads.wordpress.org/plugin/gsheetconnector-for-jetform.zip',
+                        'buyLink' => 'https://www.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro',
+                        'mainPlugin' => 'jetformbuilder/jet-form-builder.php',
+                        'theme' => 'jetformbuilder',
+                        'docs' => 'https://www.gsheetconnector.com/docs/jetformbuilder-google-sheet-connector',
+                        'demo' => 'https://demo.gsheetconnector.com/jetformbuilder-google-sheet-connector-pro/'
+                    ]
 
                 ];
                 ?>
@@ -534,9 +553,7 @@ if (!defined('ABSPATH')) {
                                                 <img src="<?php echo esc_url($details['img']); ?>"
                                                     alt="<?php echo esc_attr($details['name']); ?>"
                                                     class="gsc-ext-icon">
-
                                             </a>
-
                                             <div class="plugin-free gsc-ext-badge free-green">
                                                 <?php esc_html_e('Free', 'gsheetconnector-gravity-forms'); ?>
                                             </div>
@@ -550,9 +567,7 @@ if (!defined('ABSPATH')) {
                                             <a href="<?php echo esc_url($details['buyLink']); ?>"
                                                 target="_blank"
                                                 class="addon-link">
-
                                                 <?php echo esc_html($details['name']); ?>
-
                                             </a>
 
                                         </div>
@@ -608,7 +623,7 @@ if (!defined('ABSPATH')) {
                 </div>
                 <div class="gsheetconnector-addons-list gsc-ext-grid">
 
-                    <?php foreach ($plugins as $plugin => $data):
+                    <?php foreach ($plugins as $plugin => $data):// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
                         // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
                         $is_main_active = false;
                         // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound    

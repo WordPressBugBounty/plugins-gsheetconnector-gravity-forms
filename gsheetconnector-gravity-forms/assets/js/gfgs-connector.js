@@ -1125,7 +1125,7 @@ jQuery(document).ready(function ($) {
   /** For JQuery for snooze notification */
   jQuery(document).on(
     "click",
-    ".gscgfp-review-btn-later, .gscgff-Showpro-btn-later, .gscgfp-addons-btn-later",
+    ".gscgff-review-btn-later, .gscgff-Showpro-btn-later, .gscgff-addons-btn-later",
     function () {
       var key = jQuery(this).data("key");
       var currentSlide = jQuery(this).closest(".notification-gscgff-slide");
@@ -1282,53 +1282,6 @@ jQuery(document).ready(function ($) {
   });
 });
 
-jQuery(document).ready(function ($) {
-  function gscgffLoadFeedPage(page) {
-    var data = {
-      action: "gscgff_paginate_feed_list",
-      paged: page,
-      security: $("#gscgff-ajax-nonce-pagination").val(),
-    };
-
-    $("#gscgff-feed-table-body").html(
-      '<tr class="gscgff-feed-loading-row">' +
-        '<td colspan="3">' +
-        '<span class="gscgff-loader"></span>' +
-        '<span class="gscgff-loader-text">Loading feeds...</span>' +
-        "</td>" +
-        "</tr>",
-    );
-
-    if ($("#gscgff-ajax-nonce-pagination").val()) {
-      $.post(ajaxurl, data, function (res) {
-        if (res.success) {
-          $("#gscgff-feed-table-body").html(res.data.rows_html);
-          $("#gscgff-pagination-wrap").html(res.data.pagination_html);
-          $("#gscgff-feed-table").attr("data-page", page);
-
-          // Hide the table header when no feed is connected (empty state).
-          var dividbNoFeeds =
-            $("#gscgff-feed-table-body").find(".gscgff-feed-empty").length > 0;
-          $("#gscgff-feed-table thead").toggle(!dividbNoFeeds);
-        } else {
-          $("#gscgff-feed-table-body").html(
-            "<tr><td colspan='3'>" +
-              (res.data && res.data.error
-                ? res.data.error
-                : "Error loading feeds") +
-              "</td></tr>",
-          );
-        }
-      });
-    }
-  }
-  gscgffLoadFeedPage(1);
-  $(document).on("click", ".gscgff-page-link", function () {
-    var page = $(this).data("page");
-    gscgffLoadFeedPage(page);
-  });
-});
-
 /** Jquery for select auth method */
 document.addEventListener("DOMContentLoaded", function () {
   document
@@ -1472,4 +1425,282 @@ jQuery(document).on("click", ".gscgff-clear-logs-btn", function (e) {
       $loader.removeClass("loading"); // runs on success and on failure
     },
   });
+});
+
+
+jQuery(function ($) {
+  "use strict";
+
+  /**
+   * Wires up one notice block (editor, live preview, enable toggle) so
+   * Privacy Policy and GDPR behave identically.
+   *
+   * The live preview target is the notice markup rendered inside the
+   * "Form Preview" embed by gscgff_append_frontend_privacy_notice()
+   * (identified by cssClass). That embed's HTML is swapped wholesale when the
+   * previewed form changes, so the node is looked up fresh on every edit (and
+   * created on the fly if the notice isn't enabled/saved yet).
+   */
+  function initNoticeBlock(prefix, editorId, cssClass) {
+    var $editorTextarea = $("#" + editorId);
+    var $enable = $("#" + prefix + "_enable");
+    if (!$editorTextarea.length) {
+      return null;
+    }
+
+    function getPreviewNode() {
+      if (!cssClass) {
+        return $();
+      }
+      var $wrap = $("#gscgff_form_preview");
+      var $node = $wrap.find("." + cssClass);
+      if (!$node.length && $wrap.length) {
+        $node = $('<div class="' + cssClass + '"></div>').appendTo($wrap);
+      }
+      return $node;
+    }
+
+    // The Visual tab is TinyMCE; the Code tab edits the textarea directly.
+    // Read from whichever is currently active.
+    function getContent() {
+      if (typeof tinymce !== "undefined") {
+        var ed = tinymce.get(editorId);
+        if (ed && !ed.isHidden()) {
+          return ed.getContent();
+        }
+      }
+      return $editorTextarea.val();
+    }
+
+    function applyText() {
+      getPreviewNode().html(getContent());
+    }
+
+    function applyEnabled() {
+      var isOn = !$enable.length || $enable.is(":checked");
+      getPreviewNode().toggle(isOn);
+    }
+
+    // applyAll() runs on setup and after every preview reload. Only
+    // visibility is synced there: the server-rendered text is already
+    // correct, and re-reading a TinyMCE editor that has just been
+    // (re)initialized often returns an empty string.
+    function applyAll() {
+      applyEnabled();
+    }
+
+    $editorTextarea.on("input", applyText);
+    $(document).on("tinymce-editor-init", function (e, editor) {
+      if (editor.id === editorId) {
+        editor.on("input change keyup SetContent Undo Redo", applyText);
+      }
+    });
+
+    $enable.on("change", applyEnabled);
+
+    applyAll();
+
+    return {
+      editorId: editorId,
+      enable: $enable,
+      applyAll: applyAll,
+      getContent: getContent,
+    };
+  }
+
+  // The notices are rendered right after the form; keep them outside any
+  // scrolling container so they are always fully visible in the preview.
+  function moveNoticesOutOfPreviewScroll() {
+    var $wrap = $("#gscgff_form_preview");
+    if (!$wrap.length) {
+      return;
+    }
+    $wrap
+      .find(".gscgff-frontend-gdpr-notice, .gscgff-frontend-privacy-notice")
+      .appendTo($wrap);
+  }
+
+  function syncSectionVisibility() {
+    var gdprOn = $("#gscgff_gdpr_enable").is(":checked");
+    var privacyOn = $("#gscgff_privacy_enable").is(":checked");
+    var brandingOn = $("#gscgff_branding_enable").is(":checked");
+
+    $(".gdpr-section").toggleClass("d-none", !gdprOn);
+    $(".gdpr-privacy-section").toggleClass("d-none", !privacyOn);
+    $(".gsc-branding-section").toggleClass("d-none", !brandingOn);
+  }
+
+  // A TinyMCE editor that initializes while its container is display:none
+  // never renders its iframe correctly -- getContent() keeps returning an
+  // empty string, so Save would store empty text. Re-create the editor once
+  // its section becomes visible.
+  function refreshHiddenEditor(editorId) {
+    if (typeof tinymce === "undefined" || !editorId) {
+      return;
+    }
+    var editor = tinymce.get(editorId);
+    if (!editor || !editor.initialized) {
+      return;
+    }
+    tinymce.execCommand("mceRemoveEditor", false, editorId);
+    tinymce.execCommand("mceAddEditor", false, editorId);
+  }
+
+  $("#gscgff_gdpr_enable").on("change", function () {
+    syncSectionVisibility();
+    if ($(this).is(":checked")) {
+      refreshHiddenEditor("gscgfpgdprtext");
+    }
+  });
+
+  $("#gscgff_privacy_enable").on("change", function () {
+    syncSectionVisibility();
+    if ($(this).is(":checked")) {
+      refreshHiddenEditor("gscgfpprivacytext");
+    }
+  });
+
+  $("#gscgff_branding_enable").on("change", syncSectionVisibility);
+
+  syncSectionVisibility();
+
+  // The Privacy Policy notice is intentionally not live-previewed: on the
+  // real front end it only appears on the designated Privacy Policy page.
+  var privacyBlock = initNoticeBlock("gscgff_privacy", "gscgfpprivacytext");
+  var gdprBlock = initNoticeBlock(
+    "gscgff_gdpr",
+    "gscgfpgdprtext",
+    "gscgff-frontend-gdpr-notice",
+  );
+
+  $("#gscgff_privacy_save").on("click", function () {
+    var $btn = $(this);
+    var $loader = $(".gscgff_privacy_loder");
+    var $msg = $("#gscgff-privacy-popup");
+
+    $loader.addClass("loading");
+    $btn.prop("disabled", true);
+
+    var data = {
+      action: "gscgff_save_privacy_setting",
+      nonce: $("#gscgff-privacy-setting-ajax-nonce").val(),
+    };
+
+    if ($("#gscgff_branding_enable").length) {
+      data.gscgff_branding_enable = $("#gscgff_branding_enable").is(":checked")
+        ? 1
+        : 0;
+      data.gscgff_branding_display =
+        $('input[name="gscgff_branding_display"]:checked').val() || "visible";
+      data.gscgff_branding_nofollow = $(
+        'input[name="gscgff_branding_nofollow"]',
+      ).is(":checked")
+        ? 1
+        : 0;
+    }
+
+    if (privacyBlock) {
+      data.gscgff_privacy_enable = privacyBlock.enable.is(":checked") ? 1 : 0;
+      data.gscgff_privacy_text = privacyBlock.getContent();
+    }
+
+    if (gdprBlock) {
+      data.gscgff_gdpr_enable = gdprBlock.enable.is(":checked") ? 1 : 0;
+      data.gscgff_gdpr_text = gdprBlock.getContent();
+    }
+
+    $.ajax({
+      url: ajaxurl,
+      type: "POST",
+      dataType: "json",
+      data: data,
+      success: function () {
+        $msg.removeClass("d-none");
+      },
+      error: function () {
+        $msg.removeClass("d-none gsc-success");
+      },
+      complete: function () {
+        $loader.removeClass("loading");
+        $btn.prop("disabled", false);
+
+        setTimeout(function () {
+          $msg.addClass("d-none");
+          location.reload();
+        }, 2500);
+      },
+    });
+  });
+
+  var previewXhr = null;
+
+  $("#gscgff_preview_form").on("change", function () {
+    var formId = $(this).val();
+    var $preview = $("#gscgff_form_preview");
+    var $previewLoader = $("#gscgff_preview_loader");
+
+    if (previewXhr) {
+      previewXhr.abort();
+      previewXhr = null;
+    }
+
+    if (!formId) {
+      $previewLoader.hide();
+      $preview.html("");
+      return;
+    }
+
+    $previewLoader.show();
+    $preview.addClass("gscgff-preview-loading").html("");
+
+    previewXhr = $.ajax({
+      url: ajaxurl,
+      type: "POST",
+      dataType: "json",
+      data: {
+        action: "gscgff_preview_form",
+        form_id: formId,
+        nonce: $("#gscgff-privacy-setting-ajax-nonce").val(),
+      },
+      success: function (response) {
+        if (
+          response &&
+          response.success &&
+          response.data &&
+          response.data.html
+        ) {
+          $preview.html(response.data.html);
+        } else {
+          var msg =
+            response && response.data && response.data.message
+              ? response.data.message
+              : "Unable to load form preview.";
+          $preview.text(msg);
+        }
+
+        moveNoticesOutOfPreviewScroll();
+
+        if (privacyBlock) {
+          privacyBlock.applyAll();
+        }
+        if (gdprBlock) {
+          gdprBlock.applyAll();
+        }
+      },
+      error: function (xhr, status) {
+        if (status === "abort") return; // ignore our own aborts
+        $preview.text("Unable to load form preview.");
+      },
+      complete: function (_xhr, status) {
+        // An aborted request means a newer one is in flight; keep the loader.
+        if (status === "abort") return;
+        $previewLoader.hide();
+        $preview.removeClass("gscgff-preview-loading");
+        previewXhr = null;
+      },
+    });
+  });
+
+  // Load the first form's preview on page load.
+  $("#gscgff_preview_form").trigger("change");
 });

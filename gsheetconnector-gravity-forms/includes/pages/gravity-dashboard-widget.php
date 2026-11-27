@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     <?php
     $gs_connector_service = new GFGS_Connector_Service();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-    $forms_list = $gs_connector_service->get_forms_connected_to_sheet();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    $feeds_list = $gs_connector_service->gscgff_get_feed_sheet_list();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
     ?>
     <div class="main-content">
         <div>
@@ -41,45 +41,62 @@ if (!defined('ABSPATH')) {
             }
 
             .widget-table td:nth-child(1) {
-                width: 50%;
+                width: 30%;
+            }
+
+            /* Odd / even row colors */
+            #gravity_dashboard .widget-table tbody tr:nth-child(odd) td {
+                background: #fff !important;
+            }
+
+            #gravity_dashboard .widget-table tbody tr:nth-child(even) td {
+                background: #f9fafb !important;
+            }
+
+            #gravity_dashboard .widget-table tbody tr:hover td {
+                background: #e8effa !important;
             }
         </style>
 
 
         <table class="widget-table">
-            <tbody>
+            <thead>
                 <tr>
-                    <th>Form Name</th>
-                    <!-- <th>Sheet URL</th> -->
+                    <th><?php echo esc_html__('Form Name', 'gsheetconnector-gravity-forms'); ?></th>
+                    <th><?php echo esc_html__('Feed Name', 'gsheetconnector-gravity-forms'); ?></th>
+                    <th><?php echo esc_html__('Sheet Name', 'gsheetconnector-gravity-forms'); ?></th>
                 </tr>
+            </thead>
+            <tbody>
                 <?php
-
-
-                if (!empty($forms_list)) {
-                    foreach ($forms_list as $key => $value) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-                        if (!empty($value->title)) {
-                                // Assuming $value->sheet_url contains the URL for the connected Google Sheet
-                                // $sheet_url = !empty($value->sheet_url) ? esc_url($value->sheet_url) : '#'; // Use '#' if no URL is provided
-                                // Assuming $value->sheet_name contains the name of the Google Sheet
-                                // $sheet_name = !empty($value->sheet_name) ? esc_html($value->sheet_name) : __('No Sheet Name available', 'gsheetconnector-gravity-forms');
-                            ?>
-                            <tr>
-                                <td>
-                                    <a href="<?php echo esc_url(admin_url('admin.php?page=gf_edit_forms&view=settings&subview=gsheetconnector-gravity-forms&id=' . intval($value->id))); ?>"
+                if (!empty($feeds_list)) {
+                    foreach ($feeds_list as $feed) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+                        ?>
+                        <tr>
+                            <td><?php echo esc_html($feed['form_title']); ?></td>
+                            <td>
+                                <a href="<?php echo esc_url(admin_url('admin.php?page=gf_edit_forms&view=settings&subview=gsheetconnector-gravity-forms&id=' . intval($feed['form_id']))); ?>"
+                                    target="_blank">
+                                    <?php echo esc_html($feed['feed_name']); ?>
+                                </a>
+                            </td>
+                            <td>
+                                <?php if (!empty($feed['sheet_id'])) { ?>
+                                    <a href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($feed['sheet_id']) . '/edit#gid=' . rawurlencode($feed['tab_id'])); ?>"
                                         target="_blank">
-                                        <?php echo esc_html($value->title); ?>
+                                        <?php echo esc_html($feed['sheet_name']); ?><?php echo !empty($feed['tab_name']) ? ' — ' . esc_html($feed['tab_name']) : ''; ?>
                                     </a>
-
-                                </td>
-
-                            </tr>
-                            <?php
-                        }
+                                <?php } else { ?>
+                                    <?php echo esc_html__('Not connected', 'gsheetconnector-gravity-forms'); ?>
+                                <?php } ?>
+                            </td>
+                        </tr>
+                        <?php
                     }
                 } else {
                     ?>
                     <tr>
-                        <td colspan="2">
+                        <td colspan="3">
                             <?php echo esc_html("No Gravity Forms are connected with Google Sheets.", "gsheetconnector-gravity-forms"); ?>
                         </td>
                     </tr>

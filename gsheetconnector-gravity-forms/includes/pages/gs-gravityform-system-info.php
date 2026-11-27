@@ -344,7 +344,7 @@ if (! current_user_can('manage_options')) {
                 $network_active_count   = is_array($network_active_plugins) ? count($network_active_plugins) : 0;
                 if (!empty($network_active_plugins)) { ?>
                     <div class="mb-20 mt-20"><button id="gscgff-show-netplug-info-button" class="info-button">Network Active
-                            plugins (<?php echo $network_active_count; ?> )<span class="dashicons dashicons-arrow-down"></span></button></div>
+                            plugins (<?php echo $network_active_count;// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> )<span class="dashicons dashicons-arrow-down"></span></button></div>
                     <div id="netplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">
 
                         <table>
@@ -428,6 +428,53 @@ if (! current_user_can('manage_options')) {
                     } ?>
                 </table>
             </div>
+
+            <!-- ===== Inactive Plugins ===== -->
+            <?php
+            $gscgff_inactive_plugins = array();
+            $gscgff_active_list      = (array) get_option('active_plugins', array());
+            $gscgff_network_list     = is_multisite() ? array_keys((array) get_site_option('active_sitewide_plugins', array())) : array();
+
+            foreach (get_plugins() as $gscgff_plugin_file => $gscgff_plugin_info) {
+                if (in_array($gscgff_plugin_file, $gscgff_active_list, true) || in_array($gscgff_plugin_file, $gscgff_network_list, true)) {
+                    continue;
+                }
+                $gscgff_inactive_plugins[$gscgff_plugin_file] = array(
+                    'name'    => $gscgff_plugin_info['Name'],
+                    'version' => $gscgff_plugin_info['Version'],
+                );
+            }
+
+            uasort(
+                $gscgff_inactive_plugins,
+                function ($a, $b) {
+                    return strcasecmp($a['name'], $b['name']);
+                }
+            );
+            ?>
+            <div class="mb-20 mt-20">
+                <button id="gscgfp-show-inplug-info-button" class="info-button">
+                    <?php esc_html_e('Inactive Plugins', 'gsheetconnector-gravity-forms'); ?>
+                    (<?php echo esc_html(count($gscgff_inactive_plugins)); ?>)
+                    <span class="dashicons dashicons-arrow-down"></span>
+                </button>
+            </div>
+            <div id="gscgfp-inplug-info-container" class="info-content shadow-box pt-20 pb-20 pl-30 pr-30" style="display:none;">
+                <table>
+                    <?php foreach ($gscgff_inactive_plugins as $gscgff_plugin_info) : ?>
+                        <tr>
+                            <td><?php echo esc_html($gscgff_plugin_info['name']); ?></td>
+                            <td class="fw-600 common-badge-table info-name-blue"><?php echo esc_html($gscgff_plugin_info['version']); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+
+                    <?php if ($gscgff_inactive_plugins == 0) {
+                        echo esc_html__('No one plugins Inactivated', 'gsheetconnector-gravity-forms');
+                    } ?>
+                </table>
+            </div>
+
+
 
             <!-- Webserver Configuration
         -->
@@ -890,25 +937,25 @@ if (! current_user_can('manage_options')) {
     </div>
 
     <?php
-if ( method_exists( 'GravityForms_GsFree_Connector_Utility', 'get_debug_log_lines' ) ) {
-    $log_lines = GravityForms_GsFree_Connector_Utility::get_debug_log_lines( 100 );
-} else {
-    // Fallback when an older utility class is loaded.
-    $log_lines      = array();
-    $debug_log_file = ( defined( 'WP_DEBUG_LOG' ) && is_string( WP_DEBUG_LOG ) && '' !== WP_DEBUG_LOG )
-        ? WP_DEBUG_LOG
-        : WP_CONTENT_DIR . '/debug.log';
+    if (method_exists('GravityForms_GsFree_Connector_Utility', 'get_debug_log_lines')) {
+        $log_lines = GravityForms_GsFree_Connector_Utility::get_debug_log_lines(100);
+    } else {
+        // Fallback when an older utility class is loaded.
+        $log_lines      = array();
+        $debug_log_file = (defined('WP_DEBUG_LOG') && is_string(WP_DEBUG_LOG) && '' !== WP_DEBUG_LOG)
+            ? WP_DEBUG_LOG
+            : WP_CONTENT_DIR . '/debug.log';
 
-    if ( is_file( $debug_log_file ) && is_readable( $debug_log_file ) ) {
-        $raw_lines = file( $debug_log_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES );
-        if ( is_array( $raw_lines ) ) {
-            $log_lines = array_slice( array_reverse( $raw_lines ), 0, 100 );
+        if (is_file($debug_log_file) && is_readable($debug_log_file)) {
+            $raw_lines = file($debug_log_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            if (is_array($raw_lines)) {
+                $log_lines = array_slice(array_reverse($raw_lines), 0, 100);
+            }
         }
     }
-}
 
-$has_logs = ! empty( $log_lines );
-?>
+    $has_logs = ! empty($log_lines);
+    ?>
 
     <div class="system-error shadow-box mt-40 p-30">
         <div class="error-container">
@@ -966,7 +1013,7 @@ $has_logs = ! empty( $log_lines );
             if ($has_logs) {
 
                 foreach ($log_lines as $line) {
-                    
+
 
                     if (preg_match('/\[(.*?)\]\s(.*?):\s(.*)/', $line, $matches)) {
 

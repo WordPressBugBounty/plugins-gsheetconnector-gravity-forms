@@ -8,7 +8,7 @@
  * Requires PHP: 7.4
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
- * Version: 1.6.0
+ * Version: 1.7.0
  * Text Domain: gsheetconnector-gravity-forms
  * License: GPLv2
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -22,8 +22,8 @@ if (!defined('ABSPATH')) {
 }
 
 /* Declare some global constants */
-define('GRAVITY_GOOGLESHEET_VERSION', '1.6.0');
-define('GRAVITY_GOOGLESHEET_DB_VERSION', '1.6.0');
+define('GRAVITY_GOOGLESHEET_VERSION', '1.7.0');
+define('GRAVITY_GOOGLESHEET_DB_VERSION', '1.7.0');
 define('GRAVITY_GOOGLESHEET_ROOT', dirname(__FILE__));
 define('GRAVITY_GOOGLESHEET_URL', plugins_url('/', __FILE__));
 define('GRAVITY_GOOGLESHEET_BASE_FILE', basename(dirname(__FILE__)) . '/gsheetconnector-gravityforms.php');
@@ -31,12 +31,22 @@ define('GRAVITY_GOOGLESHEET_BASE_NAME', plugin_basename(__FILE__));
 define('GRAVITY_GOOGLESHEET_API_URL', 'https://oauth.gsheetconnector.com/api-cred.php');
 define('GRAVITY_GOOGLESHEET_PATH', plugin_dir_path(__FILE__)); //use for include files to other files
 
+/* Global admin notices (Google authentication) */
+if (is_admin()) {
+  require_once GRAVITY_GOOGLESHEET_PATH . 'includes/pages/gs-gravityform-free-global-notices.php';
+}
 
 /* Prevent free and pro admin menu */
 include_once ABSPATH . 'wp-admin/includes/plugin.php';
 if (is_plugin_active('gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php')) {
   return;
 }
+
+/* Since 1.7.0: read the token encrypted by the Pro plugin. */
+if (!class_exists('GravityForms_GsFree_Connector_Utility')) {
+  include GRAVITY_GOOGLESHEET_ROOT . '/includes/class-gravityforms-utility.php';
+}
+add_filter('option_gfgs_token', array('GravityForms_GsFree_Connector_Utility', 'decrypt_pro_credential'));
 
 /* Defined Global Variable for plugin activation*/
 global $activate_the_plugin; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
@@ -153,10 +163,13 @@ class Gforms_Gsheet_Connector_Free_Init
 
   public function __construct()
   {
-    if (!is_plugin_active('gsheetconnector-gravity-forms-pro/gsheetconnector-gravity-forms-pro.php')) {
+    if (!is_plugin_active('gsheetconnector-gravityforms-pro/gsheetconnector-gravityforms-pro.php')) {
       if (!class_exists('GravityForms_GsFree_Connector_Utility')) {
         include(GRAVITY_GOOGLESHEET_ROOT . '/includes/class-gravityforms-utility.php');
       }
+
+      /* keep the last connected Google email so it survives disconnects */
+      GravityForms_GsFree_Connector_Utility::register_last_email_hooks();
 
       /* run on activation of plugin */
       register_activation_hook(__FILE__, array($this, 'gsheetconnector_gform_activate'));
@@ -434,6 +447,14 @@ class Gforms_Gsheet_Connector_Free_Init
     if (!class_exists('gravityforms_gs_Connector_Adds')) {
       include(GRAVITY_GOOGLESHEET_PATH . 'includes/class-gravityforms-adds.php');
     }
+
+    /* dashboard analytics AJAX (Entries Over Time / Entries by Status) */
+    if (wp_doing_ajax()) {
+      if (!class_exists('GFGS_Analytics')) {
+        include GRAVITY_GOOGLESHEET_PATH . 'includes/class-gravityforms-analytics.php';
+      }
+      GFGS_Analytics::gfgs_register_ajax();
+    }
   }
 
   /**
@@ -500,6 +521,13 @@ class Gforms_Gsheet_Connector_Free_Init
       GRAVITY_GOOGLESHEET_VERSION,
       true
     );
+
+     // Entries Dashboard charts (dashboard tab only).
+      // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page-slug check to decide which assets to enqueue; no state change.
+      if (is_admin() && isset($_GET['page']) && $_GET['page'] == 'gf_googlesheet') {
+         wp_enqueue_script('gfgs-chartjs', GRAVITY_GOOGLESHEET_URL . 'assets/js/gravityforms-chart.umd.min.js', [], GRAVITY_GOOGLESHEET_VERSION, true);
+         wp_enqueue_script('gfgs-analytics-charts-js', GRAVITY_GOOGLESHEET_URL . 'assets/js/gravityforms-analytics-charts.js', ['gfgs-chartjs'], GRAVITY_GOOGLESHEET_VERSION, true);
+      }
 
     if (is_admin()) {
 
@@ -983,6 +1011,7 @@ class Gforms_Gsheet_Connector_Free_Init
         delete_option('gravityforms_manual_setting');
         delete_option('is_new_client_secret_gravityformsgsc');
         delete_option('gfgs_email_account');
+        delete_option('gscgf_last_connected_email');
         delete_option('gscgf_errorlog_table_created');
 
         // delete api credentails

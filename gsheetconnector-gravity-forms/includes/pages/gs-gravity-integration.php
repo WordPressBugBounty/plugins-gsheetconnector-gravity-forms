@@ -5,14 +5,14 @@ if (!defined('ABSPATH')) {
 }
 
 $gravityforms_manual_setting = get_option('gravityforms_manual_setting');
-$auth_method = get_option('gravityforms_manual_setting', '0');// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$code = "";// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$header = "";// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-if (isset($_GET['code']) && ($gravityforms_manual_setting == 0)) {// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$auth_method = get_option('gravityforms_manual_setting', '0'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+$code = ""; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+$header = ""; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+if (isset($_GET['code']) && ($gravityforms_manual_setting == 0)) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     update_option('is_new_client_secret_gravityformsgsc', 1);
-    $code = sanitize_text_field( wp_unslash( $_GET['code'] ) );// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    $code = sanitize_text_field(wp_unslash($_GET['code'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-    $header = admin_url('admin.php?page=gf_googlesheet&tab=integration');// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    $header = admin_url('admin.php?page=gf_googlesheet&tab=integration'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 }
 ?>
 
@@ -52,193 +52,206 @@ if (isset($_GET['code']) && ($gravityforms_manual_setting == 0)) {// phpcs:ignor
 
 
 
-    update_option('gravityforms_manual_setting', 0); ?>
-    <div class="oauth-method row justify-between shadow-box mt-40 p-30">
-        <div class="col-7">
-            <div class="existing-method mr-20">
+update_option('gravityforms_manual_setting', 0); ?>
+<div class="oauth-method row justify-between shadow-box mt-40 p-30">
+    <div class="col-7">
+        <div class="existing-method mr-20">
 
-               
-                    <div class="gsc-parts">
-                        <div class="card-wp" id="gscgff-googlesheet">
-                            <div class="inside">
-                                <div class="heading mt-0">
-                                    <?php echo esc_html(__('Google Account Connection', 'gsheetconnector-gravity-forms')); ?>
-                                    <span
-                                        class="badge"><?php echo esc_html(__('Auto Setup', 'gsheetconnector-gravity-forms')); ?></span>
+
+            <div class="gsc-parts">
+                <div class="card-wp" id="gscgff-googlesheet">
+                    <div class="inside">
+                        <div class="heading mt-0">
+                            <?php echo esc_html(__('Google Account Connection', 'gsheetconnector-gravity-forms')); ?>
+                            <span
+                                class="badge"><?php echo esc_html(__('Auto Setup', 'gsheetconnector-gravity-forms')); ?></span>
+                        </div>
+
+                        <p><?php echo esc_html(__('Sign in with your Google account to connect Gravity Forms with Google Sheets. Once connected, your data syncs based on your settings. Learn more in the documentation', 'gsheetconnector-gravity-forms')); ?>
+                            <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
+                                target="_blank"><?php echo esc_html(__('click here', 'gsheetconnector-gravity-forms')); ?></a>.
+                        </p>
+
+                        <?php if (empty(get_option('gfgs_token'))) {
+                        ?>
+                            <div class="gsc-auth-steps mt-30">
+
+                                <div class="authentication-heading">
+                                    <?php echo esc_html(__('Authenticate with Your Google Account', 'gsheetconnector-gravity-forms')); ?>
                                 </div>
 
-                                <p><?php echo esc_html(__('Sign in with your Google account to connect Gravity Forms with Google Sheets. Once connected, your data syncs based on your settings. Learn more in the documentation', 'gsheetconnector-gravity-forms')); ?>
-                                    <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
-                                        target="_blank"><?php echo esc_html(__('click here', 'gsheetconnector-gravity-forms')); ?></a>.
-                                </p>
-
-                                <?php if (empty(get_option('gfgs_token'))) {
-                                ?>
-                                    <div class="gsc-auth-steps mt-30">
-
-                                        <div class="authentication-heading">
-                                            <?php echo esc_html(__('Authenticate with Your Google Account', 'gsheetconnector-gravity-forms')); ?>
-                                        </div>
-
-                                        <ul>
-                                            <li>
-                                                <?php
-                                                echo wp_kses_post(
-                                                    __('Click on the <strong>Sign in with Google</strong> button.', 'gsheetconnector-gravity-forms')
-                                                );
-                                                ?>
-                                            </li>
-
-                                            <li>
-                                                <?php echo esc_html(__('Log in using your Google account.', 'gsheetconnector-gravity-forms')); ?>
-                                            </li>
-
-                                            <li>
-                                                <?php echo esc_html(__('Select the Google account where your Sheets are stored.', 'gsheetconnector-gravity-forms')); ?>
-                                            </li>
-
-                                            <li>
-                                                <?php echo esc_html(__('Grant access to:', 'gsheetconnector-gravity-forms')); ?>
-                                                <ul>
-                                                    <li>
-                                                        <?php echo esc_html(__('Google Drive', 'gsheetconnector-gravity-forms')); ?>
-                                                    </li>
-                                                    <li>
-                                                        <?php echo esc_html(__('Google Sheets', 'gsheetconnector-gravity-forms')); ?>
-                                                    </li>
-                                                </ul>
-                                            </li>
-
-                                            <li>
-                                                <?php
-                                                echo wp_kses_post(
-                                                    __('Click <strong>Allow</strong> to finish authorization.', 'gsheetconnector-gravity-forms')
-                                                );
-                                                ?>
-                                            </li>
-
-                                            <li>
-                                                <?php echo esc_html(__('Save the authentication code if prompted.', 'gsheetconnector-gravity-forms')); ?>
-                                            </li>
-                                        </ul>
-
-                                        <p class="gsc-auth-note mb-0">
-                                            <?php echo esc_html(__('This allows the plugin to securely sync your form data with Google Sheets.', 'gsheetconnector-gravity-forms')); ?>
-                                        </p>
-
-                                    </div>
-
-                                <?php }
-
-                                if (!empty(get_option('gfgs_verify')) && (get_option('gfgs_verify') == "invalid-auth")) { ?>
-
-                                    <div class="gsc-msg gsc-error gscgff-permission-error fw-400 text-dark  pt-10 pb-10 manual-margin">
-
-
+                                <ul>
+                                    <li>
                                         <?php
                                         echo wp_kses_post(
-                                            __(
-                                                '<p class="fw-400 text-dark"><strong>Google Drive</strong> and <strong>Google Sheets</strong> permissions were not granted during authentication with Google.</p>
-                                            <p class="fw-400 text-dark"><strong>Refer to Step 4 in the Connection Guide shown alongside.</strong><br> Then, deactivate the connection and re-authorize it, ensuring both Google Drive and Google Sheets permissions are enabled.</p>',
-                                                'gsheetconnector-gravity-forms'
-                                            )
+                                            __('Click on the <strong>Sign in with Google</strong> button.', 'gsheetconnector-gravity-forms')
                                         );
                                         ?>
+                                    </li>
 
-                                    </div>
-                                <?php } else {  
+                                    <li>
+                                        <?php echo esc_html(__('Log in using your Google account.', 'gsheetconnector-gravity-forms')); ?>
+                                    </li>
 
-                                     if (!empty(get_option('gfgs_token') &&  get_option('gfgs_token') !== "")) {
-                                     $google_sheet = new Gfgscf_googlesheet();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-                                     $email_account = $google_sheet->gsheet_print_google_account_email();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-                                        if ($email_account) {
-                                        update_option('gravityforms_gs_auth_expired_free', 'false');
-                                     ?>
+                                    <li>
+                                        <?php echo esc_html(__('Select the Google account where your Sheets are stored.', 'gsheetconnector-gravity-forms')); ?>
+                                    </li>
+
+                                    <li>
+                                        <?php echo esc_html(__('Grant access to:', 'gsheetconnector-gravity-forms')); ?>
+                                        <ul>
+                                            <li>
+                                                <?php echo esc_html(__('Google Drive', 'gsheetconnector-gravity-forms')); ?>
+                                            </li>
+                                            <li>
+                                                <?php echo esc_html(__('Google Sheets', 'gsheetconnector-gravity-forms')); ?>
+                                            </li>
+                                        </ul>
+                                    </li>
+
+                                    <li>
+                                        <?php
+                                        echo wp_kses_post(
+                                            __('Click <strong>Allow</strong> to finish authorization.', 'gsheetconnector-gravity-forms')
+                                        );
+                                        ?>
+                                    </li>
+
+                                    <li>
+                                        <?php echo esc_html(__('Save the authentication code if prompted.', 'gsheetconnector-gravity-forms')); ?>
+                                    </li>
+                                </ul>
+
+                                <p class="gsc-auth-note mb-0">
+                                    <?php echo esc_html(__('This allows the plugin to securely sync your form data with Google Sheets.', 'gsheetconnector-gravity-forms')); ?>
+                                </p>
+
+                            </div>
+
+                        <?php }
+
+                        if (!empty(get_option('gfgs_verify')) && (get_option('gfgs_verify') == "invalid-auth")) { ?>
+
+                            <div class="gsc-msg gsc-error gscgff-permission-error fw-400 text-dark  pt-10 pb-10 manual-margin">
+
+
+                                <?php
+                                echo wp_kses_post(
+                                    __(
+                                        '<p class="fw-400 text-dark"><strong>Google Drive</strong> and <strong>Google Sheets</strong> permissions were not granted during authentication with Google.</p>
+                                            <p class="fw-400 text-dark"><strong>Refer to Step 4 in the Connection Guide shown alongside.</strong><br> Then, deactivate the connection and re-authorize it, ensuring both Google Drive and Google Sheets permissions are enabled.</p>',
+                                        'gsheetconnector-gravity-forms'
+                                    )
+                                );
+                                ?>
+
+                                <?php
+                                /* translators: %s: Google account email. */
+                                GravityForms_GsFree_Connector_Utility::gscgff_render_connected_email(__('Last connected with %s', 'gsheetconnector-gravity-forms'));
+                                ?>
+
+                            </div>
+                            <?php } else {
+
+                            if (!empty(get_option('gfgs_token') &&  get_option('gfgs_token') !== "")) {
+                                $google_sheet = new Gfgscf_googlesheet(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+                                $email_account = $google_sheet->gsheet_print_google_account_email(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+                                if ($email_account) {
+                                    update_option('gravityforms_gs_auth_expired_free', 'false');
+                            ?>
                                     <div class="gscgff-integration-box">
                                         <div class="gsc-google-auth-card d-flex flex-wrap gap-20 justify-between align-center mt-30 mb-30">
-                                           
-                                                <div class="gsc-google-auth-left d-flex flex-wrap align-center gap-15">
-                                                    <div class="gsc-google-icon">G</div>
-                                                    <div class="connected-account">
-                                                        <div class="gsc-connected-left d-flex">
-                                                            <span
-                                                                class="gsc-connected-label"><?php echo esc_html__('Connected Google Account', 'gsheetconnector-gravity-forms'); ?></span>
-                                                            <span class="connected-account-manual gsc-connected-email">
-                                                                <?php printf(wp_kses('<u>%s </u>', 'gsheetconnector-gravity-forms'), esc_attr($email_account)); ?></span>
-                                                        </div>
+
+                                            <div class="gsc-google-auth-left d-flex flex-wrap align-center gap-15">
+                                                <div class="gsc-google-icon">G</div>
+                                                <div class="connected-account">
+                                                    <div class="gsc-connected-left d-flex">
+                                                        <span
+                                                            class="gsc-connected-label"><?php echo esc_html__('Connected Google Account', 'gsheetconnector-gravity-forms'); ?></span>
+                                                        <span class="connected-account-manual gsc-connected-email">
+                                                            <?php printf(wp_kses('<u>%s </u>', 'gsheetconnector-gravity-forms'), esc_attr($email_account)); ?></span>
                                                     </div>
                                                 </div>
-                                                <div class="gsc-google-auth-right">
-                                                    <div class="gsc-connected-pill">
-                                                        <span class="dot"></span>
-                                                        <?php esc_html_e('Connected', 'gsheetconnector-gravity-forms'); ?>
-                                                    </div>
-                                                </div>
-                                               
                                             </div>
+                                            <div class="gsc-google-auth-right">
+                                                <div class="gsc-connected-pill">
+                                                    <span class="dot"></span>
+                                                    <?php esc_html_e('Connected', 'gsheetconnector-gravity-forms'); ?>
+                                                </div>
+                                            </div>
+
                                         </div>
-                                        
+                                    </div>
 
-                                        <?php } else {
-                                            ?>
-                                            <div class="gsc-msg gsc-error fw-400 text-dark text-center pt-10 pb-10 manual-margin">
-                                                <?php echo esc_html(__('Authentication failed. Your Google access token may be expired or invalid. Please re-authenticate your account with the required permissions.', 'gsheetconnector-gravity-forms')); ?>
-                                            </div>
 
+                                <?php } else {
+                                ?>
+                                    <div class="gsc-msg gsc-error fw-400 text-dark text-center pt-10 pb-10 manual-margin">
+                                        <?php echo esc_html(__('Authentication failed. Your Google access token may be expired or invalid. Please re-authenticate your account with the required permissions.', 'gsheetconnector-gravity-forms')); ?>
                                         <?php
-                                        }
-                                    }
-                                } ?>
-                                       
-                            <?php
-                             // If token exists, show disabled input and deactivate button
+                                        /* translators: %s: Google account email. */
+                                        GravityForms_GsFree_Connector_Utility::gscgff_render_connected_email(__('Last connected with %s', 'gsheetconnector-gravity-forms'));
+                                        ?>
+                                    </div>
 
-                            $gfgs_token = get_option('gfgs_token');
-                            if (!empty($gfgs_token) && $gfgs_token !== "") { ?>
-                                <div class="button-container mt-30">
-                                     <input type="button" name="deactivate-log" id="deactivate-log"
-                                        value="<?php echo esc_html(__('Deactivate', 'gsheetconnector-gravity-forms')); ?>"
-                                        class="gsc-btn gsc-btn-gray btn deactivate-btn" />
-                                    <div class="loading-sign-deactive"></div>
-                                </div>
-                            
+                        <?php
+                                }
+                            }
+                        } ?>
 
-                             <?php } else {
-                                    $redirct_uri = admin_url('admin.php?page=gf_googlesheet&tab=integration');// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-                                    $gsc_gravityform_auth_url = "https://oauth.gsheetconnector.com/index.php?client_admin_url=" . urlencode($redirct_uri) . "&plugin=woocommercegsheetconnector";// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-                                    
-                            
-                                       if (empty($code)) { ?>
-                                        <div class="gscgff-integration-box">
-                                            <div class="gsc-google-auth-card d-flex flex-wrap gap-20 justify-between align-center mt-30 mb-30">
-                                                <div class="gsc-google-auth-left d-flex flex-wrap align-center gap-15">
-                                                    <div class="gsc-google-icon">G</div>
-                                                    <div class="gsc-google-auth-text">
-                                                        <strong><?php echo esc_html__('Connect Your Google Account', 'gsheetconnector-gravity-forms'); ?></strong>
-                                                        <p><?php echo esc_html__('Securely link your Google account to start syncing form entries automatically.', 'gsheetconnector-gravity-forms'); ?>
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <div class="gsc-google-auth-right">
-                                                    <!-- SIGN IN WITH GOOGLE -->
-                                                    <a href="<?php echo esc_html($gsc_gravityform_auth_url); ?>"
-                                                        class="gsc-google-btn link-hover-white">
-                                                        <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL . 'assets/image/g-logo.png'); ?>"
-                                                            alt="<?php esc_attr_e('Sign in with Google', 'gsheetconnector-gravity-forms'); ?>"
-                                                            loading="lazy">
-                                                        <?php echo esc_html__('Sign in with Google', 'gsheetconnector-gravity-forms'); ?>
-                                                    </a>
-                                                </div>
+                        <?php
+                        // If token exists, show disabled input and deactivate button
+
+                        $gfgs_token = get_option('gfgs_token');
+                        if (!empty($gfgs_token) && $gfgs_token !== "") { ?>
+                            <div class="button-container mt-30">
+                                <input type="button" name="deactivate-log" id="deactivate-log"
+                                    value="<?php echo esc_html(__('Deactivate', 'gsheetconnector-gravity-forms')); ?>"
+                                    class="gsc-btn gsc-btn-gray btn deactivate-btn" />
+                                <div class="loading-sign-deactive"></div>
+                            </div>
+
+
+                            <?php } else {
+                            $redirct_uri = admin_url('admin.php?page=gf_googlesheet&tab=integration'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+                            $gsc_gravityform_auth_url = "https://oauth.gsheetconnector.com/index.php?client_admin_url=" . urlencode($redirct_uri) . "&plugin=woocommercegsheetconnector"; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
+
+                            if (empty($code)) { ?>
+                                <div class="gscgff-integration-box">
+                                    <div class="gsc-google-auth-card d-flex flex-wrap gap-20 justify-between align-center mt-30 mb-30">
+                                        <div class="gsc-google-auth-left d-flex flex-wrap align-center gap-15">
+                                            <div class="gsc-google-icon">G</div>
+                                            <div class="gsc-google-auth-text">
+                                                <strong><?php echo esc_html__('Connect Your Google Account', 'gsheetconnector-gravity-forms'); ?></strong>
+                                                <p><?php echo esc_html__('Securely link your Google account to start syncing form entries automatically.', 'gsheetconnector-gravity-forms'); ?>
+                                                </p>
+                                                <?php
+                                                /* translators: %s: Google account email. */
+                                                GravityForms_GsFree_Connector_Utility::gscgff_render_connected_email(__('Last connected with %s. Sign in with the same account so your existing sheets and feeds keep working.', 'gsheetconnector-gravity-forms'));
+                                                ?>
                                             </div>
                                         </div>
-                                         <?php 
-                                    }
-                             }
+                                        <div class="gsc-google-auth-right">
+                                            <!-- SIGN IN WITH GOOGLE -->
+                                            <a href="<?php echo esc_html($gsc_gravityform_auth_url); ?>"
+                                                class="gsc-google-btn link-hover-white">
+                                                <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL . 'assets/image/g-logo.png'); ?>"
+                                                    alt="<?php esc_attr_e('Sign in with Google', 'gsheetconnector-gravity-forms'); ?>"
+                                                    loading="lazy">
+                                                <?php echo esc_html__('Sign in with Google', 'gsheetconnector-gravity-forms'); ?>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php
+                            }
+                        }
 
-                            if (!empty($code)) { ?>
+                        if (!empty($code)) { ?>
                             <div class="gscgff-integration-box">
                                 <div class="gsc-google-auth-card d-flex flex-wrap gap-20 justify-between align-center mt-30 mb-30">
-                                <div class="gsc-google-auth-left d-flex flex-wrap align-center gap-15">
+                                    <div class="gsc-google-auth-left d-flex flex-wrap align-center gap-15">
                                         <div class="gsc-google-icon">G</div>
                                         <div class="gsc-google-auth-text">
                                             <strong><?php echo esc_html__('Client Token', 'gsheetconnector-gravity-forms'); ?></strong>
@@ -252,290 +265,290 @@ if (isset($_GET['code']) && ($gravityforms_manual_setting == 0)) {// phpcs:ignor
                                     </div>
                                 </div>
                             </div>
-                             <div class="button-container mt-30">
+                            <div class="button-container mt-30">
                                 <input type="button" name="save-code" id="save-code"
                                     value="<?php echo esc_html(__('Save Client Token', 'gsheetconnector-gravity-forms')); ?>"
                                     class="btn btn-primary btn-pulse" />
                                 <span class="loading-sign">
                             </div>
-                            <?php
-                            } ?>
-                        
+                        <?php
+                        } ?>
+
+                        <div>
+                            <span id="gsc-validation-message"></span>
+                            <span id="gsc-validation-deactivate-message"></span>
+                        </div>
+                        <div class="gsc-privacy-note mt-30 pt-10 pb-10 text-dark d-flex gap-5">
+                            <div class="gsc-privacy-note-image">
+                                <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 14.5V16.5M7 10.0288C7.47142 10 8.05259 10 8.8 10H15.2C15.9474 10 16.5286 10 17 10.0288M7 10.0288C6.41168 10.0647 5.99429 10.1455 5.63803 10.327C5.07354 10.6146 4.6146 11.0735 4.32698 11.638C4 12.2798 4 13.1198 4 14.8V16.2C4 17.8802 4 18.7202 4.32698 19.362C4.6146 19.9265 5.07354 20.3854 5.63803 20.673C6.27976 21 7.11984 21 8.8 21H15.2C16.8802 21 17.7202 21 18.362 20.673C18.9265 20.3854 19.3854 19.9265 19.673 19.362C20 18.7202 20 17.8802 20 16.2V14.8C20 13.1198 20 12.2798 19.673 11.638C19.3854 11.0735 18.9265 10.6146 18.362 10.327C18.0057 10.1455 17.5883 10.0647 17 10.0288M7 10.0288V8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8V10.0288"
+                                        stroke="#000000" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round"></path>
+                                </svg>
+                            </div>
                             <div>
-                                <span id="gsc-validation-message"></span>
-                                <span id="gsc-validation-deactivate-message"></span>
+                                <?php echo esc_html(__('We do not store any of the data from your Google account on our servers, everything is processed & stored on your server. We take your privacy extremely seriously and ensure it is never misused. Learn more in the documentation', 'gsheetconnector-gravity-forms')); ?>
+                                <a href="https://gsheetconnector.com/usage-tracking/" target="_blank"
+                                    rel="noopener noreferrer"><?php echo esc_html(__('click here.', 'gsheetconnector-gravity-forms')); ?>
+                                </a>
                             </div>
-                            <div class="gsc-privacy-note mt-30 pt-10 pb-10 text-dark d-flex gap-5">
-                                <div class="gsc-privacy-note-image">
-                                    <svg width="20px" height="20px" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M12 14.5V16.5M7 10.0288C7.47142 10 8.05259 10 8.8 10H15.2C15.9474 10 16.5286 10 17 10.0288M7 10.0288C6.41168 10.0647 5.99429 10.1455 5.63803 10.327C5.07354 10.6146 4.6146 11.0735 4.32698 11.638C4 12.2798 4 13.1198 4 14.8V16.2C4 17.8802 4 18.7202 4.32698 19.362C4.6146 19.9265 5.07354 20.3854 5.63803 20.673C6.27976 21 7.11984 21 8.8 21H15.2C16.8802 21 17.7202 21 18.362 20.673C18.9265 20.3854 19.3854 19.9265 19.673 19.362C20 18.7202 20 17.8802 20 16.2V14.8C20 13.1198 20 12.2798 19.673 11.638C19.3854 11.0735 18.9265 10.6146 18.362 10.327C18.0057 10.1455 17.5883 10.0647 17 10.0288M7 10.0288V8C7 5.23858 9.23858 3 12 3C14.7614 3 17 5.23858 17 8V10.0288"
-                                            stroke="#000000" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <?php echo esc_html(__('We do not store any of the data from your Google account on our servers, everything is processed & stored on your server. We take your privacy extremely seriously and ensure it is never misused. Learn more in the documentation', 'gsheetconnector-gravity-forms')); ?>
-                                    <a href="https://gsheetconnector.com/usage-tracking/" target="_blank"
-                                        rel="noopener noreferrer"><?php echo esc_html(__('click here.', 'gsheetconnector-gravity-forms')); ?>
-                                    </a>
-                                </div>
-                            </div>
-                            <?php
-                            if (!empty(get_option('gfgs_token'))) {
-                                $google_sheet = new Gfgscf_googlesheet();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-                                $email_account = $google_sheet->gsheet_print_google_account_email();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+                        </div>
+                        <?php
+                        if (!empty(get_option('gfgs_token'))) {
+                            $google_sheet = new Gfgscf_googlesheet(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+                            $email_account = $google_sheet->gsheet_print_google_account_email(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 
-                                if (($email_account)) { ?>
-                                    <div class="gsc-connection-box mt-20">
+                            if (($email_account)) { ?>
+                                <div class="gsc-connection-box mt-20">
 
-                                        <div class="heading mt-0">
-                                            <?php echo esc_html(__('Connection Status & Next Steps', 'gsheetconnector-gravity-forms')); ?>
+                                    <div class="heading mt-0">
+                                        <?php echo esc_html(__('Connection Status & Next Steps', 'gsheetconnector-gravity-forms')); ?>
+                                    </div>
+
+                                    <p class="gsc-desc">
+                                        <?php
+                                        echo esc_html(__(
+                                            'Your Google account has been successfully connected. You are now ready to sync your form submissions with Google Sheets securely and automatically.',
+                                            'gsheetconnector-gravity-forms'
+                                        ));
+                                        ?>
+                                    </p>
+
+                                    <div class="gsc-steps mb-0">
+
+                                        <div class="gsc-step d-flex align-center gap-5">
+                                            <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
+                                                </path>
+                                            </svg>
+                                            <?php echo esc_html(__('Create New Feed', 'gsheetconnector-gravity-forms')); ?>
                                         </div>
 
-                                        <p class="gsc-desc">
-                                            <?php
-                                            echo esc_html(__(
-                                                'Your Google account has been successfully connected. You are now ready to sync your form submissions with Google Sheets securely and automatically.',
-                                                'gsheetconnector-gravity-forms'
-                                            ));
-                                            ?>
-                                        </p>
-
-                                        <div class="gsc-steps mb-0">
-
-                                            <div class="gsc-step d-flex align-center gap-5">
-                                                <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
-                                                    </path>
-                                                </svg>
-                                                <?php echo esc_html(__('Create New Feed', 'gsheetconnector-gravity-forms')); ?>
-                                            </div>
-
-                                            <div class="gsc-step d-flex align-center gap-5">
-                                                <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
-                                                    </path>
-                                                </svg>
-                                                <?php echo esc_html(__('Select Google Spreadsheet', 'gsheetconnector-gravity-forms')); ?>
-                                            </div>
-
-                                            <div class="gsc-step d-flex align-center gap-5">
-                                                <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
-                                                    </path>
-                                                </svg>
-                                                <?php echo esc_html(__('Add Labels in Sheet Headers Manually', 'gsheetconnector-gravity-forms')); ?>
-                                            </div>
-
-                                            <div class="gsc-step d-flex align-center gap-5">
-                                                <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
-                                                    </path>
-                                                </svg>
-                                                <?php echo esc_html(__('Enable Fields to Sync', 'gsheetconnector-gravity-forms')); ?><span
-                                                    class="gsc-pro-badge spacing-bdg-pro"><?php echo esc_html(__('PRO', 'gsheetconnector-gravity-forms')); ?></span>
-                                            </div>
-
-                                            <div class="gsc-step d-flex align-center gap-5">
-                                                <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
-                                                    </path>
-                                                </svg>
-                                                <?php echo esc_html(__('Customize the Headers Appearance', 'gsheetconnector-gravity-forms')); ?><span
-                                                    class="gsc-pro-badge spacing-bdg-pro"><?php echo esc_html(__('PRO', 'gsheetconnector-gravity-forms')); ?>
-                                            </div>
-
-                                            <div class="gsc-step d-flex align-center gap-5">
-                                                <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
-                                                    </path>
-                                                </svg>
-                                                <?php echo esc_html(__('Use Sync Settings (Past Entries)', 'gsheetconnector-gravity-forms')); ?><span
-                                                    class="gsc-pro-badge spacing-bdg-pro"><?php echo esc_html(__('PRO', 'gsheetconnector-gravity-forms')); ?>
-                                            </div>
-
+                                        <div class="gsc-step d-flex align-center gap-5">
+                                            <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
+                                                </path>
+                                            </svg>
+                                            <?php echo esc_html(__('Select Google Spreadsheet', 'gsheetconnector-gravity-forms')); ?>
                                         </div>
 
-                                        <a href="https://www.gsheetconnector.com/gravity-forms-google-sheet-connector"
-                                            target="_blank"
-                                            class="btn btn-primary text-decoration-none mt-30 link-hover-white"><?php echo esc_html(__('Upgrade to unlock', 'gsheetconnector-gravity-forms')); ?></a>
+                                        <div class="gsc-step d-flex align-center gap-5">
+                                            <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
+                                                </path>
+                                            </svg>
+                                            <?php echo esc_html(__('Add Labels in Sheet Headers Manually', 'gsheetconnector-gravity-forms')); ?>
+                                        </div>
+
+                                        <div class="gsc-step d-flex align-center gap-5">
+                                            <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
+                                                </path>
+                                            </svg>
+                                            <?php echo esc_html(__('Enable Fields to Sync', 'gsheetconnector-gravity-forms')); ?><span
+                                                class="gsc-pro-badge spacing-bdg-pro"><?php echo esc_html(__('PRO', 'gsheetconnector-gravity-forms')); ?></span>
+                                        </div>
+
+                                        <div class="gsc-step d-flex align-center gap-5">
+                                            <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
+                                                </path>
+                                            </svg>
+                                            <?php echo esc_html(__('Customize the Headers Appearance', 'gsheetconnector-gravity-forms')); ?><span
+                                                class="gsc-pro-badge spacing-bdg-pro"><?php echo esc_html(__('PRO', 'gsheetconnector-gravity-forms')); ?>
+                                        </div>
+
+                                        <div class="gsc-step d-flex align-center gap-5">
+                                            <svg fill:#999999; width="12px" height="12px" viewBox="0 0 32 32" version="1.1"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path
+                                                    d="M0 16q0-3.232 1.28-6.208t3.392-5.12 5.12-3.392 6.208-1.28q3.264 0 6.24 1.28t5.088 3.392 3.392 5.12 1.28 6.208q0 3.264-1.28 6.208t-3.392 5.12-5.12 3.424-6.208 1.248-6.208-1.248-5.12-3.424-3.392-5.12-1.28-6.208zM8 16q0 3.328 2.336 5.664t5.664 2.336 5.664-2.336 2.336-5.664-2.336-5.632-5.664-2.368-5.664 2.368-2.336 5.632z">
+                                                </path>
+                                            </svg>
+                                            <?php echo esc_html(__('Use Sync Settings (Past Entries)', 'gsheetconnector-gravity-forms')); ?><span
+                                                class="gsc-pro-badge spacing-bdg-pro"><?php echo esc_html(__('PRO', 'gsheetconnector-gravity-forms')); ?>
+                                        </div>
 
                                     </div>
 
-                            <?php }
-                            } ?>
+                                    <a href="https://www.gsheetconnector.com/gravity-forms-google-sheet-connector"
+                                        target="_blank"
+                                        class="btn btn-primary text-decoration-none mt-30 link-hover-white"><?php echo esc_html(__('Upgrade to unlock', 'gsheetconnector-gravity-forms')); ?></a>
 
-                        </div>
+                                </div>
+
+                        <?php }
+                        } ?>
+
                     </div>
                 </div>
             </div>
         </div>
-        
-        <div class="col-5">
-            <div class="step-guide-col ml-20">
-                <div class="heading mt-0"> <?php echo esc_html(__('Connection Guide', 'gsheetconnector-gravity-forms')); ?>
-                    <span class="badge"><?php echo esc_html(__('Step-by-Step', 'gsheetconnector-gravity-forms')); ?></span>
-                </div>
-                <p><?php echo esc_html__('Follow these steps to connect your Google account and start syncing your form data with Google Sheets.', 'gsheetconnector-gravity-forms'); ?>
-                </p>
-                <div class="gsc-slider-wrapper gscgff-connection-guide-slider mt-30">
-                    <div class="gsc-slider">
+    </div>
 
-                        <div class="gsc-slide">
+    <div class="col-5">
+        <div class="step-guide-col ml-20">
+            <div class="heading mt-0"> <?php echo esc_html(__('Connection Guide', 'gsheetconnector-gravity-forms')); ?>
+                <span class="badge"><?php echo esc_html(__('Step-by-Step', 'gsheetconnector-gravity-forms')); ?></span>
+            </div>
+            <p><?php echo esc_html__('Follow these steps to connect your Google account and start syncing your form data with Google Sheets.', 'gsheetconnector-gravity-forms'); ?>
+            </p>
+            <div class="gsc-slider-wrapper gscgff-connection-guide-slider mt-30">
+                <div class="gsc-slider">
 
-                            <div class="gsc-slider-headers fw-600 mb-10 text-dark">
-                                <?php esc_html_e('Step-1 Connect Your Google Account', 'gsheetconnector-gravity-forms'); ?>
-                                <a href="#" class="i-help"
-                                    hover-tooltip="<?php echo esc_html__('Sign in with your Google account to start the automatic Google Sheets integration.', 'gsheetconnector-gravity-forms'); ?>">
-                                    <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
-                                            fill="#080341" />
-                                    </svg>
-                                </a>
-                            </div>
-                            <a href="https://gmail.com/" target="_blank"
-                                class="link"><?php echo esc_html(__('Sign in with Google', 'gsheetconnector-gravity-forms')); ?></a>
+                    <div class="gsc-slide">
 
-                            <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step1.png"
-                                alt="" />
-
-
+                        <div class="gsc-slider-headers fw-600 mb-10 text-dark">
+                            <?php esc_html_e('Step-1 Connect Your Google Account', 'gsheetconnector-gravity-forms'); ?>
+                            <a href="#" class="i-help"
+                                hover-tooltip="<?php echo esc_html__('Sign in with your Google account to start the automatic Google Sheets integration.', 'gsheetconnector-gravity-forms'); ?>">
+                                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
+                                        fill="#080341" />
+                                </svg>
+                            </a>
                         </div>
+                        <a href="https://gmail.com/" target="_blank"
+                            class="link"><?php echo esc_html(__('Sign in with Google', 'gsheetconnector-gravity-forms')); ?></a>
 
-                        <div class="gsc-slide">
-                            <div class="gsc-slider-headers fw-600 mb-10 text-dark">
-                                <?php esc_html_e('Step-2 Choose Google Account', 'gsheetconnector-gravity-forms'); ?> <a
-                                    href="#" class="i-help"
-                                    hover-tooltip="<?php echo esc_html__('Choose the Google account where your Sheets are stored.', 'gsheetconnector-gravity-forms'); ?>">
-                                    <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
-                                            fill="#080341" />
-                                    </svg></a>
-                            </div>
-                            <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
-                                target="_blank" class="link">
-                                <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
-                            <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step2.png"
-                                alt="Step-2 Choose Google Account" />
-                        </div>
+                        <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step1.png"
+                            alt="" />
 
-                        <div class="gsc-slide">
-                            <div class="gsc-slider-headers fw-600 mb-10 text-dark">
-                                <?php esc_html_e('Step-3 Review Access Information', 'gsheetconnector-gravity-forms'); ?> <a
-                                    href="#" class="i-help"
-                                    hover-tooltip="<?php echo esc_html__('Google will show what information the plugin can access.', 'gsheetconnector-gravity-forms'); ?>">
-                                    <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
-                                            fill="#080341" />
-                                    </svg></a>
-                            </div>
-                            <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
-                                target="_blank" class="link">
-                                <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
-
-
-                            <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step3.png"
-                                alt="Step-3 Review Access Information" />
-                        </div>
-
-                        <div class="gsc-slide">
-                            <div class="gsc-slider-headers fw-600 mb-10 text-dark">
-                                <?php esc_html_e('Step-4 Grant Required Permissions', 'gsheetconnector-gravity-forms'); ?>
-                                <a href="#" class="i-help"
-                                    hover-tooltip="<?php echo esc_html__('Allow required permissions for Google Sheets and Drive access.', 'gsheetconnector-gravity-forms'); ?>">
-                                    <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
-                                            fill="#080341" />
-                                    </svg></a>
-                            </div>
-                            <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
-                                target="_blank" class="link">
-                                <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
-
-
-                            <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step4.png"
-                                alt="Step-4 Grant Required Permissions" />
-                        </div>
-
-                        <div class="gsc-slide">
-                            <div class="gsc-slider-headers fw-600 mb-10 text-dark">
-                                <?php esc_html_e('Step-5 Save Authentication Code', 'gsheetconnector-gravity-forms'); ?> <a
-                                    href="#" class="i-help"
-                                    hover-tooltip="<?php echo esc_html__('Save the authentication code to complete the Google account connection.', 'gsheetconnector-gravity-forms'); ?>">
-                                    <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
-                                            fill="#080341" />
-                                    </svg></a>
-                            </div>
-                            <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
-                                target="_blank" class="link">
-                                <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
-
-
-                            <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step5.png"
-                                alt="Step-5 Save Authentication Code" />
-                        </div>
-
-
-                        <div class="gsc-slide">
-                            <div class="gsc-slider-headers fw-600 mb-10 text-dark">
-                                <?php esc_html_e('Step-6 Integration Completed', 'gsheetconnector-gravity-forms'); ?> <a
-                                    href="#" class="i-help"
-                                    hover-tooltip="<?php echo esc_html__('Your Google account is now successfully connected.', 'gsheetconnector-gravity-forms'); ?>">
-                                    <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                            d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
-                                            fill="#080341" />
-                                    </svg></a>
-                            </div>
-                            <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
-                                target="_blank" class="link">
-                                <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
-                            <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step6.png"
-                                alt="Step-6 Integration Completed" />
-                        </div>
 
                     </div>
 
-                    <button class="gsc-nav prev">❮</button>
-                    <button class="gsc-nav next">❯</button>
+                    <div class="gsc-slide">
+                        <div class="gsc-slider-headers fw-600 mb-10 text-dark">
+                            <?php esc_html_e('Step-2 Choose Google Account', 'gsheetconnector-gravity-forms'); ?> <a
+                                href="#" class="i-help"
+                                hover-tooltip="<?php echo esc_html__('Choose the Google account where your Sheets are stored.', 'gsheetconnector-gravity-forms'); ?>">
+                                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
+                                        fill="#080341" />
+                                </svg></a>
+                        </div>
+                        <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
+                            target="_blank" class="link">
+                            <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
+                        <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step2.png"
+                            alt="Step-2 Choose Google Account" />
+                    </div>
+
+                    <div class="gsc-slide">
+                        <div class="gsc-slider-headers fw-600 mb-10 text-dark">
+                            <?php esc_html_e('Step-3 Review Access Information', 'gsheetconnector-gravity-forms'); ?> <a
+                                href="#" class="i-help"
+                                hover-tooltip="<?php echo esc_html__('Google will show what information the plugin can access.', 'gsheetconnector-gravity-forms'); ?>">
+                                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
+                                        fill="#080341" />
+                                </svg></a>
+                        </div>
+                        <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
+                            target="_blank" class="link">
+                            <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
+
+
+                        <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step3.png"
+                            alt="Step-3 Review Access Information" />
+                    </div>
+
+                    <div class="gsc-slide">
+                        <div class="gsc-slider-headers fw-600 mb-10 text-dark">
+                            <?php esc_html_e('Step-4 Grant Required Permissions', 'gsheetconnector-gravity-forms'); ?>
+                            <a href="#" class="i-help"
+                                hover-tooltip="<?php echo esc_html__('Allow required permissions for Google Sheets and Drive access.', 'gsheetconnector-gravity-forms'); ?>">
+                                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
+                                        fill="#080341" />
+                                </svg></a>
+                        </div>
+                        <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
+                            target="_blank" class="link">
+                            <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
+
+
+                        <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step4.png"
+                            alt="Step-4 Grant Required Permissions" />
+                    </div>
+
+                    <div class="gsc-slide">
+                        <div class="gsc-slider-headers fw-600 mb-10 text-dark">
+                            <?php esc_html_e('Step-5 Save Authentication Code', 'gsheetconnector-gravity-forms'); ?> <a
+                                href="#" class="i-help"
+                                hover-tooltip="<?php echo esc_html__('Save the authentication code to complete the Google account connection.', 'gsheetconnector-gravity-forms'); ?>">
+                                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
+                                        fill="#080341" />
+                                </svg></a>
+                        </div>
+                        <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
+                            target="_blank" class="link">
+                            <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
+
+
+                        <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step5.png"
+                            alt="Step-5 Save Authentication Code" />
+                    </div>
+
+
+                    <div class="gsc-slide">
+                        <div class="gsc-slider-headers fw-600 mb-10 text-dark">
+                            <?php esc_html_e('Step-6 Integration Completed', 'gsheetconnector-gravity-forms'); ?> <a
+                                href="#" class="i-help"
+                                hover-tooltip="<?php echo esc_html__('Your Google account is now successfully connected.', 'gsheetconnector-gravity-forms'); ?>">
+                                <svg width="800px" height="800px" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M12 19.5C16.1421 19.5 19.5 16.1421 19.5 12C19.5 7.85786 16.1421 4.5 12 4.5C7.85786 4.5 4.5 7.85786 4.5 12C4.5 16.1421 7.85786 19.5 12 19.5ZM12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 16.9706 7.02944 21 12 21ZM12.75 15V16.5H11.25V15H12.75ZM10.5 10.4318C10.5 9.66263 11.1497 9 12 9C12.8503 9 13.5 9.66263 13.5 10.4318C13.5 10.739 13.3151 11.1031 12.9076 11.5159C12.5126 11.9161 12.0104 12.2593 11.5928 12.5292L11.25 12.7509V14.25H12.75V13.5623C13.1312 13.303 13.5828 12.9671 13.9752 12.5696C14.4818 12.0564 15 11.3296 15 10.4318C15 8.79103 13.6349 7.5 12 7.5C10.3651 7.5 9 8.79103 9 10.4318H10.5Z"
+                                        fill="#080341" />
+                                </svg></a>
+                        </div>
+                        <a href="https://www.gsheetconnector.com/docs/gravity-forms-gsheetconnector/integration-with-google-existing-method"
+                            target="_blank" class="link">
+                            <?php esc_html_e('check our detailed guideline', 'gsheetconnector-gravity-forms'); ?></a>
+                        <img src="<?php echo esc_url(GRAVITY_GOOGLESHEET_URL); ?>/assets/image/existing-step6.png"
+                            alt="Step-6 Integration Completed" />
+                    </div>
+
                 </div>
 
-            </div> <!-- step-guide-col #end -->
-        </div>
+                <button class="gsc-nav prev">❮</button>
+                <button class="gsc-nav next">❯</button>
+            </div>
 
-
+        </div> <!-- step-guide-col #end -->
     </div>
+
+
+</div>
 
 <?php
 if (class_exists('gscgf_error_logs')) {
-    $logs = new gscgf_error_logs();// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+    $logs = new gscgf_error_logs(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
     $logs->gsgf_render_page_html();
 }
 ?>
@@ -781,7 +794,10 @@ if (class_exists('gscgf_error_logs')) {
         <p class="gsc-modal-text"><?php echo esc_html__('Are you sure you want to deactivate Google Sheets integration?
             This will stop syncing your form entries.', 'gsheetconnector-gravity-forms'); ?>
         </p>
-
+        <?php
+        /* translators: %s: Google account email. */
+        GravityForms_GsFree_Connector_Utility::gscgff_render_connected_email(__('Currently connected as %s. Note this account, you will need to sign in with it again.', 'gsheetconnector-gravity-forms'), 'gsc-modal-text');
+        ?>
         <div class="popup-actions d-flex justify-center gap-10">
             <button type="button" class="btn deactivate-btn" id="gscgff-deactive-popup-free-cancel">
                 <?php echo esc_html__('Cancel', 'gsheetconnector-gravity-forms'); ?>

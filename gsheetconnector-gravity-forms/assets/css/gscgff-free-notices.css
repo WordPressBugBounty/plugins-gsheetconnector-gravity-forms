@@ -1,0 +1,83 @@
+.gscgff-activate-banner {
+   display: flex;
+    align-items: center;
+    gap: 25px;
+    background: linear-gradient(90deg, #eff6ff, #ffffff);
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 5px 18px;
+    margin: 40px 20px 20px;
+    position: relative;
+}
+
+.gscgff-activate-logo img {
+  width: 100%;
+  max-width: 240px;
+  object-fit: contain;
+}
+
+.gscgff-activate-content-header {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e3a8a;
+  line-height: normal;
+}
+
+.gscgff-activate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.gscgff-btn-activate,
+.gscgff-btn-activate:visited {
+  background: #2563eb;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.gscgff-btn-activate:hover,
+.gscgff-btn-activate:focus,
+.gscgff-btn-activate:active {
+  background: #1d4ed8;
+  color: #fff;
+  text-decoration: none;
+}
+
+.gscgff-btn-activate:focus,
+.gscgff-btn-activate:active {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2563eb;
+}
+
+.gscgff-btn-secondary,
+.gscgff-btn-secondary:visited {
+  text-decoration: underline;
+  color: #000;
+}
+
+.gscgff-btn-secondary:hover,
+.gscgff-btn-secondary:focus,
+.gscgff-btn-secondary:active {
+  text-decoration: underline;
+  color: #000;
+}
+
+.gscgff-upgrade-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 16px;
+  color: #787c82;
+}

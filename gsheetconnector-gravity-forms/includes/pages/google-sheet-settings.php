@@ -26,7 +26,9 @@ if ($active_tab == 'integration') {
     $active_tab_name = 'Settings';// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 } elseif ($active_tab == 'gs-gravityform-system-info') {
     $active_tab_name = 'System Status';// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-} elseif ($active_tab == 'extension') {
+} elseif ($active_tab == 'gdpr-privacy-policy') {
+    $active_tab_name = 'GDPR & Privacy Policy';// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+}elseif($active_tab == 'extension'){
     $active_tab_name = 'Extensions';// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 }
 
@@ -381,6 +383,7 @@ $has_notice =// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPre
         'integration' => esc_html__('Integration', 'gsheetconnector-gravity-forms'),
         'gsc_gravityform_settings' => esc_html__('Settings', 'gsheetconnector-gravity-forms'),
         'gsc_gravityform_system_info' => esc_html__('System Status', 'gsheetconnector-gravity-forms'),
+        'gdpr-privacy-policy' => esc_html__('GDPR & Privacy Policy', 'gsheetconnector-gravity-forms'),
         'extension' => esc_html__('Extensions', 'gsheetconnector-gravity-forms'),
     );
 
@@ -412,6 +415,9 @@ $has_notice =// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPre
             break;
         case 'gsc_gravityform_system_info':
             include(GRAVITY_GOOGLESHEET_PATH . "includes/pages/gs-gravityform-system-info.php");
+            break;
+        case 'gdpr-privacy-policy':
+            include(GRAVITY_GOOGLESHEET_PATH . "includes/pages/gs-gravityform-privacy-gdpr.php");
             break;
         case 'extension':
             include(GRAVITY_GOOGLESHEET_PATH . "includes/pages/extensions.php");

@@ -578,7 +578,10 @@ public function gsheet_print_google_account_email()
    $google_sheet->auth();
    $email = $google_sheet->gsheet_get_google_account_email();
 
-   update_option("gfgs_email_account", $email);
+   // Never overwrite a stored email with an empty one (failed userinfo call).
+   if (!empty($email)) {
+    update_option("gfgs_email_account", $email);
+   }
 
    return $email;
  } catch (Exception $e) {

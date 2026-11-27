@@ -17,6 +17,8 @@ class GFGS_Connector_Service
 {
 
     protected $_short_title = 'Googlesheet';
+     /* Tracks which notices ('privacy' / 'gdpr') have already been rendered during the current page load. */
+    private static $gscgff_rendered_notices = array();
 
     /**
      *  Set things up.
@@ -57,11 +59,21 @@ class GFGS_Connector_Service
         /* snooze notitiacation  */
         add_action('wp_ajax_gscgff_snooze_notice', array($this, 'gscgff_snooze_notice_callback'));
 
-        /** getting connected feed data  */
-        add_action('wp_ajax_gscgff_paginate_feed_list', array($this, 'gscgff_paginate_feed_list'));
-
         /** clear error log table  */
         add_action('wp_ajax_gscgff_clear_error_logs', array($this, 'gscgff_clear_error_logs'));
+
+        /* live form preview on the GDPR & Privacy Policy tab */
+        add_action('wp_ajax_gscgff_preview_form', array($this, 'gscgff_preview_form_callback'));
+
+        add_action('wp_ajax_gscgff_save_privacy_setting',array($this,'gscgff_save_privacy_setting_callback'));
+
+         /* append the GDPR / Privacy notice and branding credit below Gravity Forms */
+        add_filter('gform_get_form_filter', array($this, 'gscgff_append_frontend_privacy_notice'), 10, 2);
+
+        /* fallback: append the Privacy Policy notice to the Privacy Policy page content */
+         add_filter('the_content', array($this, 'gscgff_append_page_notice_fallback'), 20);
+
+        add_action('wp_enqueue_scripts', array($this, 'gscgff_register_frontend_css'));
     }
 
     /**
@@ -521,6 +533,59 @@ class GFGS_Connector_Service
     }
 
     /**
+     * Get all Google Sheets feeds with form, feed and sheet names.
+     *
+     * Same data as the feed table on the plugin dashboard page.
+     *
+     * @since 1.7.0
+     * @return array[] Each item: form_id, form_title, feed_name, sheet_id, sheet_name, tab_id, tab_name.
+     */
+    public function gscgff_get_feed_sheet_list()
+    {
+        global $wpdb;
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $rows = $wpdb->get_results(
+            "SELECT f.id, f.meta, f.form_id, gf.title AS form_title
+            FROM {$wpdb->prefix}gf_addon_feed f
+            LEFT JOIN {$wpdb->prefix}gf_form gf ON gf.id = f.form_id
+            WHERE f.addon_slug = 'gsheetconnector-gravity-forms'
+            ORDER BY f.id DESC"
+        );
+
+        $feeds = array();
+        if (empty($rows)) {
+            return $feeds;
+        }
+
+        foreach ($rows as $row) {
+            $meta     = maybe_unserialize($row->meta);
+            $settings = is_array($meta) ? $meta : json_decode($meta, true);
+
+            if (empty($settings)) {
+                continue;
+            }
+
+            $sheet_id   = isset($settings['gf-gs-sheet-id']) ? $settings['gf-gs-sheet-id'] : '';
+            $sheet_name = isset($settings['gf-gs-sheet-name']) ? $settings['gf-gs-sheet-name'] : '';
+            $tab_id     = isset($settings['gf-gs-tab-id']) ? $settings['gf-gs-tab-id'] : '';
+            $tab_name   = isset($settings['gf-gs-sheet-tab-name']) ? $settings['gf-gs-sheet-tab-name'] : '';
+
+            $feeds[] = array(
+                'form_id'    => (int) $row->form_id,
+                'form_title' => ! empty($row->form_title) ? $row->form_title : '',
+                'feed_name'  => isset($settings['feedName']) ? $settings['feedName'] : '',
+                'sheet_id'   => $sheet_id,
+                'sheet_name' => $sheet_name,
+                'tab_id'     => $tab_id,
+                'tab_name'   => $tab_name,
+            );
+        }
+
+        return $feeds;
+    }
+
+    /**
      * Save uninstall settings via AJAX.
      *
      * Handles:
@@ -862,122 +927,6 @@ class GFGS_Connector_Service
         wp_send_json_success();
     }
 
-    public function gscgff_paginate_feed_list()
-    {
-        check_ajax_referer('gscgff-pagination-nonce', 'security');
-        $gscgff_paged    = isset($_POST['paged']) ? absint($_POST['paged']) : 1;
-        $gscgff_per_page = 3;
-
-        global $wpdb;
-        $gscgff_feed_sheet_list = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-            "SELECT f.id, f.meta, f.form_id, gf.title AS form_title
-            FROM {$wpdb->prefix}gf_addon_feed f
-            LEFT JOIN {$wpdb->prefix}gf_form gf ON gf.id = f.form_id
-            WHERE f.addon_slug = 'gsheetconnector-gravity-forms'
-            ORDER BY f.id DESC"
-        );
-
-        $gscgff_result = $this->gscgff_render_feed_page($gscgff_feed_sheet_list, $gscgff_paged, $gscgff_per_page);
-        wp_send_json_success($gscgff_result);
-    }
-
-
-    public function gscgff_render_feed_page($gscgff_feed_sheet_list, $gscgff_paged, $gscgff_per_page)
-    {
-
-        $gscgff_all_feeds = array();
-        if (! empty($gscgff_feed_sheet_list)) {
-            foreach ($gscgff_feed_sheet_list as $row) {
-
-                $post_content            = maybe_unserialize($row->meta);
-                $get_post_content_array  = is_array($post_content) ? $post_content : json_decode($post_content, true);
-
-                if (empty($get_post_content_array)) {
-                    continue; // skip forms with no feeds set up
-                }
-
-                $gscgff_all_feeds[] = array(
-                    'form_id'    => $row->id,
-                    'form_title' => ! empty($row->form_title) ? $row->form_title : '',
-                    'feed_name'  => isset($get_post_content_array['feedName']) ? $get_post_content_array['feedName'] : '',
-                    'sheet_name' => isset($get_post_content_array['gf-gs-sheet-name']) ? $get_post_content_array['gf-gs-sheet-name'] : '',
-                    'sheet_id'   => isset($get_post_content_array['gf-gs-sheet-id']) ? $get_post_content_array['gf-gs-sheet-id'] : '',
-                    'tab_id'     => isset($get_post_content_array['gf-gs-tab-id']) ? $get_post_content_array['gf-gs-tab-id'] : '',
-                    'tab_name'   => isset($get_post_content_array['gf-gs-sheet-tab-name']) ? $get_post_content_array['gf-gs-sheet-tab-name'] : '',
-                );
-            }
-        }
-
-        $gscgff_total_rows  = count($gscgff_all_feeds);
-        $gscgff_total_pages = (int) ceil($gscgff_total_rows / $gscgff_per_page);
-        $gscgff_paged       = max(1, min($gscgff_paged, max(1, $gscgff_total_pages)));
-        $gscgff_offset      = ($gscgff_paged - 1) * $gscgff_per_page;
-
-        $gscgff_list_paged = array_slice($gscgff_all_feeds, $gscgff_offset, $gscgff_per_page);
-
-        ob_start();
-        if (! empty($gscgff_list_paged)) {
-            foreach ($gscgff_list_paged as $feed) {
-
-?>
-                <tr>
-                    <td><?php echo esc_html($feed['form_title']); ?></td>
-                    <td>
-                        <a href="<?php echo esc_url(admin_url('admin.php?page=gf_edit_forms&view=settings&subview=gsheetconnector-gravity-forms&id=' . urlencode($feed['form_id']))); ?>" target="_blank">
-                            <?php echo esc_html($feed['feed_name']); ?>
-                        </a>
-                    </td>
-                    <td>
-                        <?php if (! empty($feed['sheet_id'])) { ?>
-                            <a href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($feed['sheet_id']) . '/edit#gid=' . rawurlencode($feed['tab_id'])); ?>" target="_blank">
-                                <?php echo esc_html($feed['sheet_name']); ?><?php echo ! empty($feed['tab_name']) ? ' — ' . esc_html($feed['tab_name']) : ''; ?>
-                            </a>
-                        <?php } else { ?>
-                            <span class="gscgff-not-connected"><?php echo esc_html__('Not connected', 'gsheetconnector-gravity-forms'); ?></span>
-                        <?php } ?>
-                    </td>
-                </tr>
-            <?php
-            }
-        } else {
-            ?>
-            <tr>
-                <td colspan="3" class="gscgff-feed-empty-cell">
-                    <div class="gscgff-feed-empty text-center">
-                        <div class="heading">
-                            <?php echo esc_html__('No Form Feeds Created Yet', 'gsheetconnector-gravity-forms'); ?>
-                        </div>
-                        <p><?php echo esc_html__('Connect your form to Google Sheets to automatically sync submissions in real time. Create a feed to start sending data to your spreadsheet.', 'gsheetconnector-gravity-forms'); ?></p>
-                        <a class="btn btn-primary link-hover-white"
-                            href="<?php echo esc_url(admin_url('admin.php?page=gf_edit_forms')); ?>" target="_blank">
-                            <?php echo esc_html__('Create Feed', 'gsheetconnector-gravity-forms'); ?>
-                        </a>
-                    </div>
-                </td>
-            </tr>
-            <?php
-        }
-        $gscgff_rows_html = ob_get_clean();
-
-        ob_start();
-        if ($gscgff_total_pages > 1) {
-            for ($i = 1; $i <= $gscgff_total_pages; $i++) {
-            ?>
-                <a href="javascript:void(0);"
-                    class="text-decoration-none gscgff-page-link <?php echo ($i === $gscgff_paged) ? 'active' : ''; ?>"
-                    data-page="<?php echo esc_attr($i); ?>">
-                    <?php echo esc_html($i); ?>
-                </a>
-<?php
-            }
-        }
-        $gscgff_pagination_html = ob_get_clean();
-
-        return array(
-            'rows_html'       => $gscgff_rows_html,
-            'pagination_html' => $gscgff_pagination_html,
-        );
-    }
 
     public function gscgff_clear_error_logs()
     {
@@ -1004,6 +953,277 @@ class GFGS_Connector_Service
         $wpdb->query("TRUNCATE TABLE {$table}");
         wp_send_json_success(array('message' => esc_html__('Logs are cleared.', 'gsheetconnector-gravity-forms')));
     }
+
+    public function gscgff_default_privacy_text()
+    {
+        $google_link = '<a href="' . esc_url('https://policies.google.com/privacy') . '" target="_blank" rel="noopener noreferrer">'
+            . esc_html__('Privacy Policy', 'gsheetconnector-gravity-forms') . '</a>';
+
+        $gsc_link = '<a href="' . esc_url('https://www.gsheetconnector.com/privacy-policy') . '" target="_blank" rel="noopener noreferrer">'
+            . esc_html__('GSheetConnector Privacy Policy', 'gsheetconnector-gravity-forms') . '</a>';
+
+        $html  = '<p><strong>' . esc_html__('Contact Form Submissions and Google Sheets Integration', 'gsheetconnector-gravity-forms') . '</strong></p>';
+        $html .= '<p>' . esc_html__('When you submit an inquiry through our website\'s contact forms, we collect the personal information you provide, such as your name, email address, phone number, and message details, for the purpose of processing your submission, responding to your inquiry, and providing relevant support.', 'gsheetconnector-gravity-forms') . '</p>';
+
+        $html .= '<p><strong>' . esc_html__('Use of Third-Party Services', 'gsheetconnector-gravity-forms') . '</strong></p>';
+        $html .= '<p>' . esc_html__('To manage and process form submissions, we may use the following third-party services:', 'gsheetconnector-gravity-forms') . '</p>';
+        $html .= '<ul>';
+        $html .= '<li><strong>' . esc_html__('Google Sheets (Google LLC):', 'gsheetconnector-gravity-forms') . '</strong> '
+            . esc_html__('When a form is connected to Google Sheets, the submitted information may be transmitted to and stored in the connected Google spreadsheet. This allows us to organize submissions, manage inquiries, and follow up on requests. Google\'s handling of personal information is described in its', 'gsheetconnector-gravity-forms')
+            . ' ' . $google_link . '.</li>';
+        $html .= '<li><strong>' . esc_html__('GSheetConnector:', 'gsheetconnector-gravity-forms') . '</strong> '
+            . esc_html__('We use GSheetConnector to integrate supported website forms with Google Sheets. The integration facilitates the transfer of form submission data between the website and the connected Google services. For more information about GSheetConnector\'s data handling practices, please review the', 'gsheetconnector-gravity-forms')
+            . ' ' . $gsc_link . '.</li>';
+        $html .= '</ul>';
+
+        $html .= '<p><strong>' . esc_html__('Data Sharing and Retention', 'gsheetconnector-gravity-forms') . '</strong></p>';
+        $html .= '<p>' . esc_html__('We do not sell personal information collected through our contact forms. Access to submitted information is limited to authorized personnel and service providers as necessary for the purposes described in this policy.', 'gsheetconnector-gravity-forms') . '</p>';
+        $html .= '<p>' . esc_html__('We retain personal information only for as long as reasonably necessary to fulfill the purpose for which it was collected, provide support, maintain relevant records, or comply with applicable legal obligations. When the information is no longer required, we take appropriate steps to delete it, subject to applicable retention requirements.', 'gsheetconnector-gravity-forms') . '</p>';
+
+        $html .= '<p><strong>' . esc_html__('Your Privacy Rights', 'gsheetconnector-gravity-forms') . '</strong></p>';
+        $html .= '<p>' . esc_html__('Depending on your location and applicable data protection laws, you may have the right to request access to, correction of, or deletion of your personal information, or to object to or restrict certain processing activities. To exercise applicable rights or ask questions about how your information is handled, please contact us using the contact details provided on this website.', 'gsheetconnector-gravity-forms') . '</p>';
+
+        return $html;
+    }
+    /**
+     * Return the default GDPR notice text.
+     *
+     * @return string
+     */
+    public function gscgff_default_gdpr_text()
+    {
+        return '<span>' . esc_html__('Your form submission will be securely sent to and stored in Google Sheets to help us process your request and respond to your inquiry.', 'gsheetconnector-gravity-forms') . '</span>';
+    }
+
+    public function gscgff_preview_form_callback()
+    {
+
+        check_ajax_referer('gscgff-privacy-setting-ajax-nonce', 'nonce');
+
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Permission denied.', 'gsheetconnector-gravity-forms')));
+        }
+
+        $form_id = isset($_POST['form_id']) ? absint($_POST['form_id']) : 0;
+
+        if (!$form_id) {
+            wp_send_json_error(array('message' => __('Invalid form ID.', 'gsheetconnector-gravity-forms')));
+        }
+
+        if (!class_exists('GFAPI') || !GFAPI::get_form($form_id)) {
+            wp_send_json_error(array('message' => __('Gravity Form not found.', 'gsheetconnector-gravity-forms')));
+        }
+
+        $html = do_shortcode('[gravityform id="' . $form_id . '" title="false" description="false" ajax="false"]');
+
+        wp_send_json_success(array('html' => $html));
+    }
+
+    /**
+ * AJAX handler: save the Privacy Policy, GDPR notice and branding settings in one request.
+ *
+ * @return void
+ */
+public function gscgff_save_privacy_setting_callback()
+{
+   check_ajax_referer('gscgff-privacy-setting-ajax-nonce', 'nonce');
+
+   if (!current_user_can('manage_options')) {
+      wp_send_json_error(array('message' => __('Permission denied.', 'gsheetconnector-gravity-forms')));
+   }
+
+   $branding_display = isset($_POST['gscgff_branding_display'])
+      ? sanitize_key(wp_unslash($_POST['gscgff_branding_display']))
+      : 'visible';
+
+   $settings = array(
+      'privacy' => array(
+         'enabled' => isset($_POST['gscgff_privacy_enable']) && (int) $_POST['gscgff_privacy_enable'] === 1 ? 1 : 0,
+         'text'    => isset($_POST['gscgff_privacy_text']) ? wp_kses_post(wp_unslash($_POST['gscgff_privacy_text'])) : '',
+         'page_id' => 0,
+      ),
+      'gdpr' => array(
+         'enabled' => isset($_POST['gscgff_gdpr_enable']) && (int) $_POST['gscgff_gdpr_enable'] === 1 ? 1 : 0,
+         'text'    => isset($_POST['gscgff_gdpr_text']) ? wp_kses_post(wp_unslash($_POST['gscgff_gdpr_text'])) : '',
+         'page_id' => 0,
+      ),
+      'branding' => array(
+         'enabled'  => isset($_POST['gscgff_branding_enable']) && (int) $_POST['gscgff_branding_enable'] === 1 ? 1 : 0,
+         'display'  => ('hidden' === $branding_display) ? 'hidden' : 'visible',
+         'nofollow' => isset($_POST['gscgff_branding_nofollow']) && (int) $_POST['gscgff_branding_nofollow'] === 1 ? 1 : 0,
+      ),
+   );
+
+   update_option('gscgff_privacy_settings', $settings);
+   wp_send_json_success(array('message' => __('Privacy, GDPR & Branding settings saved successfully.', 'gsheetconnector-gravity-forms')));
+}
+/**
+ * Append the saved GDPR / Privacy Policy notices and the branding credit below a Gravity Form.
+ *
+ * Hooked to gform_get_form_filter.
+ *
+ * @param string $form_string Rendered form markup.
+ * @param array  $form        The Gravity Forms form array.
+ * @return string
+ */
+public function gscgff_append_frontend_privacy_notice($form_string, $form = array())
+{
+   wp_enqueue_style('gscgff-frontend');
+
+   $notice_settings = $this->gscgff_get_notice_settings();
+
+   $gdpr_notice = $this->gscgff_build_notice_markup(
+      $notice_settings['gdpr'],
+      $this->gscgff_default_gdpr_text(),
+      'gscgfp-frontend-gdpr-notice',
+      'gdpr'
+   );
+
+   $privacy_notice = $this->gscgff_build_notice_markup(
+      $notice_settings['privacy'],
+      $this->gscgff_default_privacy_text(),
+      'gscgfp-frontend-privacy-notice',
+      'privacy'
+   );
+
+   $branding_notice = $this->gscgff_get_branding_html();
+
+   // Order: privacy notice, GDPR notice, branding credit.
+   // These builders escape their own output.
+   return $form_string . $privacy_notice . $gdpr_notice . $branding_notice;
+}
+
+/**
+ * Register the front-end stylesheet for the notices and branding credit.
+ * It is enqueued on demand when a Gravity Form is rendered.
+ *
+ * @return void
+ */
+public function gscgff_register_frontend_css()
+{
+   wp_register_style('gscgff-frontend', GRAVITY_GOOGLESHEET_URL . 'assets/css/gscgff-frontend.css', array(), GRAVITY_GOOGLESHEET_VERSION, 'all');
+}
+
+/**
+ * Append the Privacy Policy notice to the end of the Privacy Policy page's own
+ * content. Fallback for when that page has no Gravity Form of its own.
+ *
+ * @param string $content
+ * @return string
+ */
+public function gscgff_append_page_notice_fallback($content)
+{
+   if (!is_page() || !in_the_loop() || !is_main_query()) {
+      return $content;
+   }
+   // Already emitted below a form on this page -- don't repeat it.
+   if (!empty(self::$gscgff_rendered_notices['privacy'])) {
+      return $content;
+   }
+
+   $notice_settings = $this->gscgff_get_notice_settings();
+   $privacy_notice  = $this->gscgff_build_notice_markup(
+      $notice_settings['privacy'],
+      $this->gscgff_default_privacy_text(),
+      'gscgfp-frontend-privacy-notice',
+      'privacy'
+   );
+
+   if (!$privacy_notice) {
+      return $content;
+   }
+   wp_enqueue_style('gscgff-frontend');
+   return $content . $privacy_notice;
+}
+
+/**
+ * Read the privacy/gdpr settings option and fill in defaults for both blocks.
+ *
+ * @return array array('privacy' => array(...), 'gdpr' => array(...))
+ */
+private function gscgff_get_notice_settings()
+{
+   $settings = get_option('gscgff_privacy_settings', array());
+
+   $defaults = array(
+      'enabled' => 1,
+      'text'    => '',
+      'page_id' => 0,
+   );
+
+   return array(
+      'privacy' => wp_parse_args($settings['privacy'] ?? array(), $defaults),
+      'gdpr'    => wp_parse_args($settings['gdpr'] ?? array(), $defaults),
+   );
+}
+
+
+/**
+ * Return the "Powered by GSheetConnector" credit markup, or '' when disabled.
+ *
+ * @return string
+ */
+public function gscgff_get_branding_html()
+{
+   $all      = get_option('gscgff_privacy_settings', array());
+   $branding = wp_parse_args(
+      isset($all['branding']) && is_array($all['branding']) ? $all['branding'] : array(),
+      array('enabled' => 1, 'display' => 'visible', 'nofollow' => 1)
+   );
+
+   if (empty($branding['enabled']) || 'visible' !== $branding['display']) {
+      return '';
+   }
+
+   $rel = !empty($branding['nofollow']) ? 'nofollow' : '';
+
+   return '<p class="gscgfp-branding">'
+      . esc_html__('Powered by', 'gsheetconnector-gravity-forms') . ' '
+      . '<a href="' . esc_url('https://www.gsheetconnector.com/') . '" target="_blank" rel="' . esc_attr($rel) . '">GSheetConnector</a>'
+      . '</p>';
+}
+
+/**
+ * Build the markup for a single notice block (privacy or gdpr).
+ *
+ * @param array  $settings     Saved settings for this notice ('enabled','text','page_id').
+ * @param string $default_text Fallback text if none has been saved.
+ * @param string $css_class    CSS class used for this notice on the front end.
+ * @param string $type         'privacy' or 'gdpr' -- used to mark this notice as already rendered.
+ * @return string Empty string if the notice is disabled or not applicable to the current page.
+ */
+private function gscgff_build_notice_markup($settings, $default_text, $css_class, $type)
+{
+   if (empty($settings['enabled']) || (int) $settings['enabled'] !== 1) {
+      return '';
+   }
+
+   // The Privacy Policy notice belongs only on the site's designated
+   // Privacy Policy page (Settings > Privacy). Never show it elsewhere,
+   // and never in the admin form preview.
+   if ('privacy' === $type) {
+      if (is_admin() || !function_exists('is_privacy_policy') || !is_privacy_policy()) {
+         return '';
+      }
+   }
+
+   // Until the text is customised, the default notice text is shown.
+   $text = (string) ($settings['text'] ?? '');
+   if (trim(wp_strip_all_tags($text)) === '') {
+      $text = (string) $default_text;
+   }
+   if (trim(wp_strip_all_tags($text)) === '') {
+      return '';
+   }
+
+   self::$gscgff_rendered_notices[$type] = true;
+
+   return sprintf(
+      '<div class="%s">%s</div>',
+      esc_attr($css_class),
+      wp_kses_post($text)
+   );
+}
 }
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $GFGS_Connector_Service = new GFGS_Connector_Service();

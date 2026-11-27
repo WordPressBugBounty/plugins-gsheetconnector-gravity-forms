@@ -4,7 +4,7 @@ Tags: gravity forms, gravity forms google sheets, gravity forms to google sheets
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Author URI: https://www.gsheetconnector.com/
@@ -208,6 +208,17 @@ Your Gravity Forms submissions will now sync automatically to Google Sheets in r
 
 
 == Changelog ==
+
+= 1.7.0 (27-11-2026) =
+* Added: Chart.
+* Added: GDPR compliance.
+* Added: Repeater field support.
+* Added: Global notifications for license and authentication reminders.
+* Added: JetFormBuilder to the Extensions tab.
+* Added: Inactive plugins list added in system status.
+* Improved: Display the last connected authentication email address.
+* Improved: Display the connected Gmail account and authentication box in the inner feed section.
+* Improved: Compatibility with the Pro version's encrypted credentials.
 
 = 1.6.0 (29-10-2026) =
 * Improved: Extensions tab UI.

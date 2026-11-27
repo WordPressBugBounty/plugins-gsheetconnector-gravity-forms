@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
 $gravityfree_is_authenticated = false;
 $gravityfree_authenticated         = get_option('gravityforms_manual_setting'); // Auto
@@ -14,10 +14,7 @@ $gravityfree_show_setting          = 0;
 $gravityfree_selected_method       = '';
 $gravityfree_email_account         = '';
 
-
-
-
-if ($gravityfree_authenticated === '0' &&  $gravityfree_per !== $gravityfree_per_msg) {
+if ($gravityfree_authenticated === '0' &&  $gravityfree_per ==  'valid') {
 
 
     $gravityfree_google_sheet = new Gfgscf_googlesheet();
@@ -53,7 +50,7 @@ if ($gravityfree_authenticated === '0' &&  $gravityfree_per !== $gravityfree_per
 
                             <?php
 
-                            if (!empty($gravityfree_email_account)) {
+                            if (!empty($gravityfree_email_account) && $gravityfree_per !== $gravityfree_per_msg) {
                                 /** Connected Email box start   */ ?>
                                 <div class="gscgff-integration-box">
                                     <div class="gsc-google-auth-card d-flex flex-wrap gap-20 justify-between align-center mt-30 mb-30">
@@ -90,20 +87,101 @@ if ($gravityfree_authenticated === '0' &&  $gravityfree_per !== $gravityfree_per
                                             </tr>
                                         </thead>
                                         <tbody id="gscgff-feed-table-body">
-                                            <tr class="gscgff-feed-loading-row">
-                                                <td colspan="3">
-                                                    <span class="gscgff-loader"></span>
-                                                    <span class="gscgff-loader-text"><?php echo esc_html__('Loading feeds...', 'gsheetconnector-gravity-forms'); ?></span>
-                                                </td>
-                                            </tr>
+                                            <?php
+                                                global $wpdb;
+
+                                                $gscgff_feed_sheet_list = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+                                                    "SELECT f.id, f.meta, f.form_id, gf.title AS form_title
+                                                    FROM {$wpdb->prefix}gf_addon_feed f
+                                                    LEFT JOIN {$wpdb->prefix}gf_form gf ON gf.id = f.form_id
+                                                    WHERE f.addon_slug = 'gsheetconnector-gravity-forms'
+                                                    ORDER BY f.id DESC"
+                                                );
+
+                                               
+
+
+                                                $gscgff_all_feeds = array();
+
+                                                foreach ($gscgff_feed_sheet_list as $row) {
+
+                                                    $post_content            = maybe_unserialize($row->meta);
+                                                    $get_post_content_array  = is_array($post_content) ? $post_content : json_decode($post_content, true);
+
+
+
+                                                    if (empty($get_post_content_array)) {
+                                                        continue; // skip forms with no feeds set up
+                                                    }
+
+                                                   
+                                                    $sheet_id =  isset($get_post_content_array['gf-gs-sheet-id']) ? $get_post_content_array['gf-gs-sheet-id'] : '';
+                                                    $sheet_name =  isset($get_post_content_array['gf-gs-sheet-name']) ? $get_post_content_array['gf-gs-sheet-name'] : '';
+                                                    $tab_id =  isset($get_post_content_array['gf-gs-tab-id']) ? $get_post_content_array['gf-gs-tab-id'] : '';
+                                                    $tab_name = isset($get_post_content_array['gf-gs-sheet-tab-name']) ? $get_post_content_array['gf-gs-sheet-tab-name'] : '';
+                                                    
+
+
+                                                    $gscgff_all_feeds[] = array(
+                                                        'form_id'    => (int) $row->form_id,
+                                                        'form_title' => ! empty($row->form_title) ? $row->form_title : '',
+                                                        'feed_name'  => isset($get_post_content_array['feedName']) ? $get_post_content_array['feedName'] : '',
+                                                        'sheet_id'   => $sheet_id,
+                                                        'sheet_name' => $sheet_name,
+                                                        'tab_id'     => $tab_id,
+                                                        'tab_name'   => $tab_name,
+                                                    );
+
+                                                }
+                                               
+                                                if (! empty($gscgff_all_feeds)) {
+                                                    foreach ($gscgff_all_feeds as $feed) {
+
+                                                ?>
+                                                        <tr>
+                                                            <td><?php echo esc_html($feed['form_title']); ?></td>
+                                                            <td>
+                                                                <a href="<?php echo esc_url(admin_url('admin.php?page=gf_edit_forms&view=settings&subview=gsheetconnector-gravity-forms&id=' . intval($feed['form_id']))); ?>" target="_blank">
+                                                                    <?php echo esc_html($feed['feed_name']); ?>
+                                                                </a>
+                                                            </td>
+                                                            <td>
+                                                                <?php if (! empty($feed['sheet_id'])) { ?>
+                                                                    <a href="<?php echo esc_url('https://docs.google.com/spreadsheets/d/' . rawurlencode($feed['sheet_id']) . '/edit#gid=' . rawurlencode($feed['tab_id'])); ?>" target="_blank">
+                                                                        <?php echo esc_html($feed['sheet_name']); ?><?php echo ! empty($feed['tab_name']) ? ' — ' . esc_html($feed['tab_name']) : ''; ?>
+                                                                    </a>
+                                                                <?php } else { ?>
+                                                                    <span class="gscgff-not-connected"><?php echo esc_html__('Not connected', 'gsheetconnector-gravity-forms'); ?></span>
+                                                                <?php } ?>
+                                                            </td>
+                                                        </tr>
+                                                    <?php
+                                                    }
+                                                } else {
+                                                    ?>
+                                                    <tr>
+                                                        <td colspan="3" class="gscgff-feed-empty-cell">
+                                                            <div class="gscgff-feed-empty text-center">
+                                                                <div class="heading">
+                                                                    <?php echo esc_html__('No Form Feeds Created Yet', 'gsheetconnector-gravity-forms'); ?>
+                                                                </div>
+                                                                <p><?php echo esc_html__('Connect your form to Google Sheets to automatically sync submissions in real time. Create a feed to start sending data to your spreadsheet.', 'gsheetconnector-gravity-forms'); ?></p>
+                                                                <a class="btn btn-primary link-hover-white"
+                                                                    href="<?php echo esc_url(admin_url('admin.php?page=gf_edit_forms')); ?>" target="_blank">
+                                                                    <?php echo esc_html__('Create Feed', 'gsheetconnector-gravity-forms'); ?>
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                <?php
+                                                }
+                                               
+                                                ?>
                                         </tbody>
                                     </table>
 
-                                    <div class="gscgff-pagination d-flex justify-center gap-10 " id="gscgff-pagination-wrap">
-                                        <!-- page links injected via AJAX -->
-                                    </div>
-
-                                    <input type="hidden" id="gscgff-ajax-nonce-pagination" value="<?php echo esc_attr(wp_create_nonce('gscgff-pagination-nonce')); ?>" />
+                                  
+                                    
                                 </div>
 
                             <?php } else { ?>
@@ -344,6 +422,135 @@ if ($gravityfree_authenticated === '0' &&  $gravityfree_per !== $gravityfree_per
                 </div>
             </div>
 
+             <?php
+            /*
+             * Entries Dashboard -- at-a-glance stats and a trend/status chart
+             * for Gravity Forms entries. queries
+             * live in GFGS_Analytics (includes/class-gravityforms-analytics.php),
+             * markup/JSON shared with gfgs-analytics-charts.js.
+             */
+            if (!class_exists('GFGS_Analytics')) {
+                include GRAVITY_GOOGLESHEET_PATH . 'includes/class-gravityforms-analytics.php';
+            }
+
+            $gfgs_analytics = new GFGS_Analytics();
+
+            $gfgs_status_counts = $gfgs_analytics->gfgs_get_status_counts(0);
+            $gfgs_new_today     = $gfgs_analytics->gfgs_get_new_today_count(0);
+            $gfgs_filter_forms  = $gfgs_analytics->gfgs_get_forms_for_filter();
+            ?>
+             <div class="welcome-wrapper w-100 p-40 mb-30 mt-30">
+                    <div class="gfgs-entries-dashboard">
+
+                        <div class="welcome-heading mb-20">
+                            <span><?php echo esc_html__('Entries Dashboard', 'gsheetconnector-gravity-forms'); ?></span>
+                        </div>
+                        <p class="mb-30"><?php echo esc_html__('Track how your Gravity Forms submissions are coming in and which ones still need attention.', 'gsheetconnector-gravity-forms'); ?></p>
+
+                        <div class="gfgs-filter-form mb-20">
+                            <label for="gfgs-entries-filter-form"><?php echo esc_html__('Form', 'gsheetconnector-gravity-forms'); ?></label>
+
+                            <div class="select-all-display">
+                                <select id="gfgs-entries-filter-form" class="gsc-select select-forms-all">
+                                    <option value="0">
+                                        <?php
+                                        echo esc_html(
+                                            sprintf(
+                                                /* translators: %s: total entry count across every form. */
+                                                __('All Forms (%s)', 'gsheetconnector-gravity-forms'),
+                                                number_format_i18n($gfgs_status_counts['all'])
+                                            )
+                                        );
+                                        ?>
+                                    </option>
+
+                                    <?php foreach ($gfgs_filter_forms as $gfgs_form) : ?>
+                                        <option value="<?php echo esc_attr($gfgs_form['id']); ?>">
+                                            <?php
+                                            echo esc_html(
+                                                sprintf(
+                                                    /* translators: 1: form title, 2: this form's entry count. */
+                                                    __('%1$s (%2$s)', 'gsheetconnector-gravity-forms'),
+                                                    $gfgs_form['title'],
+                                                    number_format_i18n($gfgs_form['count'])
+                                                )
+                                            );
+                                            ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <span id="gfgs-entries-loader" class="loading d-none" aria-hidden="true"></span>
+                        </div>
+
+                        <input type="hidden" id="gfgs-dashboard-stats-nonce" value="<?php echo esc_attr(wp_create_nonce('gscgff-dashboard-stats')); ?>">
+
+                        <?php
+
+                        $gfgs_fallback_form_id = !empty($gfgs_filter_forms) ? (int) $gfgs_filter_forms[0]['id'] : 0;
+                        $gfgs_entries_base_url = admin_url('admin.php?page=gf_entries&view=entries&id=');
+                        ?>
+
+                        <div class="gfgs-stat-grid mb-30">
+                            <a target="_blank" href="<?php echo esc_url($gfgs_entries_base_url . $gfgs_fallback_form_id); ?>"
+                                class="gfgs-stat-card"
+                                id="gfgs-stat-total-link"
+                                data-base-url="<?php echo esc_url($gfgs_entries_base_url); ?>"
+                                data-fallback-form-id="<?php echo esc_attr($gfgs_fallback_form_id); ?>">
+                                <div class="gfgs-stat-icon gfgs-stat-icon-total">
+                                    <span class="dashicons dashicons-list-view"></span>
+                                </div>
+                                <div class="gfgs-stat-body">
+                                    <div class="gfgs-stat-label"><?php echo esc_html__('Total Entries', 'gsheetconnector-gravity-forms'); ?></div>
+                                    <div class="gfgs-stat-number" id="gfgs-stat-total"><?php echo esc_html(number_format_i18n($gfgs_status_counts['all'])); ?></div>
+                                </div>
+                            </a>
+
+                            <a target="_blank" href="<?php echo esc_url($gfgs_entries_base_url . $gfgs_fallback_form_id . '&filter=unread'); ?>"
+                                class="gfgs-stat-card"
+                                id="gfgs-stat-unread-link"
+                                data-base-url="<?php echo esc_url($gfgs_entries_base_url); ?>"
+                                data-fallback-form-id="<?php echo esc_attr($gfgs_fallback_form_id); ?>">
+                                <div class="gfgs-stat-icon gfgs-stat-icon-unread">
+                                    <span class="dashicons dashicons-email-alt"></span>
+                                </div>
+                                <div class="gfgs-stat-body">
+                                    <div class="gfgs-stat-label"><?php echo esc_html__('Unread', 'gsheetconnector-gravity-forms'); ?></div>
+                                    <div class="gfgs-stat-number" id="gfgs-stat-unread"><?php echo esc_html(number_format_i18n($gfgs_status_counts['unread'])); ?></div>
+                                </div>
+                            </a>
+
+                            <div class="gfgs-stat-card">
+                                <div class="gfgs-stat-icon gfgs-stat-icon-read">
+                                    <span class="dashicons dashicons-yes"></span>
+                                </div>
+                                <div class="gfgs-stat-body">
+                                    <div class="gfgs-stat-label"><?php echo esc_html__('Read', 'gsheetconnector-gravity-forms'); ?></div>
+                                    <div class="gfgs-stat-number" id="gfgs-stat-read"><?php echo esc_html(number_format_i18n($gfgs_status_counts['read'])); ?></div>
+                                </div>
+                            </div>
+
+                            <div class="gfgs-stat-card">
+                                <div class="gfgs-stat-icon gfgs-stat-icon-new">
+                                    <span class="dashicons dashicons-plus-alt2"></span>
+                                </div>
+                                <div class="gfgs-stat-body">
+                                    <div class="gfgs-stat-label"><?php echo esc_html__('New Today', 'gsheetconnector-gravity-forms'); ?></div>
+                                    <div class="gfgs-stat-number" id="gfgs-stat-new-today"><?php echo esc_html(number_format_i18n($gfgs_new_today)); ?></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <?php $gfgs_analytics->gfgs_render_entries_analytics(0); ?>
+
+                        <div class="text-right">
+                            <a href="<?php echo esc_url(admin_url('admin.php?page=gf_entries')); ?>" target="_blank" class="button gfgs-view-all-entries">
+                                <?php echo esc_html__('View All Entries', 'gsheetconnector-gravity-forms'); ?>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
 
             <!---Start PRO FEATURE--->
             <div class="pro-container mt-30 welcome-wrapper">

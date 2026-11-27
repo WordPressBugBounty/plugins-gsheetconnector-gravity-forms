@@ -189,6 +189,7 @@ jQuery(document).ready(function ($) {
     "#netplug-info-container",
   );
   accordionToggle("#gscgff-show-acplug-info-button", "#acplug-info-container");
+  accordionToggle("#gscgfp-show-inplug-info-button", "#gscgfp-inplug-info-container");
   accordionToggle("#gscgff-show-server-info-button", "#server-info-container");
   accordionToggle(
     "#gscgff-show-database-info-button",
