@@ -232,9 +232,100 @@
  }
  
  /**End Dashboard Section**/
-
-
+  /***Start Pro version header notice***/
+  .gsgf-free .pro-notice-bar-message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding-top: 15px;
+  }
+  .gsgf-free .pro-header-notice .pro-dismiss {
+    right: 0px;
+  }
+  /***End Pro version header notice***/
+  /****Start PRO Version for Integration tab manual and service***/
+  .gsgf-free .gsc-pro-card {
+    padding: 30px 25px;
+  }
+  /****End PRO Version for Integration tab manual and service***/
+  /***Start Pro Feed Setting Features***/
+  .gsgf-free .gsc-pro-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gsgf-free .gsc-pro-icon {
+    width: 55px;
+    height: 55px;
+  }
+  .gsgf-free .gsc-pro-tabs div {
+    font-size: 12px;
+  }
+  .gsgf-free .gsc-pro-grid ul {
+    margin-bottom: 20px;
+  }
+  /***End Pro Feed Setting Features***/
 }
+
+
+@media (max-width: 768px) {
+  /****Start PRO Version for Integration tab manual and service***/
+  .gsgf-free .gsc-pro-card {
+    padding: 25px 20px;
+    border-radius: 16px;
+  }
+
+  .gsgf-free .gsc-pro-headers .main-popup-heading {
+    font-size: 20px;
+  }
+
+  .gsgf-free .gsc-pro-headers p {
+    font-size: 14px;
+  }
+
+  .gsgf-free .gsc-feature-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .gsgf-free .gsc-feature-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .gsgf-free .gsc-pro-actions {
+    flex-direction: column;
+  }
+
+  .gsgf-free .gsc-pro-actions a {
+    width: 100%;
+    text-align: center;
+  }
+  /****End PRO Version for Integration tab manual and service***/
+  /***Start Pro Feed Setting Features***/
+  .gsgf-free .gsc-pro-promo {
+    padding: 20px;
+  }
+  .gsgf-free .gsc-pro-header h2 {
+    font-size: 18px;
+  }
+  .gsgf-free .gsc-pro-tabs {
+    flex-direction: column;
+  }
+  .gsgf-free .gsc-pro-tabs div {
+    border-right: none;
+    text-align: left;
+  }
+  .gsgf-free .gsc-pro-tabs div:last-child {
+    border-bottom: none;
+  }
+  .gsgf-free .gsc-pro-grid ul {
+    padding-inline-start: 20px;
+  }
+  /***End Pro Feed Setting Features***/
+}
+
 @media (max-width: 767px) {
   /***START NOTICE SLIDER***/
   .gsgf-free .notification-gsc-slider-arrows {
@@ -479,5 +570,35 @@
   }
   .gsgf-free .gsc-dashboard .gfgs-chart-card .para-heading {
     font-size: 14px;
+  }
+  /****Start PRO Version for Integration tab manual and service***/
+  .gsgf-free .gsc-pro-card {
+    padding: 20px 15px;
+  }
+
+  .gsgf-free .gsc-pro-headers .main-popup-heading {
+    font-size: 18px;
+  }
+  /****End PRO Version for Integration tab manual and service***/
+  /***Start Pro Feed Setting Features***/
+  .gsgf-free .gsc-pro-header h2 {
+    font-size: 16px;
+  }
+  .gsgf-free .gsc-pro-badge {
+    font-size: 11px;
+  }
+  .gsgf-free .gsc-pro-tabs div {
+    font-size: 12px;
+  }
+  .gsgf-free .gsc-pro-grid li {
+    font-size: 12px;
+  }
+  /***End Pro Feed Setting Features***/
+}
+
+/*webhook tab (since 1.7.1)*/
+@media (max-width: 600px) {
+  .gsgf-free .gsc-webhook-list {
+    padding: 16px;
   }
 }

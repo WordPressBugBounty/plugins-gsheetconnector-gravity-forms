@@ -41,6 +41,13 @@ class Gforms_Gsheet_Connector extends GFFeedAddOn
     add_action('admin_init', array($this, 'after_save_form_settings'));
     add_action('gform_after_submission', array($this, 'after_submission'), 10, 2);
     add_action('admin_footer', array($this, 'add_gf_nonce'));
+
+    // "Export Feed" row action on the feed list.
+    add_filter($this->_slug . '_feed_actions', array($this, 'add_export_feed_action'), 10, 2);
+    add_action('admin_post_gscgff_export_feed', array($this, 'export_feed'));
+
+    // "Import Feed" popup on the feed list.
+    add_action('wp_ajax_gscgff_import_feed', array($this, 'import_feed'));
   }
 
 
@@ -1408,6 +1415,245 @@ class Gforms_Gsheet_Connector extends GFFeedAddOn
   }
 
   /**
+   * Add the "Export Feed" link after the Delete link in the feed list.
+   *
+   * @param array $actions Row action links.
+   * @param array $item    Feed shown in the current row.
+   * @return array
+   */
+  public function add_export_feed_action($actions, $item)
+  {
+    $feed_id = absint(rgar($item, 'id'));
+
+    $url = wp_nonce_url(
+      add_query_arg(
+        array(
+          'action' => 'gscgff_export_feed',
+          'fid' => $feed_id,
+        ),
+        admin_url('admin-post.php')
+      ),
+      'gscgff_export_feed_' . $feed_id
+    );
+
+    $actions['export'] = '<a href="' . esc_url($url) . '">' . esc_html__('Export Feed', 'gsheetconnector-gravity-forms') . '</a>';
+
+    return $actions;
+  }
+
+  /**
+   * Download a single feed's configuration as a JSON file.
+   *
+   * Handles admin-post.php?action=gscgff_export_feed.
+   *
+   * @return void
+   */
+  public function export_feed()
+  {
+    $feed_id = isset($_GET['fid']) ? absint(wp_unslash($_GET['fid'])) : 0;
+
+    check_admin_referer('gscgff_export_feed_' . $feed_id);
+
+    // Same permission that is required to open the feed list.
+    if (!$this->current_user_can_any($this->_capabilities_form_settings)) {
+      wp_die(esc_html__('You do not have permission to export this feed.', 'gsheetconnector-gravity-forms'), '', array('response' => 403));
+    }
+
+    $feed = $this->get_feed($feed_id);
+
+    if (empty($feed) || rgar($feed, 'addon_slug') !== $this->_slug) {
+      wp_die(esc_html__('Feed not found.', 'gsheetconnector-gravity-forms'), '', array('response' => 404));
+    }
+
+    $form = GFAPI::get_form($feed['form_id']);
+
+    // Field toggle states are not part of the export.
+    unset($feed['meta']['gsheet_field_maps_enable']);
+
+    $export = array(
+      'plugin' => $this->_slug,
+      'version' => $this->_version,
+      'form_id' => absint($feed['form_id']),
+      'form_title' => rgar($form, 'title'),
+      'feed_id' => absint($feed['id']),
+      'is_active' => (bool) $feed['is_active'],
+      'meta' => $feed['meta'],
+    );
+
+    $file_name = sanitize_file_name('gsheet-feed-' . $export['form_id'] . '-' . $export['feed_id'] . '.json');
+
+    nocache_headers();
+    header('Content-Type: application/json; charset=utf-8');
+    header('Content-Disposition: attachment; filename="' . $file_name . '"');
+
+    echo wp_json_encode($export, JSON_PRETTY_PRINT);
+    exit;
+  }
+
+  /**
+   * Add the "Import Feed" button and popup to the feed list.
+   *
+   * @param array|null $form Form whose feeds are listed.
+   * @return void
+   */
+  public function feed_list_page($form = null)
+  {
+    parent::feed_list_page($form);
+
+    // The feed list belongs to one form, so the feed is imported into it.
+    $form_id = absint(rgar($form, 'id') ? $form['id'] : rgget('id'));
+    ?>
+    <div class="gsgf-free gscgff-import">
+      <!-- Moved next to "Add New" by gfgs-connector.js -->
+      <button type="button" class="button gscgff-import__open d-none">
+        <?php esc_html_e('Import Feed', 'gsheetconnector-gravity-forms'); ?>
+      </button>
+
+      <div class="gscgff-import__popup gscgff-popup-overlay d-none">
+        <div class="gscgff-popup text-center" role="dialog" aria-modal="true" aria-labelledby="gscgff-import-title">
+          <div class="gsc-modal-title" id="gscgff-import-title"><?php esc_html_e('Import Feed', 'gsheetconnector-gravity-forms'); ?></div>
+          <p><?php esc_html_e('Upload a GSheetConnector for Gravity Forms feed file to import.', 'gsheetconnector-gravity-forms'); ?></p>
+
+          <form class="gscgff-import__form" method="post" enctype="multipart/form-data"
+            data-error="<?php esc_attr_e('Something went wrong. Please try again.', 'gsheetconnector-gravity-forms'); ?>">
+            <input type="hidden" name="action" value="gscgff_import_feed">
+            <input type="hidden" name="security" value="<?php echo esc_attr(wp_create_nonce('gscgff_import_feed')); ?>">
+            <input type="hidden" name="gscgff_target_form" value="<?php echo esc_attr($form_id); ?>">
+
+            <label class="gsc-upload-box mt-20 mb-20">
+              <input type="file" class="gscgff-import__file" name="gscgff_import_file" accept=".json,application/json" required>
+              <span class="gsc-upload-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="22" height="22" aria-hidden="true">
+                  <path d="M12 16V4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M8 8L12 4L16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M4 16V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="gsc-upload-text">
+                <strong><?php esc_html_e('Upload JSON File', 'gsheetconnector-gravity-forms'); ?></strong>
+                <span class="gscgff-import__filename"><?php esc_html_e('Click to select your .json file', 'gsheetconnector-gravity-forms'); ?></span>
+              </span>
+            </label>
+
+            <div class="gscgff-import__message gsc-msg mt-20 d-none" role="alert"></div>
+
+            <div class="popup-actions d-flex justify-center gap-10">
+              <button type="button" class="btn deactivate-btn gscgff-import__close"><?php esc_html_e('Cancel', 'gsheetconnector-gravity-forms'); ?></button>
+              <button type="submit" class="btn btn-primary gscgff-import__submit"><?php esc_html_e('Import', 'gsheetconnector-gravity-forms'); ?></button>
+              <span class="gscgff-import__loader"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <?php
+  }
+
+  /**
+   * AJAX: create a feed from an exported JSON file.
+   *
+   * @return void
+   */
+  public function import_feed()
+  {
+    if (!check_ajax_referer('gscgff_import_feed', 'security', false)) {
+      wp_send_json_error(__('Invalid security token. Reload the page and try again.', 'gsheetconnector-gravity-forms'), 403);
+    }
+
+    if (!$this->current_user_can_any($this->_capabilities_form_settings)) {
+      wp_send_json_error(__('You do not have permission to import feeds.', 'gsheetconnector-gravity-forms'), 403);
+    }
+
+    $form_id = isset($_POST['gscgff_target_form']) ? absint(wp_unslash($_POST['gscgff_target_form'])) : 0;
+    $form = $form_id ? GFAPI::get_form($form_id) : false;
+
+    if (!$form || !empty($form['is_trash'])) {
+      wp_send_json_error(__('The form could not be loaded. Reload the page and try again.', 'gsheetconnector-gravity-forms'));
+    }
+
+    $invalid_file = __('The import file is invalid or could not be uploaded.', 'gsheetconnector-gravity-forms');
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Temporary path, checked with is_uploaded_file().
+    $tmp_name = isset($_FILES['gscgff_import_file']['tmp_name']) ? $_FILES['gscgff_import_file']['tmp_name'] : '';
+
+    if (!$tmp_name || !is_uploaded_file($tmp_name) || filesize($tmp_name) > MB_IN_BYTES) {
+      wp_send_json_error($invalid_file);
+    }
+
+    // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local uploaded file.
+    $file = json_decode(file_get_contents($tmp_name), true);
+
+    if (!is_array($file) || rgar($file, 'plugin') !== $this->_slug || !is_array(rgar($file, 'meta'))) {
+      wp_send_json_error($invalid_file);
+    }
+
+    if (!isset($file['meta']['gf-gs-sheet-id'])) {
+      wp_send_json_error(__('This file does not contain a Google Sheets feed.', 'gsheetconnector-gravity-forms'));
+    }
+
+    // Sheet columns follow this form's field labels, so the feed only fits the form it came from.
+    // Form IDs differ between sites (local vs live), so match on the form title; fall back to the ID for files without a title.
+    $file_title = trim((string) rgar($file, 'form_title'));
+    if ('' !== $file_title) {
+      $is_same_form = 0 === strcasecmp($file_title, trim((string) rgar($form, 'title')));
+    } else {
+      $is_same_form = absint(rgar($file, 'form_id')) === $form_id;
+    }
+
+    if (!$is_same_form) {
+      wp_send_json_error(__('This feed was exported from a different form. Import it from the feed list of the form it was exported from.', 'gsheetconnector-gravity-forms'));
+    }
+
+    // Only the settings the free version uses are taken from the file.
+    $allowed_keys = array(
+      'feedName',
+      'gf-gs-sheet-name',
+      'gf-gs-sheet-id',
+      'gf-gs-sheet-tab-name',
+      'gf-gs-tab-id',
+      'gs_sheet_select_create_sheet',
+      'gsheet_sort_column_enabled',
+      'connected_account',
+      'sheet_details',
+    );
+
+    $meta = array();
+    foreach ($allowed_keys as $key) {
+      if (isset($file['meta'][$key]) && is_scalar($file['meta'][$key])) {
+        $meta[$key] = sanitize_text_field((string) $file['meta'][$key]);
+      }
+    }
+    $meta['feed_condition_conditional_logic_object'] = array();
+
+    // Give the new feed a name that is not already used on this form.
+    $names = array();
+    foreach ((array) $this->get_feeds($form_id) as $existing) {
+      $names[] = (string) rgars($existing, 'meta/feedName');
+    }
+
+    $base_name = rgar($meta, 'feedName') ? $meta['feedName'] : __('Imported Feed', 'gsheetconnector-gravity-forms');
+    $feed_name = $base_name;
+    $suffix = 1;
+    while (in_array($feed_name, $names, true)) {
+      $feed_name = $base_name . ' (' . ++$suffix . ')';
+    }
+    $meta['feedName'] = $feed_name;
+
+    $new_id = GFAPI::add_feed($form_id, $meta, $this->_slug);
+    if (is_wp_error($new_id)) {
+      wp_send_json_error(__('The feed could not be saved. Please try again.', 'gsheetconnector-gravity-forms'));
+    }
+
+    if (empty($file['is_active'])) {
+      GFAPI::update_feed_property($new_id, 'is_active', 0);
+    }
+
+    wp_send_json_success(array(
+      'message' => __('Feed imported.', 'gsheetconnector-gravity-forms'),
+      'redirect' => admin_url('admin.php?page=gf_edit_forms&view=settings&subview=' . $this->_slug . '&id=' . $form_id),
+    ));
+  }
+
+  /**
    * Insert data into Google Spreadsheet after form submission.
    *
    * @access public
@@ -1807,6 +2053,10 @@ class Gforms_Gsheet_Connector extends GFFeedAddOn
   //add nonce
   public function add_gf_nonce()
   {
+    // Only expose the nonce to users who can manage the plugin (same gate as the menu).
+    if (!gscgff_current_user_can_manage()) {
+      return;
+    }
     wp_nonce_field('gf-ajax-nonce', 'gf-ajax-nonce');
   }
 }

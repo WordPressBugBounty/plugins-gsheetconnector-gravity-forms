@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Gravity Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 16:10+0530\n"
-"PO-Revision-Date: 2026-11-27 17:21+0530\n"
+"POT-Creation-Date: 2026-12-14 18:00+0530\n"
+"PO-Revision-Date: 2026-12-14 20:00+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: it_IT <noreply@poforge.com>\n"
 "Language: it_IT\n"
@@ -12,6 +12,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
+
+msgid "You do not have permission to export this feed."
+msgstr "Non hai permessi per esportare questo feed."
+
+msgid "Upload a GSheetConnector for Gravity Forms feed file to import."
+msgstr "Carica un file feed GSheetConnector per Gravity Forms da importare."
+
+msgid "You do not have permission to import feeds."
+msgstr "Non hai permessi per importare feed."
+
+msgid ""
+"This feed was exported from a different form. Import it from the feed list of the "
+"form it was exported from."
+msgstr ""
+"Questo feed è stato esportato da un modulo diverso. Importalo dalla lista feed "
+"del modulo dal quale è stato esportato."
+
+msgid "Feed imported."
+msgstr "Feed importato."
+
+msgid "Webhooks need a newer version of Gravity Forms."
+msgstr "I webhooks necessitano di una versione più recente di Gravity Forms."
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Abbina ogni campo del modulo con la chiave che il tuo webhook si aspetta."
+
+msgid "Send Gravity form data to external services with webhooks."
+msgstr "Invia i dati del modulo Gravity a servizi esterni tramite webhooks."
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhook Feed eliminato con successo."
+
+msgid "Configure webhook feeds to send your Gravity Forms submissions"
+msgstr "Configura i feed webhook per inviare le tue sottomissioni di Gravity Forms"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Aggiungi Webhook Feed"
+
+msgid "- Close"
+msgstr "- Chiudi"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Gravity Form you "
+"want to connect."
+msgstr ""
+"Crea un webhook inserendo un nome per il webhook e selezionando il Gravity Form "
+"che desideri connettere."
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services. "
+msgstr ""
+"La versione gratuita include un feed webhook. Aggiorna a Pro per connettere più "
+"moduli e inviare le voci a più servizi di integrazione."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Il nome e l'URL del Webhook Feed sono obbligatori."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhook Feed aggiornato con successo."
 
 msgid "Feed Name"
 msgstr "Nome Feed"
@@ -356,6 +416,48 @@ msgstr "Dieci minuti"
 
 msgid "Name"
 msgstr "Nome"
+
+msgid "Export Feed"
+msgstr "Esporta feed"
+
+msgid "Feed not found."
+msgstr "Feed non trovato."
+
+msgid "Import Feed"
+msgstr "Importa feed"
+
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprova."
+
+msgid "Upload JSON File"
+msgstr "Carica file JSON"
+
+msgid "Click to select your .json file"
+msgstr "Clicca per selezionare il tuo file .json"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Import"
+msgstr "Importa"
+
+msgid "Invalid security token. Reload the page and try again."
+msgstr "Token di sicurezza non valido. Ricarica la pagina e riprova."
+
+msgid "The form could not be loaded. Reload the page and try again."
+msgstr "Il modulo non può essere caricato. Ricarica la pagina e riprova."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "Il file di importazione è invalido o non può essere caricato."
+
+msgid "This file does not contain a Google Sheets feed."
+msgstr "Questo file non contiene un feed di Google Sheets."
+
+msgid "Imported Feed"
+msgstr "Feed importato"
+
+msgid "The feed could not be saved. Please try again."
+msgstr "Il feed non può essere salvato. Si prega di riprovare."
 
 msgid "View Documentation"
 msgstr "Visualizza la documentazione"
@@ -1018,9 +1120,6 @@ msgstr "Disattiva plugin"
 
 msgid " Are you sure you want to deactivate this plugin?"
 msgstr "Sei sicuro di voler disattivare questo plugin?"
-
-msgid "Cancel"
-msgstr "Annulla"
 
 msgid ""
 "You`re using GSheetConnector for Gravity Forms. To unlock more features consider "
@@ -1861,6 +1960,136 @@ msgstr "Mappatura personalizzata"
 msgid "Video Tutorials"
 msgstr "Video tutorial"
 
+msgid "The requested webhook could not be found."
+msgstr "Il webhook richiesto non è stato trovato."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "Il modulo per questo webhook non è stato caricato."
+
+msgid "Form Field"
+msgstr "Campo del Modulo"
+
+msgid "Select a field"
+msgstr "Seleziona un campo"
+
+msgid "Webhook Key"
+msgstr "Chiave Webhook"
+
+msgid "Back to List"
+msgstr "Torna alla lista"
+
+msgid "Edit Webhook Feed"
+msgstr "Modifica Feed Webhook"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Scegli un modulo e imposta dove inviare le sue voci."
+
+msgid "Documentation"
+msgstr "Documentazione"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Inserisci il nome e l'URL del webhook per abilitare questo webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "Abilita Feed Webhook"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Attiva per inviare i dati del modulo all'URL del webhook."
+
+msgid "Webhook Name"
+msgstr "Nome Webhook"
+
+msgid "Enter webhook name"
+msgstr "Inserisci il nome del webhook"
+
+msgid "Please fill out this field"
+msgstr "Compila questo campo"
+
+msgid "Webhook URL"
+msgstr "URL Webhook"
+
+msgid "Method"
+msgstr "Metodo"
+
+msgid "Select Gravity Form"
+msgstr "Seleziona Gravity Form"
+
+msgid "Form Field Mapping"
+msgstr "Mappatura Campo del Modulo"
+
+msgid "Maps to"
+msgstr "Mappa a"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "Note sul Webhook"
+
+msgid "Keep your webhook URL private."
+msgstr "Mantieni privato il tuo URL webhook."
+
+msgid "The webhook URL must start with https://"
+msgstr "L'URL del webhook deve iniziare con https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Seleziona un modulo prima di mappare i suoi campi."
+
+msgid "Each webhook key should be unique."
+msgstr "Ogni chiave webhook dovrebbe essere unica."
+
+msgid "Repeater fields are sent as a list of rows, with field labels as keys."
+msgstr ""
+"I campi ripetuti vengono inviati come un elenco di righe, con le etichette dei "
+"campi come chiavi."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Attiva Abilita Webhook, altrimenti le voci non verranno inviate. Assicurati che "
+"l'URL del Webhook non sia vuoto, altrimenti non puoi attivarlo."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools "
+"and CRM platforms. Do not use WordWrap with these, because the data will be sent "
+"blank."
+msgstr ""
+"Invia l'entry come dati strutturati in formato JSON. Usalo per strumenti di "
+"automazione e piattaforme CRM. Non usare WordWrap con questi, perché i dati "
+"verranno inviati vuoti."
+
+msgid "WordWrap:"
+msgstr "WordWrap:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Rompete il testo lungo in righe più brevi, in modo che sia più facile da leggere. "
+"Usalo per messaggi di testo nelle piattaforme di messaggistica."
+
+msgid "To Test:"
+msgstr "Per Testare:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Incolla un URL da %s, quindi invia il modulo."
+
+msgid "Sending..."
+msgstr "Invio..."
+
+msgid "Send Test Data"
+msgstr "Invia Dati di Test"
+
 msgid "GSheetConnector"
 msgstr "GSheetConnector"
 
@@ -2131,6 +2360,9 @@ msgstr "Impostazioni Generali"
 
 msgid "Version Control"
 msgstr "Controllo Versione"
+
+msgid "Webhooks"
+msgstr "Webhooks"
 
 msgid "You do not have permission to access this page."
 msgstr "Non hai il permesso di accedere a questa pagina."
@@ -2403,6 +2635,152 @@ msgstr "La directory themes"
 
 msgid "Debug Log"
 msgstr "Registro di Debug"
+
+msgid "Webhooks Integrations"
+msgstr "Integrazioni Webhook"
+
+msgid "Select Form"
+msgstr "Seleziona Modulo"
+
+msgid "Please select this field"
+msgstr "Seleziona questo campo"
+
+msgid "Submit"
+msgstr "Invia"
+
+msgid "Gravity Form"
+msgstr "Gravity Form"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "Actions"
+msgstr "Azioni"
+
+msgid "No webhooks found."
+msgstr "Nessun webhook trovato."
+
+msgid "URL not set"
+msgstr "URL non impostato"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Imposta l'URL del webhook per abilitare questo webhook."
+
+msgid "Enable or disable this webhook"
+msgstr "Abilita o disabilita questo webhook"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Sblocca più feed webhook"
+
+msgid "Delete Webhook Feed"
+msgstr "Elimina Feed Webhook"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "Sei sicuro di voler eliminare questo Feed webhook?"
+
+msgid "Enter a valid public https:// URL."
+msgstr "Inserisci un URL pubblico https:// valido."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "L'URL del webhook ha restituito lo stato HTTP %d."
+
+msgid "Entry Properties"
+msgstr "Proprietà di Ingresso"
+
+msgid "Form ID"
+msgstr "ID modulo"
+
+msgid "Entry Meta"
+msgstr "Meta di Ingresso"
+
+msgid "Full Name"
+msgstr "Nome Completo"
+
+msgid "Full"
+msgstr "Completo"
+
+msgid "Selected"
+msgstr "Selezionato"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "Non hai il permesso di gestire i webhooks."
+
+msgid "Please enter a Webhook name and select a gravity form."
+msgstr "Inserisci un nome per il Webhook e seleziona un modulo gravity."
+
+msgid "The selected form does not exist."
+msgstr "Il modulo selezionato non esiste."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"La versione gratuita supporta solo un feed webhook. Aggiorna alla versione Pro "
+"per creare più feed webhook."
+
+msgid "Webhook feed saved successfully."
+msgstr "Feed webhook salvato con successo."
+
+msgid "Invalid webhook ID."
+msgstr "ID webhook non valido."
+
+msgid "Gravity Forms is not available."
+msgstr "Gravity Forms non è disponibile."
+
+msgid "Webhook feed not found."
+msgstr "Feed webhook non trovato."
+
+msgid "The selected form could not be loaded."
+msgstr "Il modulo selezionato non è stato caricato."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Inserisci un URL pubblico HTTPS valido."
+
+msgid "Choose a supported webhook format."
+msgstr "Scegli un formato webhook supportato."
+
+msgid "Invalid field mapping data."
+msgstr "Dati di mappatura dei campi non validi."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+"Scegli un campo del modulo e inserisci una chiave webhook per ogni mappatura."
+
+msgid "Each webhook key must be unique."
+msgstr "Ogni chiave webhook deve essere unica."
+
+msgid "Each form field can only be mapped once."
+msgstr "Ogni campo del modulo può essere mappato solo una volta."
+
+msgid "Add at least one form field mapping."
+msgstr "Aggiungi almeno una mappatura di campo del modulo."
+
+msgid "Could not save the webhook. Please try again."
+msgstr "Impossibile salvare il webhook. Riprova."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Attiva Abilita Feed Webhook per inviare dati di test."
+
+msgid "Sample value for %s"
+msgstr "Valore di esempio per %s"
+
+msgid "Test data sent successfully."
+msgstr "Dati di test inviati correttamente."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Imposta l'URL del webhook prima di abilitare questo webhook."
+
+msgid "Could not update the webhook status. Please try again."
+msgstr "Impossibile aggiornare lo stato del webhook. Riprova."
 
 msgid "display"
 msgstr "visualizza"

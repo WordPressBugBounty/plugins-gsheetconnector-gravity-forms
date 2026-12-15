@@ -51,8 +51,7 @@ class gravityforms_gs_Connector_Adds
    }
 
    if (!empty($get_display_interval)) {
-      $adds_interval_date_object = DateTime::createFromFormat("Y-m-d", $get_display_interval);
-      $adds_interval_timestamp = $adds_interval_date_object->getTimestamp();
+      $adds_interval_timestamp = (int) strtotime($get_display_interval);
    }
 
 
@@ -78,6 +77,9 @@ public function gravityforms_gs_set_auth_expired_adds_interval()
 {
       // check nonce
    check_ajax_referer('gravityforms_gs_auth_expired_adds_ajax_nonce', 'security');
+   if (!gscgff_current_user_can_manage()) {
+      wp_send_json_error(null, 403);
+   }
    $time_interval = gmdate('Y-m-d H:i:s');
    update_option('gravityforms_gs_auth_expired_display_add_interval', $time_interval);
    wp_send_json_success();
@@ -95,6 +97,9 @@ public function gravityforms_gs_close_auth_expired_adds_interval()
 {
       // check nonce
    check_ajax_referer('gravityforms_gs_auth_expired_adds_ajax_nonce', 'security');
+   if (!gscgff_current_user_can_manage()) {
+      wp_send_json_error(null, 403);
+   }
    update_option('gravityforms_gs_auth_expired_close_add_interval', 'off');
    wp_send_json_success();
 }

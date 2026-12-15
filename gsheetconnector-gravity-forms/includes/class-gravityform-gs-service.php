@@ -351,6 +351,10 @@ class GFGS_Connector_Service
         try {
             // nonce check
             check_ajax_referer('gf-ajax-nonce', 'security');
+            if (!gscgff_current_user_can_manage()) {
+                wp_send_json_error(null, 403);
+            }
+
 
             /* sanitize incoming data */
             $Code = isset($_POST['code']) ? sanitize_text_field(wp_unslash($_POST['code'])) : '';
@@ -390,6 +394,10 @@ class GFGS_Connector_Service
         try {
             // nonce check
             check_ajax_referer('gf-ajax-nonce', 'security');
+            if (!gscgff_current_user_can_manage()) {
+                wp_send_json_error(null, 403);
+            }
+
 
             if (get_option('gfgs_token') !== '') {
 
@@ -432,6 +440,10 @@ class GFGS_Connector_Service
         try {
             // nonce check
             check_ajax_referer('gf-ajax-nonce', 'security');
+            if (!gscgff_current_user_can_manage()) {
+                wp_send_json_error(null, 403);
+            }
+
 
             $wpexistDebugFile = get_option('gf_gs_debug_log_file');
             $clear_file_msg = '';
@@ -476,6 +488,10 @@ class GFGS_Connector_Service
     {
         // nonce check
         check_ajax_referer('gf-ajax-nonce', 'security');
+        if (!gscgff_current_user_can_manage()) {
+            wp_send_json_error(null, 403);
+        }
+
 
         if (!function_exists('request_filesystem_credentials')) {
             require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -600,6 +616,10 @@ class GFGS_Connector_Service
     public function gscgff_save_uninstall_settings_ajax_free()
     {
         check_ajax_referer('gscgff-gravity-setting-ajax-nonce', 'security');
+        if (!gscgff_current_user_can_manage()) {
+            wp_send_json_error(null, 403);
+        }
+
 
         $value = isset($_POST['uninstall_setting']) ? intval($_POST['uninstall_setting']) : 0;
 
@@ -846,6 +866,10 @@ class GFGS_Connector_Service
     public function gscgff_clear_log()
     {
         check_ajax_referer('gscgff-ajax-nonce', 'security');
+        if (!gscgff_current_user_can_manage()) {
+            wp_send_json_error(null, 403);
+        }
+
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
         $log_file = method_exists('GravityForms_GsFree_Connector_Utility', 'get_debug_log_file')
             ? GravityForms_GsFree_Connector_Utility::get_debug_log_file()
@@ -879,6 +903,9 @@ class GFGS_Connector_Service
         if (! wp_verify_nonce($nonce, 'gf-ajax-nonce')) {
             wp_send_json_error('Invalid nonce');
         }
+        if (!gscgff_current_user_can_manage()) {
+            wp_send_json_error(null, 403);
+        }
 
         setcookie(
             'gsheet_pro_notice_dismissed',
@@ -897,6 +924,9 @@ class GFGS_Connector_Service
 
         if (!isset($_POST['security']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['security'])), 'gf-ajax-nonce')) {
             wp_send_json_error('Invalid nonce');
+        }
+        if (!gscgff_current_user_can_manage()) {
+            wp_send_json_error(null, 403);
         }
 
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
@@ -918,6 +948,9 @@ class GFGS_Connector_Service
         if (!isset($_POST['security']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['security'])), 'gf-ajax-nonce')) {
             wp_send_json_error('Invalid nonce');
         }
+        if (!gscgff_current_user_can_manage()) {
+            wp_send_json_error(null, 403);
+        }
         if (!isset($_POST['key'])) {
             wp_send_json_error('Missing key');
         }
@@ -937,6 +970,9 @@ class GFGS_Connector_Service
             wp_send_json_error(array(
                 'message' => 'Security check failed.'
             ));
+        }
+        if (!gscgff_current_user_can_manage()) {
+            wp_send_json_error(null, 403);
         }
 
         global $wpdb;

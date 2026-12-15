@@ -8,7 +8,7 @@
  * Requires PHP: 7.4
  * Author: GSheetConnector
  * Author URI: https://www.gsheetconnector.com/
- * Version: 1.7.0
+ * Version: 1.7.1
  * Text Domain: gsheetconnector-gravity-forms
  * License: GPLv2
  * License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -22,13 +22,23 @@ if (!defined('ABSPATH')) {
 }
 
 /* Declare some global constants */
-define('GRAVITY_GOOGLESHEET_VERSION', '1.7.0');
-define('GRAVITY_GOOGLESHEET_DB_VERSION', '1.7.0');
+define('GRAVITY_GOOGLESHEET_VERSION', '1.7.1');
+define('GRAVITY_GOOGLESHEET_DB_VERSION', '1.7.1');
 define('GRAVITY_GOOGLESHEET_ROOT', dirname(__FILE__));
 define('GRAVITY_GOOGLESHEET_URL', plugins_url('/', __FILE__));
 define('GRAVITY_GOOGLESHEET_BASE_FILE', basename(dirname(__FILE__)) . '/gsheetconnector-gravityforms.php');
 define('GRAVITY_GOOGLESHEET_BASE_NAME', plugin_basename(__FILE__));
 define('GRAVITY_GOOGLESHEET_API_URL', 'https://oauth.gsheetconnector.com/api-cred.php');
+
+/**
+ * Whether the current user may manage the plugin through AJAX: administrators, or users
+ * with the Gravity Forms form-editing capability (same gate as the Google Sheets menu).
+ */
+function gscgff_current_user_can_manage()
+{
+  return current_user_can('manage_options') || current_user_can('gravityforms_edit_forms');
+}
+
 define('GRAVITY_GOOGLESHEET_PATH', plugin_dir_path(__FILE__)); //use for include files to other files
 
 /* Global admin notices (Google authentication) */
@@ -1153,6 +1163,10 @@ function load_gsheetconnector_gforms_free_version() // phpcs:ignore WordPress.Na
   if (!class_exists('gscgf_error_logs')) {
     include(GRAVITY_GOOGLESHEET_PATH . 'includes/class-gsc-error-logs.php');
   }
+
+  /* Since 1.7.1: Webhooks (feed add-on + AJAX handlers). */
+  require_once GRAVITY_GOOGLESHEET_PATH . 'includes/webhook/webhook-loader.php';
+  gscgff_webhook_load();
 
   /* Include Library Files */
   include_once(GRAVITY_GOOGLESHEET_ROOT . '/lib/google-sheets.php');

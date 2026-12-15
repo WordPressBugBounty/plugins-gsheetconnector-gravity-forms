@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Gravity Forms\n"
-"POT-Creation-Date: 2026-11-27 16:10+0530\n"
+"POT-Creation-Date: 2026-12-14 18:00+0530\n"
 "PO-Revision-Date: 2025-08-05 16:43+0530\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -20,267 +20,267 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#: class-gf-gsheetgravityforms.php:97
+#: class-gf-gsheetgravityforms.php:104
 #: includes/pages/gravity-dashboard-widget.php:66
 #: includes/pages/gs-gravityform-dashboard.php:85
 msgid "Feed Name"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:101
+#: class-gf-gsheetgravityforms.php:108
 msgid "Enter a feed name to uniquely identify this setup."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:110
+#: class-gf-gsheetgravityforms.php:117
 msgid "Manual Google Sheets Configuration"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:117
+#: class-gf-gsheetgravityforms.php:124
 msgid "Field List"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:125
+#: class-gf-gsheetgravityforms.php:132
 msgid "GSheetConnector Gravity Forms Feed Settings"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:148
+#: class-gf-gsheetgravityforms.php:155
 #: includes/pages/gs-gravityform-dashboard.php:23
 msgid "Use Existing Client/Secret Key (Auto Google API Configuration)"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:158
+#: class-gf-gsheetgravityforms.php:165
 #: includes/pages/gs-gravity-integration.php:65
 msgid "Google Account Connection"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:165
+#: class-gf-gsheetgravityforms.php:172
 #: includes/pages/gs-gravityform-system-info.php:106
 msgid "Connected Email Account"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:171
+#: class-gf-gsheetgravityforms.php:178
 #: includes/pages/gs-gravity-integration.php:179
 #: includes/pages/gs-gravityform-dashboard.php:73
 msgid "Connected"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:202
+#: class-gf-gsheetgravityforms.php:209
 msgid "Google Sheets Setup Required"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:203
+#: class-gf-gsheetgravityforms.php:210
 msgid "your selected Method is : "
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:204
+#: class-gf-gsheetgravityforms.php:211
 msgid ""
 "To start sending form entries to Google Sheets, please connect your Google "
 "account first."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:206
+#: class-gf-gsheetgravityforms.php:213
 msgid "✔ Click on the Sign in with Google button"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:207
+#: class-gf-gsheetgravityforms.php:214
 msgid "✔ Log in using your Google account"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:208
+#: class-gf-gsheetgravityforms.php:215
 msgid "✔ Select the Google account where your Sheets are stored"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:209
+#: class-gf-gsheetgravityforms.php:216
 msgid "✔ Grant access to: Google Drive & Google Sheets"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:210
+#: class-gf-gsheetgravityforms.php:217
 msgid "✔ Save the authentication code if prompted"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:213
+#: class-gf-gsheetgravityforms.php:220
 msgid "Go to Integration Setup"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:272 class-gf-gsheetgravityforms.php:337
+#: class-gf-gsheetgravityforms.php:279 class-gf-gsheetgravityforms.php:344
 #: includes/pages/gravity-dashboard-widget.php:67
 #: includes/pages/gs-gravityform-dashboard.php:86
 msgid "Sheet Name"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:284 class-gf-gsheetgravityforms.php:368
+#: class-gf-gsheetgravityforms.php:291 class-gf-gsheetgravityforms.php:375
 msgid "Sheet Id"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:294 class-gf-gsheetgravityforms.php:401
+#: class-gf-gsheetgravityforms.php:301 class-gf-gsheetgravityforms.php:408
 msgid "Tab Name"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:304 class-gf-gsheetgravityforms.php:436
+#: class-gf-gsheetgravityforms.php:311 class-gf-gsheetgravityforms.php:443
 msgid "Tab Id"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:318
+#: class-gf-gsheetgravityforms.php:325
 msgid "Connect your Google Sheet by entering the required sheet information."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:490
+#: class-gf-gsheetgravityforms.php:497
 msgid "Unlock Advanced Features with Form Feeds"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:495
+#: class-gf-gsheetgravityforms.php:502
 #: includes/pages/gs-gravityform-role-setting.php:46
 msgid "Advanced options are available in PRO"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:500
+#: class-gf-gsheetgravityforms.php:507
 msgid "Get Advanced Features"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:515 class-gf-gsheetgravityforms.php:648
+#: class-gf-gsheetgravityforms.php:522 class-gf-gsheetgravityforms.php:655
 msgid "Automatic Google Sheets Configuration"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:521
+#: class-gf-gsheetgravityforms.php:528
 msgid "Auto fetch Google Sheets list"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:522
+#: class-gf-gsheetgravityforms.php:529
 msgid "Auto detect sheet tabs"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:523
+#: class-gf-gsheetgravityforms.php:530
 msgid "One-click configuration"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:524
+#: class-gf-gsheetgravityforms.php:531
 msgid "Real-time entry sync"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:532 class-gf-gsheetgravityforms.php:719
+#: class-gf-gsheetgravityforms.php:539 class-gf-gsheetgravityforms.php:726
 msgid "Select Fields to Sync"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:537
+#: class-gf-gsheetgravityforms.php:544
 msgid "Drag & drop field reordering"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:538
+#: class-gf-gsheetgravityforms.php:545
 msgid "Rename column headers"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:539
+#: class-gf-gsheetgravityforms.php:546
 msgid "Select specific fields to sync"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:547
+#: class-gf-gsheetgravityforms.php:554
 msgid "Header Settings &amp; Sheet Order"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:553
+#: class-gf-gsheetgravityforms.php:560
 msgid "Freeze header row"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:554
+#: class-gf-gsheetgravityforms.php:561
 msgid "Custom font styling"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:555
+#: class-gf-gsheetgravityforms.php:562
 msgid "Header &amp; row color control"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:556
+#: class-gf-gsheetgravityforms.php:563
 msgid "Sort by any column"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:565
+#: class-gf-gsheetgravityforms.php:572
 msgid "Conditional Logic"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:570
+#: class-gf-gsheetgravityforms.php:577
 msgid "Apply rules based on form values"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:571
+#: class-gf-gsheetgravityforms.php:578
 msgid "Sync data only when conditions match"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:572
+#: class-gf-gsheetgravityforms.php:579
 msgid "Filter unwanted or incomplete entries"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:573
+#: class-gf-gsheetgravityforms.php:580
 msgid "Create dynamic workflows automatically"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:574
+#: class-gf-gsheetgravityforms.php:581
 msgid "Map data conditionally to sheet columns"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:575
+#: class-gf-gsheetgravityforms.php:582
 msgid "Support multiple conditions (AND / OR)"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:576
+#: class-gf-gsheetgravityforms.php:583
 msgid "Improve accuracy and reduce extra data"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:584
+#: class-gf-gsheetgravityforms.php:591
 msgid "Show Features"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:591
+#: class-gf-gsheetgravityforms.php:598
 msgid "Hide Features"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:616
+#: class-gf-gsheetgravityforms.php:623
 msgid "Please proceed to the Final Step."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:617
+#: class-gf-gsheetgravityforms.php:624
 msgid ""
 " (For the FREE version of the plugin, you'll need to input the columns "
 "manually.)\n"
 "                    "
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:621
+#: class-gf-gsheetgravityforms.php:628
 msgid ""
 "Ensure that after inputting the Google Sheet Name, Sheet ID, Tab Name, and "
 "Tab ID above, you must enter the label names of your form into Row 1 of your "
 "Google Sheet, as illustrated in the image."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:622
+#: class-gf-gsheetgravityforms.php:629
 #: includes/pages/google-sheet-settings.php:372
 #: includes/pages/gs-gravity-integration.php:107
 msgid "Google Sheets"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:623
+#: class-gf-gsheetgravityforms.php:630
 msgid "Now available for popular"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:626
+#: class-gf-gsheetgravityforms.php:633
 msgid "Refer Documentation"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:628
+#: class-gf-gsheetgravityforms.php:635
 msgid "Buy Now"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:630
+#: class-gf-gsheetgravityforms.php:637
 msgid "In PRO version it will be managed with Below settings."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:640
+#: class-gf-gsheetgravityforms.php:647
 msgid " Click to enlarge image"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:648 class-gf-gsheetgravityforms.php:829
-#: class-gf-gsheetgravityforms.php:910 class-gf-gsheetgravityforms.php:949
-#: class-gf-gsheetgravityforms.php:1048 class-gf-gsheetgravityforms.php:1072
-#: class-gf-gsheetgravityforms.php:1148 class-gf-gsheetgravityforms.php:1196
-#: class-gf-gsheetgravityforms.php:1216 class-gf-gsheetgravityforms.php:1237
+#: class-gf-gsheetgravityforms.php:655 class-gf-gsheetgravityforms.php:836
+#: class-gf-gsheetgravityforms.php:917 class-gf-gsheetgravityforms.php:956
+#: class-gf-gsheetgravityforms.php:1055 class-gf-gsheetgravityforms.php:1079
+#: class-gf-gsheetgravityforms.php:1155 class-gf-gsheetgravityforms.php:1203
+#: class-gf-gsheetgravityforms.php:1223 class-gf-gsheetgravityforms.php:1244
 #: includes/pages/extensions.php:161 includes/pages/extensions.php:204
 #: includes/pages/extensions.php:224 includes/pages/extensions.php:243
 #: includes/pages/extensions.php:301 includes/pages/extensions.php:360
@@ -292,234 +292,328 @@ msgstr ""
 msgid "PRO"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:649
+#: class-gf-gsheetgravityforms.php:656
 msgid ""
 "Automatic configure your Google Sheets and start syncing form submissions in "
 "real time."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:723
+#: class-gf-gsheetgravityforms.php:730
 msgid ""
 "Enable the fields you want to send to Google Sheets and rename columns if "
 "needed."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:735
+#: class-gf-gsheetgravityforms.php:742
 msgid "Check All"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:757 class-gf-gsheetgravityforms.php:867
+#: class-gf-gsheetgravityforms.php:764 class-gf-gsheetgravityforms.php:874
+#: includes/pages/gs-gravityform-edit-webhook.php:35
+#: includes/webhook/class-gscgff-webhook-addon.php:184
+#: includes/webhook/class-gscgff-webhook-ajax.php:134
 msgid "Entry ID"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:826
+#: class-gf-gsheetgravityforms.php:833
 msgid "Custom Tags"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:839
+#: class-gf-gsheetgravityforms.php:846
 msgid "Column Name"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:843
+#: class-gf-gsheetgravityforms.php:850
 msgid "Merge Tag / Formulas"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:861
+#: class-gf-gsheetgravityforms.php:868
 msgid "Select a Field"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:863 class-gf-gsheetgravityforms.php:864
+#: class-gf-gsheetgravityforms.php:870 class-gf-gsheetgravityforms.php:871
 msgid "Untitled"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:868
+#: class-gf-gsheetgravityforms.php:875
+#: includes/webhook/class-gscgff-webhook-addon.php:185
 msgid "Entry Date"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:870
+#: class-gf-gsheetgravityforms.php:877
+#: includes/webhook/class-gscgff-webhook-addon.php:186
 msgid "User IP"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:871
+#: class-gf-gsheetgravityforms.php:878
+#: includes/webhook/class-gscgff-webhook-addon.php:187
 msgid "Source Url"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:873
+#: class-gf-gsheetgravityforms.php:880
+#: includes/webhook/class-gscgff-webhook-addon.php:188
 msgid "Form Title"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:876
+#: class-gf-gsheetgravityforms.php:883
 msgid "Add Custom Value"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:885
+#: class-gf-gsheetgravityforms.php:892
 msgid "Add"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:901
+#: class-gf-gsheetgravityforms.php:908
 msgid "Freeze Column"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:938
+#: class-gf-gsheetgravityforms.php:945
 msgid "Header Settings"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:954
+#: class-gf-gsheetgravityforms.php:961
 msgid ""
 "Customize the appearance and behavior of your sheet headers and rows for "
 "better readability and organization."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:961
+#: class-gf-gsheetgravityforms.php:968
 msgid "Freeze Header"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:996
+#: class-gf-gsheetgravityforms.php:1003
 msgid "Header Style"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1034
+#: class-gf-gsheetgravityforms.php:1041
 msgid "Color Appearance"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1048
+#: class-gf-gsheetgravityforms.php:1055
 msgid "Colors"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1068
+#: class-gf-gsheetgravityforms.php:1075
 msgid "Sheet Sorting"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1079 class-gf-gsheetgravityforms.php:1146
-#: class-gf-gsheetgravityforms.php:1152
+#: class-gf-gsheetgravityforms.php:1086 class-gf-gsheetgravityforms.php:1153
+#: class-gf-gsheetgravityforms.php:1159
 msgid "Condition"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1110
+#: class-gf-gsheetgravityforms.php:1117
 msgid "Sort Column Name"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1124
+#: class-gf-gsheetgravityforms.php:1131
 msgid "Order"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1132
+#: class-gf-gsheetgravityforms.php:1139
 msgid "Ascending"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1134
+#: class-gf-gsheetgravityforms.php:1141
 msgid "Descending"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1189
+#: class-gf-gsheetgravityforms.php:1196
 msgid "Spreadsheet Download"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1202
+#: class-gf-gsheetgravityforms.php:1209
 msgid "Download"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1207
+#: class-gf-gsheetgravityforms.php:1214
 msgid "Google Sheets Data Sync"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1223
+#: class-gf-gsheetgravityforms.php:1230
 msgid "Sync Entries"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1233
+#: class-gf-gsheetgravityforms.php:1240
 msgid "Cron Schedule"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1234
+#: class-gf-gsheetgravityforms.php:1241
 msgid ""
 "Automatically send entries that are missing from your connected Google Sheet "
 "in the background, so you do not have to click Sync Entries manually."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1242
+#: class-gf-gsheetgravityforms.php:1249
 msgid ""
 "Enable automatic background sync to insert any entries that failed to reach "
 "your connected Google Sheet, without clicking Sync manually."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1245
+#: class-gf-gsheetgravityforms.php:1252
 msgid "Automatic Scheduling"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1246
+#: class-gf-gsheetgravityforms.php:1253
 msgid "Not Scheduled"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1249
+#: class-gf-gsheetgravityforms.php:1256
 msgid "Schedule Recurrence"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1250
+#: class-gf-gsheetgravityforms.php:1257
 msgid "Every week on..."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1251
+#: class-gf-gsheetgravityforms.php:1258
 msgid "One time run at..."
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1254
+#: class-gf-gsheetgravityforms.php:1261
 msgid "Once Daily"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1255
+#: class-gf-gsheetgravityforms.php:1262
 msgid "Ten Minute"
 msgstr ""
 
-#: class-gf-gsheetgravityforms.php:1406
+#: class-gf-gsheetgravityforms.php:1413
 #: includes/pages/gs-gravityform-system-info.php:297
+#: includes/webhook/class-gscgff-webhook-addon.php:48
 msgid "Name"
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:249
+#: class-gf-gsheetgravityforms.php:1439
+msgid "Export Feed"
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1459
+msgid "You do not have permission to export this feed."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1465
+msgid "Feed not found."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1509 class-gf-gsheetgravityforms.php:1514
+msgid "Import Feed"
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1515
+msgid "Upload a GSheetConnector for Gravity Forms feed file to import."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1518
+#: includes/pages/gs-gravityform-edit-webhook.php:151
+#: includes/pages/gs-gravityform-webhook.php:64
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1533
+msgid "Upload JSON File"
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1534
+msgid "Click to select your .json file"
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1541 includes/pages/extensions.php:943
+#: includes/pages/extensions.php:968
+#: includes/pages/gs-gravity-integration.php:803
+#: includes/pages/gs-gravityform-general-setting.php:96
+#: includes/pages/gs-gravityform-webhook.php:241
+#: includes/pages/gs-gravityform-webhook.php:279
+msgid "Cancel"
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1542
+msgid "Import"
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1560
+msgid "Invalid security token. Reload the page and try again."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1564
+msgid "You do not have permission to import feeds."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1571
+msgid "The form could not be loaded. Reload the page and try again."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1574
+msgid "The import file is invalid or could not be uploaded."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1590
+msgid "This file does not contain a Google Sheets feed."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1603
+msgid ""
+"This feed was exported from a different form. Import it from the feed list "
+"of the form it was exported from."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1633
+msgid "Imported Feed"
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1643
+msgid "The feed could not be saved. Please try again."
+msgstr ""
+
+#: class-gf-gsheetgravityforms.php:1651
+msgid "Feed imported."
+msgstr ""
+
+#: gsheetconnector-gravityforms.php:259
 msgid "View Documentation"
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:249 includes/pages/admin-footer.php:138
+#: gsheetconnector-gravityforms.php:259 includes/pages/admin-footer.php:138
 msgid "Docs"
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:250
+#: gsheetconnector-gravityforms.php:260
 msgid "Get Support"
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:250 includes/pages/admin-footer.php:160
+#: gsheetconnector-gravityforms.php:260 includes/pages/admin-footer.php:160
 msgid "Support"
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:379
+#: gsheetconnector-gravityforms.php:389
 msgid ""
 "Google Sheet Connector Gravityforms Add-on requires Gravityforms plugin to "
 "be installed and activated."
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:542
+#: gsheetconnector-gravityforms.php:552
 msgid "Existing"
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:1102
+#: gsheetconnector-gravityforms.php:1112
 #: includes/pages/google-sheet-settings.php:384
 msgid "Settings"
 msgstr ""
 
 #. Plugin Name of the plugin/theme
-#: gsheetconnector-gravityforms.php:1117
+#: gsheetconnector-gravityforms.php:1127
 msgid "GSheetConnector For Gravity Forms"
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:1167
+#: gsheetconnector-gravityforms.php:1181
 msgid ""
 "Deactivated GSheetConnector Gravity Forms (Pro Version) to activate "
 "GSheetConnector Gravity Forms Free."
 msgstr ""
 
-#: gsheetconnector-gravityforms.php:1178
+#: gsheetconnector-gravityforms.php:1192
 #: includes/pages/gs-gravityform-dashboard.php:597
+#: includes/pages/gs-gravityform-webhook.php:245
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -573,7 +667,7 @@ msgid "Plugin package is too large."
 msgstr ""
 
 #: includes/class-gravityform-gs-service.php:250
-#: includes/class-gravityform-gs-service.php:759
+#: includes/class-gravityform-gs-service.php:779
 msgid "Installation failed: "
 msgstr ""
 
@@ -597,76 +691,76 @@ msgstr ""
 msgid "Plugin activated successfully."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:678
-#: includes/class-gravityform-gs-service.php:788
+#: includes/class-gravityform-gs-service.php:698
+#: includes/class-gravityform-gs-service.php:808
 msgid "Invalid security token"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:685
+#: includes/class-gravityform-gs-service.php:705
 msgid "You do not have permission to install plugin"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:691
+#: includes/class-gravityform-gs-service.php:711
 msgid "Missing required parameters"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:700
+#: includes/class-gravityform-gs-service.php:720
 msgid "Invalid plugin data"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:737
+#: includes/class-gravityform-gs-service.php:757
 msgid "Upgrade failed: "
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:742
+#: includes/class-gravityform-gs-service.php:762
 msgid "Plugin upgraded successfully"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:747
+#: includes/class-gravityform-gs-service.php:767
 msgid "Plugin already installed and up to date"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:764
+#: includes/class-gravityform-gs-service.php:784
 msgid "Plugin installed successfully"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:795
+#: includes/class-gravityform-gs-service.php:815
 msgid "You do not have permission to activate plugin"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:802
+#: includes/class-gravityform-gs-service.php:822
 msgid "Plugin slug is missing"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:816
+#: includes/class-gravityform-gs-service.php:836
 msgid "Plugin is already activated"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:830
+#: includes/class-gravityform-gs-service.php:850
 msgid "Plugin activated successfully"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:950
+#: includes/class-gravityform-gs-service.php:986
 msgid "Error log table not found."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:954
+#: includes/class-gravityform-gs-service.php:990
 msgid "Logs are cleared."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:960
+#: includes/class-gravityform-gs-service.php:996
 msgid "Privacy Policy"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:963
+#: includes/class-gravityform-gs-service.php:999
 msgid "GSheetConnector Privacy Policy"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:965
+#: includes/class-gravityform-gs-service.php:1001
 msgid "Contact Form Submissions and Google Sheets Integration"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:966
+#: includes/class-gravityform-gs-service.php:1002
 msgid ""
 "When you submit an inquiry through our website's contact forms, we collect "
 "the personal information you provide, such as your name, email address, "
@@ -674,21 +768,21 @@ msgid ""
 "submission, responding to your inquiry, and providing relevant support."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:968
+#: includes/class-gravityform-gs-service.php:1004
 msgid "Use of Third-Party Services"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:969
+#: includes/class-gravityform-gs-service.php:1005
 msgid ""
 "To manage and process form submissions, we may use the following third-party "
 "services:"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:971
+#: includes/class-gravityform-gs-service.php:1007
 msgid "Google Sheets (Google LLC):"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:972
+#: includes/class-gravityform-gs-service.php:1008
 msgid ""
 "When a form is connected to Google Sheets, the submitted information may be "
 "transmitted to and stored in the connected Google spreadsheet. This allows "
@@ -696,11 +790,11 @@ msgid ""
 "Google's handling of personal information is described in its"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:974
+#: includes/class-gravityform-gs-service.php:1010
 msgid "GSheetConnector:"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:975
+#: includes/class-gravityform-gs-service.php:1011
 msgid ""
 "We use GSheetConnector to integrate supported website forms with Google "
 "Sheets. The integration facilitates the transfer of form submission data "
@@ -708,18 +802,18 @@ msgid ""
 "about GSheetConnector's data handling practices, please review the"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:979
+#: includes/class-gravityform-gs-service.php:1015
 msgid "Data Sharing and Retention"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:980
+#: includes/class-gravityform-gs-service.php:1016
 msgid ""
 "We do not sell personal information collected through our contact forms. "
 "Access to submitted information is limited to authorized personnel and "
 "service providers as necessary for the purposes described in this policy."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:981
+#: includes/class-gravityform-gs-service.php:1017
 msgid ""
 "We retain personal information only for as long as reasonably necessary to "
 "fulfill the purpose for which it was collected, provide support, maintain "
@@ -728,11 +822,11 @@ msgid ""
 "subject to applicable retention requirements."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:983
+#: includes/class-gravityform-gs-service.php:1019
 msgid "Your Privacy Rights"
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:984
+#: includes/class-gravityform-gs-service.php:1020
 msgid ""
 "Depending on your location and applicable data protection laws, you may have "
 "the right to request access to, correction of, or deletion of your personal "
@@ -742,32 +836,32 @@ msgid ""
 "website."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:995
+#: includes/class-gravityform-gs-service.php:1031
 msgid ""
 "Your form submission will be securely sent to and stored in Google Sheets to "
 "help us process your request and respond to your inquiry."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:1004
-#: includes/class-gravityform-gs-service.php:1032
+#: includes/class-gravityform-gs-service.php:1040
+#: includes/class-gravityform-gs-service.php:1068
 #: includes/class-gravityforms-analytics.php:50
 #: includes/class-gsc-error-logs.php:520
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:1010
+#: includes/class-gravityform-gs-service.php:1046
 msgid "Invalid form ID."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:1014
+#: includes/class-gravityform-gs-service.php:1050
 msgid "Gravity Form not found."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:1058
+#: includes/class-gravityform-gs-service.php:1094
 msgid "Privacy, GDPR & Branding settings saved successfully."
 msgstr ""
 
-#: includes/class-gravityform-gs-service.php:1181
+#: includes/class-gravityform-gs-service.php:1217
 #: includes/pages/gs-gravityform-privacy-gdpr.php:126
 msgid "Powered by"
 msgstr ""
@@ -1223,12 +1317,6 @@ msgstr ""
 
 #: includes/pages/extensions.php:939
 msgid " Are you sure you want to deactivate this plugin?"
-msgstr ""
-
-#: includes/pages/extensions.php:943 includes/pages/extensions.php:968
-#: includes/pages/gs-gravity-integration.php:803
-#: includes/pages/gs-gravityform-general-setting.php:96
-msgid "Cancel"
 msgstr ""
 
 #: includes/pages/google-sheet-settings.php:111
@@ -1999,6 +2087,8 @@ msgid ""
 msgstr ""
 
 #: includes/pages/gs-gravityform-beta-version.php:150
+#: includes/pages/gs-gravityform-edit-webhook.php:306
+#: includes/pages/gs-gravityform-edit-webhook.php:307
 #: includes/pages/gs-gravityform-general-setting.php:65
 #: includes/pages/gs-gravityform-privacy-gdpr.php:282
 #: includes/pages/gs-gravityform-role-setting.php:206
@@ -2156,17 +2246,17 @@ msgid "12 plugin available"
 msgstr ""
 
 #: includes/pages/gs-gravityform-dashboard.php:392
-#: includes/pages/gs-gravityform-sheet-setting.php:70
+#: includes/pages/gs-gravityform-sheet-setting.php:79
 msgid "Need more support? We're here to help."
 msgstr ""
 
 #: includes/pages/gs-gravityform-dashboard.php:395
-#: includes/pages/gs-gravityform-sheet-setting.php:72
+#: includes/pages/gs-gravityform-sheet-setting.php:81
 msgid "Submit a Support Ticket"
 msgstr ""
 
 #: includes/pages/gs-gravityform-dashboard.php:415
-#: includes/pages/gs-gravityform-sheet-setting.php:88
+#: includes/pages/gs-gravityform-sheet-setting.php:97
 msgid "Our fast and friendly support team is always happy to help!"
 msgstr ""
 
@@ -2261,6 +2351,189 @@ msgstr ""
 
 #: includes/pages/gs-gravityform-dashboard.php:642
 msgid "Video Tutorials"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:9
+msgid "Webhooks need a newer version of Gravity Forms."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:17
+msgid "The requested webhook could not be found."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:25
+msgid "The form for this webhook could not be loaded."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:117
+#: includes/pages/gs-gravityform-edit-webhook.php:230
+msgid "Form Field"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:118
+msgid "Select a field"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:142
+#: includes/pages/gs-gravityform-edit-webhook.php:232
+msgid "Webhook Key"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:158
+msgid "Back to List"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:161
+msgid "Edit Webhook Feed"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:162
+msgid "Choose a form and set where its entries are sent."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:171
+msgid "Documentation"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:180
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:183
+msgid "Enable Webhook Feed"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:186
+msgid "Turn on to send form data to the webhook URL."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:194
+#: includes/pages/gs-gravityform-webhook.php:88
+#: includes/pages/gs-gravityform-webhook.php:132
+msgid "Webhook Name"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:195
+msgid "Enter webhook name"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:196
+#: includes/pages/gs-gravityform-edit-webhook.php:204
+#: includes/pages/gs-gravityform-webhook.php:90
+msgid "Please fill out this field"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:201
+#: includes/pages/gs-gravityform-webhook.php:133
+msgid "Webhook URL"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:208
+msgid "Method"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:213
+#: includes/pages/gs-gravityform-webhook.php:98
+msgid "Select Gravity Form"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:224
+msgid "Form Field Mapping"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:225
+msgid "Match each form field with the key your webhook expects."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:231
+msgid "Maps to"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:257
+#: includes/pages/gs-gravityform-webhook.php:135
+#: includes/webhook/class-gscgff-webhook-addon.php:49
+msgid "Format"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:258
+msgid "JSON"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:259
+msgid "WordWrap"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:267
+msgid "Webhook Notes"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:269
+msgid "Send Gravity form data to external services with webhooks."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:270
+msgid "Keep your webhook URL private."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:271
+msgid "The webhook URL must start with https://"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:272
+msgid "Select a form before mapping its fields."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:273
+msgid "Each webhook key should be unique."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:274
+msgid "Repeater fields are sent as a list of rows, with field labels as keys."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:275
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook "
+"URL is not blank, otherwise you can not turn it on."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:277
+msgid "JSON:"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:278
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation "
+"tools and CRM platforms. Do not use WordWrap with these, because the data "
+"will be sent blank."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:281
+msgid "WordWrap:"
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:282
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for "
+"text messages in messaging platforms."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:285
+msgid "To Test:"
+msgstr ""
+
+#. translators: %s: link to webhook.site
+#: includes/pages/gs-gravityform-edit-webhook.php:289
+#, php-format
+msgid "Paste a URL from %s, then submit the form."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:302
+msgid "Sending..."
+msgstr ""
+
+#: includes/pages/gs-gravityform-edit-webhook.php:303
+msgid "Send Test Data"
 msgstr ""
 
 #. Author of the plugin/theme
@@ -2573,6 +2846,10 @@ msgstr ""
 
 #: includes/pages/gs-gravityform-sheet-setting.php:36
 msgid "Version Control"
+msgstr ""
+
+#: includes/pages/gs-gravityform-sheet-setting.php:37
+msgid "Webhooks"
 msgstr ""
 
 #: includes/pages/gs-gravityform-system-info.php:11
@@ -2958,6 +3235,252 @@ msgstr ""
 
 #: includes/pages/gs-gravityform-system-info.php:965
 msgid "Debug Log"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:63
+msgid "Webhook Feed deleted successfully."
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:68
+msgid "Webhooks Integrations"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:69
+msgid "Configure webhook feeds to send your Gravity Forms submissions"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:74
+msgid "+ Add Webhook Feed"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:77
+msgid "- Close"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:83
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Gravity Form "
+"you want to connect."
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:95
+msgid "Select Form"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:107
+msgid "Please select this field"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:114
+msgid "Submit"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:134
+msgid "Gravity Form"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:136
+msgid "Status"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:137
+msgid "Actions"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:143
+msgid "No webhooks found."
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:171
+msgid "URL not set"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:180
+msgid "Set the webhook URL to enable this webhook."
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:184
+msgid "Enable or disable this webhook"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:194
+#: includes/pages/gs-gravityform-webhook.php:195
+msgid "Edit"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:200
+#: includes/pages/gs-gravityform-webhook.php:201
+#: includes/pages/gs-gravityform-webhook.php:282
+msgid "Delete"
+msgstr ""
+
+#. translators: %d: number of webhooks.
+#: includes/pages/gs-gravityform-webhook.php:216
+#, php-format
+msgid "%d webhook"
+msgid_plural "%d webhooks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pages/gs-gravityform-webhook.php:232
+msgid "Unlock multiple webhook feeds"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:236
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more "
+"forms and send entries to multiple integrations services. "
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:270
+msgid "Delete Webhook Feed"
+msgstr ""
+
+#: includes/pages/gs-gravityform-webhook.php:274
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-addon.php:42
+msgid "Enter a valid public https:// URL."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/webhook/class-gscgff-webhook-addon.php:157
+#, php-format
+msgid "The webhook URL returned HTTP status %d."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-addon.php:181
+msgid "Entry Properties"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-addon.php:183
+msgid "Form ID"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-addon.php:201
+msgid "Entry Meta"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-addon.php:249
+msgid "Full Name"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-addon.php:250
+#: includes/webhook/class-gscgff-webhook-addon.php:264
+msgid "Full"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-addon.php:251
+#: includes/webhook/class-gscgff-webhook-addon.php:252
+#: includes/webhook/class-gscgff-webhook-addon.php:253
+msgid "Selected"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:42
+#: includes/webhook/class-gscgff-webhook-ajax.php:110
+#: includes/webhook/class-gscgff-webhook-ajax.php:321
+msgid "You do not have permission to manage webhooks."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:56
+msgid "Please enter a Webhook name and select a gravity form."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:60
+msgid "The selected form does not exist."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:66
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version "
+"to create multiple webhook feeds."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:84
+msgid "Webhook feed saved successfully."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:100
+msgid "Invalid webhook ID."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:106
+#: includes/webhook/class-gscgff-webhook-ajax.php:130
+#: includes/webhook/class-gscgff-webhook-ajax.php:278
+#: includes/webhook/class-gscgff-webhook-ajax.php:317
+msgid "Gravity Forms is not available."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:116
+#: includes/webhook/class-gscgff-webhook-ajax.php:330
+msgid "Webhook feed not found."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:126
+msgid "The selected form could not be loaded."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:154
+msgid "Webhook Feed name and URL are required."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:158
+msgid "Enter a valid public HTTPS URL."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:162
+msgid "Choose a supported webhook format."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:171
+msgid "Invalid field mapping data."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:186
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:191
+msgid "Each webhook key must be unique."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:195
+msgid "Each form field can only be mapped once."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:207
+msgid "Add at least one form field mapping."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:250
+msgid "Could not save the webhook. Please try again."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:260
+msgid "Webhook Feed updated successfully."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:274
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr ""
+
+#. translators: %s: form field label.
+#: includes/webhook/class-gscgff-webhook-ajax.php:289
+#, php-format
+msgid "Sample value for %s"
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:304
+msgid "Test data sent successfully."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:349
+msgid "Set the webhook URL before enabling this webhook."
+msgstr ""
+
+#: includes/webhook/class-gscgff-webhook-ajax.php:357
+msgid "Could not update the webhook status. Please try again."
 msgstr ""
 
 #: lib/vendor/freemius/assets/js/pricing/freemius-pricing.js:2

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Gravity Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 16:10+0530\n"
-"PO-Revision-Date: 2026-11-27 17:20+0530\n"
+"POT-Creation-Date: 2026-12-14 18:00+0530\n"
+"PO-Revision-Date: 2026-12-14 19:59+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: ar <noreply@poforge.com>\n"
 "Language: ar\n"
@@ -13,6 +13,82 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && "
 "n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Generator: Poedit 3.9\n"
+
+msgid "You do not have permission to export this feed."
+msgstr "ليس لديك إذن لتصدير هذا التغذية."
+
+msgid "Upload a GSheetConnector for Gravity Forms feed file to import."
+msgstr "قم بتحميل ملف GSheetConnector لتغذية Gravity Forms للاستيراد."
+
+msgid "You do not have permission to import feeds."
+msgstr "ليس لديك إذن لاستيراد التغذيات."
+
+msgid ""
+"This feed was exported from a different form. Import it from the feed list of the "
+"form it was exported from."
+msgstr ""
+"تم تصدير هذه التغذية من نموذج مختلف. استوردها من قائمة التغذيات الخاصة بالنموذج "
+"الذي تم تصديرها منه."
+
+msgid "Feed imported."
+msgstr "تم استيراد التغذية."
+
+msgid "Webhooks need a newer version of Gravity Forms."
+msgstr "تحتاج الويب هوكس إلى إصدار أحدث من Gravity Forms."
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "قم بمطابقة كل حقل من حقول النموذج مع المفتاح الذي يتوقعه الويب هوك."
+
+msgid "Send Gravity form data to external services with webhooks."
+msgstr "أرسل بيانات نموذج Gravity إلى خدمات خارجية باستخدام الويب هوكس."
+
+msgid "Webhook Feed deleted successfully."
+msgstr "تم حذف تغذية الويب هوك بنجاح."
+
+msgid "Configure webhook feeds to send your Gravity Forms submissions"
+msgstr "قم بتكوين تغذيات الويب هوك لإرسال طلباتك من Gravity Forms"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ أضف تغذية ويب هوك"
+
+msgid "- Close"
+msgstr "- أغلق"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Gravity Form you "
+"want to connect."
+msgstr ""
+"قم بإنشاء ويب هوك من خلال إدخال اسم ويب هوك واختيار نموذج Gravity الذي تريد "
+"الاتصال به."
+
+msgid "Unlock multiple webhook feeds"
+msgstr "افتح عدة تغذيات ويب هوك"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services. "
+msgstr ""
+"الإصدار المجاني يتضمن تغذية ويب هوك واحدة. ترق إلى النسخة الاحترافية لربط المزيد "
+"من النماذج وإرسال الإدخالات إلى خدمات تكامل متعددة."
+
+msgid "Delete Webhook Feed"
+msgstr "احذف تغذية ويب هوك"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "هل أنت متأكد أنك تريد حذف هذه التغذية للويب هوك؟"
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"الإصدار المجاني يدعم تغذية ويب هوك واحدة فقط. قم بالترقية إلى النسخة الاحترافية "
+"لإنشاء عدة تغذيات ويب هوك."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "اسم تغذية الويب هوك ورابطها مطلوبان."
+
+msgid "Webhook Feed updated successfully."
+msgstr "تم تحديث تغذية الويب هوك بنجاح."
 
 msgid "Feed Name"
 msgstr "اسم الخلاصة"
@@ -354,6 +430,48 @@ msgstr "عشر دقائق"
 
 msgid "Name"
 msgstr "الاسم"
+
+msgid "Export Feed"
+msgstr "تصدير البيانات"
+
+msgid "Feed not found."
+msgstr "لم يتم العثور على الخلاصة."
+
+msgid "Import Feed"
+msgstr "استيراد البيانات"
+
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+
+msgid "Upload JSON File"
+msgstr "تحميل ملف JSON"
+
+msgid "Click to select your .json file"
+msgstr "انقر لتحديد ملف .json الخاص بك"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Import"
+msgstr "استيراد"
+
+msgid "Invalid security token. Reload the page and try again."
+msgstr "رمز الأمان غير صالح. أعد تحميل الصفحة وحاول مرة أخرى."
+
+msgid "The form could not be loaded. Reload the page and try again."
+msgstr "لم يتم تحميل النموذج. أعد تحميل الصفحة وحاول مرة أخرى."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "ملف الاستيراد غير صالح أو لم يمكن تحميله."
+
+msgid "This file does not contain a Google Sheets feed."
+msgstr "هذا الملف لا يحتوي على بيانات Google Sheets."
+
+msgid "Imported Feed"
+msgstr "البيانات المستوردة"
+
+msgid "The feed could not be saved. Please try again."
+msgstr "لم يتم حفظ البيانات. يرجى المحاولة مرة أخرى."
 
 msgid "View Documentation"
 msgstr "عرض الوثائق"
@@ -991,9 +1109,6 @@ msgstr "إلغاء تفعيل الإضافة"
 
 msgid " Are you sure you want to deactivate this plugin?"
 msgstr " هل أنت متأكد أنك تريد إلغاء تفعيل هذه الإضافة؟"
-
-msgid "Cancel"
-msgstr "إلغاء"
 
 msgid ""
 "You`re using GSheetConnector for Gravity Forms. To unlock more features consider "
@@ -1801,6 +1916,133 @@ msgstr "تخطيط مخصص"
 msgid "Video Tutorials"
 msgstr "دروس فيديو"
 
+msgid "The requested webhook could not be found."
+msgstr "لم يتم العثور على Webhook المطلوب."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "لم يتمكن من تحميل النموذج لهذا webhook."
+
+msgid "Form Field"
+msgstr "حقل النموذج"
+
+msgid "Select a field"
+msgstr "اختر حقلًا"
+
+msgid "Webhook Key"
+msgstr "مفتاح Webhook"
+
+msgid "Back to List"
+msgstr "العودة إلى القائمة"
+
+msgid "Edit Webhook Feed"
+msgstr "تحرير بيانات Webhook"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "اختر نموذجًا وحدد أين تُرسل إدخالاته."
+
+msgid "Documentation"
+msgstr "الوثائق"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "أدخل اسم Webhook وعنوان URL لتفعيل هذا webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "تفعيل بيانات Webhook"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "قم بالتفعيل لإرسال بيانات النموذج إلى عنوان URL الخاص بـ webhook."
+
+msgid "Webhook Name"
+msgstr "اسم Webhook"
+
+msgid "Enter webhook name"
+msgstr "أدخل اسم webhook"
+
+msgid "Please fill out this field"
+msgstr "يرجى ملء هذا الحقل"
+
+msgid "Webhook URL"
+msgstr "عنوان URL لـ Webhook"
+
+msgid "Method"
+msgstr "طريقة"
+
+msgid "Select Gravity Form"
+msgstr "اختر نموذج Gravity"
+
+msgid "Form Field Mapping"
+msgstr "تعيين حقول النموذج"
+
+msgid "Maps to"
+msgstr "يماثل"
+
+msgid "Format"
+msgstr "تنسيق"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "ملاحظات Webhook"
+
+msgid "Keep your webhook URL private."
+msgstr "احفظ عنوان URL الخاص بـ Webhook خاصتك."
+
+msgid "The webhook URL must start with https://"
+msgstr "يجب أن يبدأ عنوان URL لـ Webhook بـ https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "اختر نموذجًا قبل تعيين حقوله."
+
+msgid "Each webhook key should be unique."
+msgstr "يجب أن يكون كل مفتاح Webhook فريدًا."
+
+msgid "Repeater fields are sent as a list of rows, with field labels as keys."
+msgstr "ترسل حقول المكرر كقائمة من الصفوف، مع تسميات الحقول كمفاتيح."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"قم بتفعيل Enable Webhook، أو لن يتم إرسال الإدخالات. تأكد من أن عنوان URL لـ "
+"Webhook ليس فارغًا، وإلا لن تتمكن من تفعيله."
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools "
+"and CRM platforms. Do not use WordWrap with these, because the data will be sent "
+"blank."
+msgstr ""
+"يرسل الإدخال كبيانات منظمة بتنسيق JSON. استخدمها لأدوات الأتمتة ومنصات CRM. لا "
+"تستخدم WordWrap مع هذه، لأن البيانات ستُرسل فارغة."
+
+msgid "WordWrap:"
+msgstr "WordWrap:"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"يقوم بتقسيم النص الطويل إلى أسطر أقصر، مما يجعله أسهل في القراءة. استخدمه لرسائل "
+"النص في منصات المراسلة."
+
+msgid "To Test:"
+msgstr "للاختبار:"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "الصق عنوان URL من %s، ثم قدم النموذج."
+
+msgid "Sending..."
+msgstr "يتم الإرسال..."
+
+msgid "Send Test Data"
+msgstr "إرسال بيانات اختبار"
+
 msgid "GSheetConnector"
 msgstr "GSheetConnector"
 
@@ -2049,6 +2291,9 @@ msgstr "الإعدادات العامة"
 
 msgid "Version Control"
 msgstr "تحكم في الإصدار"
+
+msgid "Webhooks"
+msgstr "Webhooks"
 
 msgid "You do not have permission to access this page."
 msgstr "ليس لديك إذن للوصول إلى هذه الصفحة."
@@ -2320,6 +2565,135 @@ msgstr "دليل القوالب"
 
 msgid "Debug Log"
 msgstr "سجل التصحيح"
+
+msgid "Webhooks Integrations"
+msgstr "تكاملات Webhooks"
+
+msgid "Select Form"
+msgstr "اختر النموذج"
+
+msgid "Please select this field"
+msgstr "يرجى اختيار هذا الحقل"
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Gravity Form"
+msgstr "نموذج Gravity"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "No webhooks found."
+msgstr "لم يتم العثور على webhooks."
+
+msgid "URL not set"
+msgstr "لم يتم تعيين عنوان URL"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "قم بتعيين عنوان URL لـ Webhook لتفعيل هذا webhook."
+
+msgid "Enable or disable this webhook"
+msgstr "تفعيل أو تعطيل هذا webhook"
+
+msgid "Edit"
+msgstr "تعديل"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Enter a valid public https:// URL."
+msgstr "أدخل عنوان URL عام صالح https://."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "عنوان URL لـ Webhook أعاد حالة HTTP %d."
+
+msgid "Entry Properties"
+msgstr "خصائص الإدخال"
+
+msgid "Form ID"
+msgstr "معرف النموذج"
+
+msgid "Entry Meta"
+msgstr "بيانات الإدخال"
+
+msgid "Full Name"
+msgstr "الاسم الكامل"
+
+msgid "Full"
+msgstr "كامل"
+
+msgid "Selected"
+msgstr "محدد"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "ليس لديك إذن لإدارة webhooks."
+
+msgid "Please enter a Webhook name and select a gravity form."
+msgstr "يرجى إدخال اسم Webhook واختيار نموذج Gravity."
+
+msgid "The selected form does not exist."
+msgstr "النموذج المحدد غير موجود."
+
+msgid "Webhook feed saved successfully."
+msgstr "تم حفظ بيانات webhook بنجاح."
+
+msgid "Invalid webhook ID."
+msgstr "معرف Webhook غير صالح."
+
+msgid "Gravity Forms is not available."
+msgstr "نموذج Gravity غير متاح."
+
+msgid "Webhook feed not found."
+msgstr "لم يتم العثور على تغذية Webhook."
+
+msgid "The selected form could not be loaded."
+msgstr "لم يتم تحميل النموذج المحدد."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "أدخل عنوان URL عام صالح باستخدام HTTPS."
+
+msgid "Choose a supported webhook format."
+msgstr "اختر تنسيق Webhook مدعوم."
+
+msgid "Invalid field mapping data."
+msgstr "بيانات تعيين الحقول غير صالحة."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr "اختر حقل نموذج وأدخل مفتاح Webhook لكل تعيين."
+
+msgid "Each webhook key must be unique."
+msgstr "يجب أن يكون كل مفتاح Webhook فريدًا."
+
+msgid "Each form field can only be mapped once."
+msgstr "يمكن تعيين كل حقل نموذج مرة واحدة فقط."
+
+msgid "Add at least one form field mapping."
+msgstr "أضف على الأقل تعيين حقل نموذج واحد."
+
+msgid "Could not save the webhook. Please try again."
+msgstr "لم يتمكن من حفظ Webhook. يرجى المحاولة مرة أخرى."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "قم بتفعيل خيار Enable Webhook Feed لإرسال بيانات الاختبار."
+
+msgid "Sample value for %s"
+msgstr "قيمة عينة لـ %s"
+
+msgid "Test data sent successfully."
+msgstr "تم إرسال بيانات الاختبار بنجاح."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "حدد عنوان URL لـ Webhook قبل تفعيل هذا webhook."
+
+msgid "Could not update the webhook status. Please try again."
+msgstr "لم يتمكن من تحديث حالة Webhook. يرجى المحاولة مرة أخرى."
 
 msgid "display"
 msgstr "عرض"

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Gravity Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 16:10+0530\n"
-"PO-Revision-Date: 2026-11-27 17:21+0530\n"
+"POT-Creation-Date: 2026-12-14 18:00+0530\n"
+"PO-Revision-Date: 2026-12-14 20:00+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: ja <noreply@poforge.com>\n"
 "Language: ja\n"
@@ -12,6 +12,67 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
+
+msgid "You do not have permission to export this feed."
+msgstr "このフィードをエクスポートする権限がありません。"
+
+msgid "Upload a GSheetConnector for Gravity Forms feed file to import."
+msgstr ""
+"インポートするためにGSheetConnectorのGravity Formsフィードファイルをアップロード"
+"してください。"
+
+msgid "You do not have permission to import feeds."
+msgstr "フィードをインポートする権限がありません。"
+
+msgid ""
+"This feed was exported from a different form. Import it from the feed list of "
+"the form it was exported from."
+msgstr ""
+"このフィードは異なるフォームからエクスポートされました。エクスポート元のフォーム"
+"のフィードリストからインポートしてください。"
+
+msgid "Feed imported."
+msgstr "フィードがインポートされました。"
+
+msgid "Webhooks need a newer version of Gravity Forms."
+msgstr "Webhooksには新しいバージョンのGravity Formsが必要です。"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "各フォームフィールドをWebhookが期待するキーと一致させてください。"
+
+msgid "Send Gravity form data to external services with webhooks."
+msgstr "Webhooksを使ってGravityフォームデータを外部サービスに送信します。"
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhookフィードが正常に削除されました。"
+
+msgid "Configure webhook feeds to send your Gravity Forms submissions"
+msgstr "あなたのGravity Formsの送信を送信するためにWebhookフィードを設定します。"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Webhookフィードを追加"
+
+msgid "- Close"
+msgstr "- 閉じる"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Gravity Form you "
+"want to connect."
+msgstr ""
+"Webhook名を入力し、接続したいGravity Formを選択することでWebhookを作成します。"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services. "
+msgstr ""
+"無料版には1つのWebhookフィードが含まれています。Proにアップグレードすると、より多"
+"くのフォームを接続し、複数の統合サービスにエントリを送信できます。"
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Webhookフィード名とURLは必須です。"
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhookフィードが正常に更新されました。"
 
 msgid "Feed Name"
 msgstr "フィード名"
@@ -353,6 +414,51 @@ msgstr "10分"
 
 msgid "Name"
 msgstr "名前"
+
+msgid "Export Feed"
+msgstr "フィードをエクスポート"
+
+msgid "Feed not found."
+msgstr "フィードが見つかりません。"
+
+msgid "Import Feed"
+msgstr "フィードをインポート"
+
+msgid "Something went wrong. Please try again."
+msgstr "問題が発生しました。もう一度お試しください。"
+
+msgid "Upload JSON File"
+msgstr "JSON ファイルをアップロード"
+
+msgid "Click to select your .json file"
+msgstr ".json ファイルを選択するにはクリックしてください"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Import"
+msgstr "インポート"
+
+msgid "Invalid security token. Reload the page and try again."
+msgstr ""
+"無効なセキュリティトークンです。ページを再読み込みしてもう一度お試しください。"
+
+msgid "The form could not be loaded. Reload the page and try again."
+msgstr ""
+"フォームを読み込むことができませんでした。ページを再読み込みしてもう一度お試しく"
+"ださい。"
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "インポートファイルが無効であるか、アップロードできませんでした。"
+
+msgid "This file does not contain a Google Sheets feed."
+msgstr "このファイルには Google Sheets フィードが含まれていません。"
+
+msgid "Imported Feed"
+msgstr "インポートされたフィード"
+
+msgid "The feed could not be saved. Please try again."
+msgstr "フィードを保存できませんでした。もう一度お試しください。"
 
 msgid "View Documentation"
 msgstr "ドキュメントを見る"
@@ -994,9 +1100,6 @@ msgstr "プラグインを無効化する"
 
 msgid " Are you sure you want to deactivate this plugin?"
 msgstr "このプラグインを無効化してもよろしいですか？"
-
-msgid "Cancel"
-msgstr "キャンセル"
 
 msgid ""
 "You`re using GSheetConnector for Gravity Forms. To unlock more features consider "
@@ -1821,6 +1924,137 @@ msgstr "カスタムマッピング"
 msgid "Video Tutorials"
 msgstr "ビデオチュートリアル"
 
+msgid "The requested webhook could not be found."
+msgstr "要求されたウェブフックが見つかりませんでした。"
+
+msgid "The form for this webhook could not be loaded."
+msgstr "このウェブフック用のフォームを読み込むことができませんでした。"
+
+msgid "Form Field"
+msgstr "フォームフィールド"
+
+msgid "Select a field"
+msgstr "フィールドを選択"
+
+msgid "Webhook Key"
+msgstr "ウェブフックキー"
+
+msgid "Back to List"
+msgstr "リストに戻る"
+
+msgid "Edit Webhook Feed"
+msgstr "Webhook フィードを編集"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "フォームを選択し、そのエントリーが送信される場所を設定してください。"
+
+msgid "Documentation"
+msgstr "ドキュメント"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "ウェブフック名とURLを入力して、このウェブフックを有効にしてください。"
+
+msgid "Enable Webhook Feed"
+msgstr "Webhook フィードを有効にする"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "フォームデータを webhook URL に送信するにはオンにしてください。"
+
+msgid "Webhook Name"
+msgstr "ウェブフック名"
+
+msgid "Enter webhook name"
+msgstr "ウェブフック名を入力"
+
+msgid "Please fill out this field"
+msgstr "このフィールドを入力してください"
+
+msgid "Webhook URL"
+msgstr "ウェブフックURL"
+
+msgid "Method"
+msgstr "メソッド"
+
+msgid "Select Gravity Form"
+msgstr "Gravity Formを選択"
+
+msgid "Form Field Mapping"
+msgstr "フォームフィールドマッピング"
+
+msgid "Maps to"
+msgstr "マップ先"
+
+msgid "Format"
+msgstr "フォーマット"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "ワードラップ"
+
+msgid "Webhook Notes"
+msgstr "ウェブフックノート"
+
+msgid "Keep your webhook URL private."
+msgstr "ウェブフックURLは非公開にしてください。"
+
+msgid "The webhook URL must start with https://"
+msgstr "ウェブフックURLはhttps://で始まる必要があります。"
+
+msgid "Select a form before mapping its fields."
+msgstr "フィールドをマッピングする前にフォームを選択してください。"
+
+msgid "Each webhook key should be unique."
+msgstr "各ウェブフックキーは一意であるべきです。"
+
+msgid "Repeater fields are sent as a list of rows, with field labels as keys."
+msgstr ""
+"リピーターフィールドは、フィールドラベルをキーとした行のリストとして送信されま"
+"す。"
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL "
+"is not blank, otherwise you can not turn it on."
+msgstr ""
+"ウェブフックを有効にするには、ウェブフックを有効にしてください。さもなければ、エ"
+"ントリーは送信されません。ウェブフックURLが空でないことを確認してください。そうで"
+"なければ、有効にすることができません。"
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools "
+"and CRM platforms. Do not use WordWrap with these, because the data will be sent "
+"blank."
+msgstr ""
+"エントリを構造化データとして JSON 形式で送信します。自動化ツールや CRM プラット"
+"フォームに使用します。データが空白で送信されないように、WordWrap を使用しないでく"
+"ださい。"
+
+msgid "WordWrap:"
+msgstr "ワードラップ："
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"長いテキストを短い行に分割し、読みやすくします。メッセージプラットフォームのテキ"
+"ストメッセージに使用します。"
+
+msgid "To Test:"
+msgstr "テストするには："
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "%sからURLを貼り付けて、フォームを送信してください。"
+
+msgid "Sending..."
+msgstr "送信中..."
+
+msgid "Send Test Data"
+msgstr "テストデータを送信"
+
 msgid "GSheetConnector"
 msgstr "GSheetConnector"
 
@@ -2083,6 +2317,9 @@ msgstr "一般設定"
 
 msgid "Version Control"
 msgstr "バージョン管理"
+
+msgid "Webhooks"
+msgstr "ウェブフック"
 
 msgid "You do not have permission to access this page."
 msgstr "このページにアクセスする権限がありません。"
@@ -2352,6 +2589,152 @@ msgstr "themesディレクトリ"
 
 msgid "Debug Log"
 msgstr "デバッグログ"
+
+msgid "Webhooks Integrations"
+msgstr "Webhook 統合"
+
+msgid "Select Form"
+msgstr "フォームを選択"
+
+msgid "Please select this field"
+msgstr "このフィールドを選択してください"
+
+msgid "Submit"
+msgstr "送信"
+
+msgid "Gravity Form"
+msgstr "Gravity Form"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Actions"
+msgstr "アクション"
+
+msgid "No webhooks found."
+msgstr "ウェブフックが見つかりませんでした。"
+
+msgid "URL not set"
+msgstr "URLが設定されていません"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "このウェブフックを有効にするには、ウェブフックURLを設定してください。"
+
+msgid "Enable or disable this webhook"
+msgstr "このウェブフックを有効または無効にします"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "%d webhook"
+msgstr "%dウェブフック"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "複数の webhook フィードを解除"
+
+msgid "Delete Webhook Feed"
+msgstr "Webhook フィードを削除"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "この webhook フィードを削除してもよろしいですか？"
+
+msgid "Enter a valid public https:// URL."
+msgstr "有効な公開https:// URLを入力してください。"
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "ウェブフックURLがHTTPステータス%dを返しました。"
+
+msgid "Entry Properties"
+msgstr "エントリーのプロパティ"
+
+msgid "Form ID"
+msgstr "フォームID"
+
+msgid "Entry Meta"
+msgstr "エントリーメタ"
+
+msgid "Full Name"
+msgstr "フルネーム"
+
+msgid "Full"
+msgstr "フル"
+
+msgid "Selected"
+msgstr "選択された"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "ウェブフックを管理する権限がありません。"
+
+msgid "Please enter a Webhook name and select a gravity form."
+msgstr "ウェブフックの名前を入力し、重力フォームを選択してください。"
+
+msgid "The selected form does not exist."
+msgstr "選択したフォームは存在しません。"
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"無料版では、1つの webhook フィードのみがサポートされています。複数の webhook "
+"フィードを作成するには Pro バージョンにアップグレードしてください。"
+
+msgid "Webhook feed saved successfully."
+msgstr "Webhook フィードが正常に保存されました。"
+
+msgid "Invalid webhook ID."
+msgstr "無効なウェブフックIDです。"
+
+msgid "Gravity Forms is not available."
+msgstr "Gravity Formsは使用できません。"
+
+msgid "Webhook feed not found."
+msgstr "ウェブフックフィードが見つかりません。"
+
+msgid "The selected form could not be loaded."
+msgstr "選択したフォームを読み込むことができませんでした。"
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "有効な公開HTTPS URLを入力してください。"
+
+msgid "Choose a supported webhook format."
+msgstr "サポートされているウェブフックフォーマットを選択してください。"
+
+msgid "Invalid field mapping data."
+msgstr "無効なフィールドマッピングデータです。"
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+"フォームフィールドを選択し、各マッピングにウェブフックキーを入力してください。"
+
+msgid "Each webhook key must be unique."
+msgstr "各ウェブフックキーは一意でなければなりません。"
+
+msgid "Each form field can only be mapped once."
+msgstr "各フォームフィールドは一度のみマッピングできます。"
+
+msgid "Add at least one form field mapping."
+msgstr "少なくとも1つのフォームフィールドマッピングを追加してください。"
+
+msgid "Could not save the webhook. Please try again."
+msgstr "ウェブフックを保存できませんでした。もう一度お試しください。"
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "テストデータを送信するには、Webhook フィードを有効にしてください。"
+
+msgid "Sample value for %s"
+msgstr "%sのサンプル値"
+
+msgid "Test data sent successfully."
+msgstr "テストデータが正常に送信されました。"
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "このウェブフックを有効にする前に、ウェブフックURLを設定してください。"
+
+msgid "Could not update the webhook status. Please try again."
+msgstr "ウェブフックのステータスを更新できませんでした。もう一度お試しください。"
 
 msgid "display"
 msgstr "表示"

@@ -192,10 +192,10 @@
 .gsgf-free .gsc-pro-icon {
   background: #ffffff;
   box-shadow:
-  0px 6.05242px 7.56552px rgba(0, 26, 119, 0.0415),
-  0px 3.39293px 4.24117px rgba(0, 26, 119, 0.04),
-  0px 1.80196px 2.25245px rgba(0, 26, 119, 0.0285),
-  0px 0.749837px 0.937296px rgba(0, 26, 119, 0.0337);
+    0px 6.05242px 7.56552px rgba(0, 26, 119, 0.0415),
+    0px 3.39293px 4.24117px rgba(0, 26, 119, 0.04),
+    0px 1.80196px 2.25245px rgba(0, 26, 119, 0.0285),
+    0px 0.749837px 0.937296px rgba(0, 26, 119, 0.0337);
   border-radius: 2px;
   min-width: 60px;
   width: 65px;
@@ -238,8 +238,8 @@
   justify-content: space-between;
   background-color: #fff;
   box-shadow:
-  0px 1px 2px rgb(0 0 0 / 5%),
-  0px 4px 5px rgb(0 0 0 / 5%);
+    0px 1px 2px rgb(0 0 0 / 5%),
+    0px 4px 5px rgb(0 0 0 / 5%);
   border: 1px solid #e8e8eb;
   border-bottom: 0px solid transparent;
   overflow: hidden;
@@ -480,126 +480,861 @@
 }
 /***End Common Pro Feature***/
 
-/* =========================================
-   RESPONSIVE
-   ========================================= */
+/*webhook*/
+.gsgf-free .gsc-webhook-list {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 9px rgba(20, 27, 56, 0.1);
+  margin: 20px 15px 0;
+  padding: 24px 40px 30px;
+}
+.gsgf-free .gsc-webhook-list__header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.gsgf-free .gsc-webhook-list__header .heading {
+  margin: 0 0 2px;
+}
+.gsgf-free .gsc-webhook-list__header p {
+  font-size: 14px;
+  margin: 0;
+}
+.gsgf-free .gsc-webhook-list__add {
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+}
+.gsgf-free .gsc-webhook-list .add-feed-form .webhookname,
+.gsgf-free .gsc-webhook-list .add-feed-form .gsc_webhook_form_ids {
+  box-sizing: border-box;
+  height: 42px;
+  max-width: 100%;
+  width: 100%;
+}
+.gsgf-free .gsc-webhook-list__message:empty {
+  display: none;
+}
+.gsgf-free .gsc-webhook-list__message {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+}
+.gsgf-free .gsc-webhook-list__table-wrap {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  max-height: 332px; /* header + 4 rows, then scroll */
+  overflow-x: auto;
+  overflow-y: auto;
+}
+.gsgf-free .gsc-webhook-list__table tbody tr {
+  height: 70px;
+}
+.gsgf-free .gsc-webhook-list__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.gsgf-free .gsc-webhook-list__table {
+  border-collapse: collapse;
+  min-width: 820px;
+  width: 100%;
+}
+.gsgf-free .gsc-webhook-list__table th,
+.gsgf-free .gsc-webhook-list__table td {
+  padding: 20px 24px;
+  text-align: left;
+  vertical-align: middle;
+}
+.gsgf-free .gsc-webhook-list__table th {
+  background: #f9fafb;
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
+  padding-bottom: 14px;
+  padding-top: 14px;
+}
+.gsgf-free .gsc-webhook-list__table td {
+  border-top: 1px solid #e5e7eb;
+  color: #1f2937;
+  font-size: 14px;
+}
+.gsgf-free .gsc-webhook-list__col-name {
+  width: 16%;
+}
+.gsgf-free .gsc-webhook-list__col-url {
+  width: 28%;
+}
+.gsgf-free .gsc-webhook-list__col-form {
+  width: 14%;
+}
+.gsgf-free .gsc-webhook-list__col-format {
+  width: 12%;
+}
+.gsgf-free .gsc-webhook-list__col-status {
+  width: 15%;
+}
+.gsgf-free .gsc-webhook-list__name {
+  font-weight: 600;
+  word-break: break-word;
+}
+.gsgf-free .gsc-webhook-list__url[data-full-url] {
+  cursor: pointer;
+}
+.gsgf-free .gsc-webhook-list__url {
+  cursor: default;
+  word-break: break-all;
+}
+/* Appended to <body> by JS, so it is not scoped under .gsgf-free. */
+.gsc-webhook-list__tooltip {
+  background: #111827;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 480px;
+  padding: 8px 12px;
+  pointer-events: none;
+  position: fixed;
+  word-break: break-all;
+  z-index: 100000;
+}
+.gsgf-free .gsc-webhook-list__muted,
+.gsgf-free .gsc-webhook-list__table .gsc-webhook-list__empty {
+  color: #6b7280;
+}
+.gsgf-free .gsc-webhook-list__table .gsc-webhook-list__empty {
+  text-align: center;
+}
+.gsgf-free .gsc-webhook-list__badge {
+  background: #eef2ff;
+  border-radius: 999px;
+  color: #3730a3;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 92px;
+  padding: 5px 12px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.gsgf-free .gsc-webhook-list__status-wrap {
+  align-items: center;
+  display: flex;
+  gap: 13px;
+}
+.gsgf-free .gsc-webhook-list__switch {
+  cursor: pointer;
+  display: inline-block;
+  height: 21px;
+  position: relative;
+  width: 40px;
+}
+.gsgf-free .gsc-webhook-list__switch input {
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 0;
+}
+.gsgf-free .gsc-webhook-list__slider {
+  background: #d1d5db;
+  border-radius: 999px;
+  inset: 0;
+  position: absolute;
+  transition: background 0.15s ease;
+}
+.gsgf-free .gsc-webhook-list__slider::after {
+  background: #fff;
+  border-radius: 50%;
+  content: "";
+  height: 17px;
+  left: 2px;
+  position: absolute;
+  top: 2px;
+  transition: transform 0.15s ease;
+  width: 17px;
+}
+.gsgf-free .gsc-webhook-list__switch input:checked + .gsc-webhook-list__slider {
+  background: #199436;
+}
+.gsgf-free .gsc-webhook-list__switch input:checked + .gsc-webhook-list__slider::after {
+  transform: translateX(19px);
+}
+.gsgf-free .gsc-webhook-list__switch input:focus-visible + .gsc-webhook-list__slider {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+.gsgf-free .gsc-webhook-list__switch input:disabled + .gsc-webhook-list__slider {
+  cursor: wait;
+  opacity: 0.6;
+}
+.gsgf-free .gsc-webhook-list__switch.is-locked,
+.gsgf-free .gsc-webhook-list__switch.is-locked input:disabled + .gsc-webhook-list__slider {
+  cursor: not-allowed;
+}
+.gsgf-free .gsc-webhook-list__status {
+  color: #6b7280;
+  font-size: 14px;
+}
+.gsgf-free .gsc-webhook-list__status.is-enabled {
+  color: #199436;
+}
+.gsgf-free .gsc-webhook-list__actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+.gsgf-free .gsc-webhook-list__button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+  padding: 2px;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+.gsgf-free .gsc-webhook-list__button--edit,
+.gsgf-free .gsc-webhook-list__button--edit:hover,
+.gsgf-free .gsc-webhook-list__button--edit:focus {
+  color: #3b82f6;
+}
+.gsgf-free .gsc-webhook-list__button--delete {
+  color: #dc3545;
+}
+.gsgf-free .gsc-webhook-list__button:hover {
+  opacity: 0.7;
+}
+.gsgf-free .gsc-webhook-list__button:disabled {
+  cursor: wait;
+  opacity: 0.4;
+}
+.gsgf-free .gsc-webhook-list__count {
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.gsgf-free  .gsc_webhook_form_ids {
+    border: 1px solid #ccc !important;
+    line-height: 2.30769231 !important;
+    border-radius: unset !important;
+    padding: 4px 30px 4px 10px !important;
+    cursor: pointer !important;
+    max-width: 100% !important;
+    background: #fff url(../image/arrow-down.svg) no-repeat right center !important;
+    background-size: 22px auto !important;
+}
 
-   @media (max-width: 992px) {
-    /***Start Pro version header notice***/
-    .gsgf-free .pro-notice-bar-message {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding-top: 15px;
-    }
-    .gsgf-free .pro-header-notice .pro-dismiss {
-      right: 0px;
-    }
-    /***End Pro version header notice***/
-    /****Start PRO Version for Integration tab manual and service***/
-    .gsgf-free .gsc-pro-card {
-      padding: 30px 25px;
-    }
-    /****End PRO Version for Integration tab manual and service***/
-    /***Start Pro Feed Setting Features***/
-    .gsgf-free .gsc-pro-header {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .gsgf-free .gsc-pro-icon {
-      width: 55px;
-      height: 55px;
-    }
-    .gsgf-free .gsc-pro-tabs div {
-      font-size: 12px;
-    }
-    .gsgf-free .gsc-pro-grid ul {
-      margin-bottom: 20px;
-    }
-    /***End Pro Feed Setting Features***/
+
+.gsgf-free .gsc-webhook-editor__field .gsc-url-label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin: 0 0 6px;
+}
+
+.gsgf-free .gsc-webhook-editor__field .gsc-url-label > label {
+    color: #1f2937;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.gsgf-free .gsc-service-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gsgf-free .gsc-service-icons img {
+    width: 18px;
+    height: 22px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: .45;
+    cursor: pointer;
+    transition: filter .2s ease, opacity .2s ease, transform .2s ease;
+}
+
+.gsgf-free .gsc-webhook-list__header p {
+    font-size: 14px;
+    margin: 0;
+    text-transform: none;
+}
+
+/***Start Webhook Editor (since 1.7.1)***/
+.gsgf-free .gsc-webhook-editor {
+  color: #1f2937;
+  margin: 20px 15px 0;
+}
+.gsgf-free .gsc-webhook-editor *,
+.gsgf-free .gsc-webhook-editor *::before,
+.gsgf-free .gsc-webhook-editor *::after {
+  box-sizing: border-box;
+}
+.gsgf-free .gsc-webhook-editor__card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 9px rgba(20, 27, 56, 0.1);
+  padding: 20px 40px 25px;
+}
+.gsgf-free .gsc-webhook-editor__heading {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: flex-start;
+  margin: 0 0 12px;
+}
+.gsgf-free .gsc-webhook-editor__heading h2 {
+  color: #1f2937;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 31px;
+  margin: 0 0 2px;
+  padding: 0;
+}
+.gsgf-free .gsc-webhook-editor__heading p {
+  font-size: 14px;
+  line-height: 22px;
+  margin: 0;
+}
+.gsgf-free .gsc-webhook-editor__heading > a.gsc-webhook-editor__back {
+  align-items: center;
+  background: #199436;
+  border: 1px solid #199436;
+  border-radius: 6px;
+  color: #fff;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 500;
+  gap: 12px;
+  padding: 10px 24px 10px 26px;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+  white-space: nowrap;
+  margin-top:25px;
+  margin-bottom:25px;
+}
+.gsgf-free .gsc-webhook-editor__heading > a.gsc-webhook-editor__back:hover,
+.gsgf-free .gsc-webhook-editor__heading > a.gsc-webhook-editor__back:focus {
+  background: #147a2c;
+  border-color: #147a2c;
+  color: #fff;
+  outline: none;
+}
+.gsgf-free .gsc-webhook-editor__columns {
+  align-items: start;
+  display: grid;
+  gap: 29px;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+}
+.gsgf-free .gsc-webhook-editor__main {
+  min-width: 0;
+}
+
+/* Enable switch */
+.gsgf-free .gsc-webhook-editor__enable {
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 0 0 18px;
+  min-height: 58px;
+  padding: 8px 20px;
+  position: relative;
+}
+.gsgf-free .gsc-webhook-editor__enable strong,
+.gsgf-free .gsc-webhook-editor__enable small {
+  color: #1f2937;
+  display: block;
+  line-height: 20px;
+}
+.gsgf-free .gsc-webhook-editor__enable strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.gsgf-free .gsc-webhook-editor__enable small {
+  font-size: 13px;
+  font-weight: 400;
+}
+.gsgf-free .gsc-webhook-editor__enable input {
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  right: 20px;
+  width: 0;
+}
+.gsgf-free .gsc-webhook-editor__switch {
+  background: #d1d5db;
+  border-radius: 999px;
+  flex: 0 0 40px;
+  height: 21px;
+  position: relative;
+  transition: background 0.15s ease;
+}
+.gsgf-free .gsc-webhook-editor__switch::after {
+  background: #fff;
+  border-radius: 50%;
+  content: "";
+  height: 17px;
+  left: 2px;
+  position: absolute;
+  top: 2px;
+  transition: transform 0.15s ease;
+  width: 17px;
+}
+.gsgf-free .gsc-webhook-editor__enable input:checked + .gsc-webhook-editor__switch {
+  background: #199436;
+}
+.gsgf-free .gsc-webhook-editor__enable input:checked + .gsc-webhook-editor__switch::after {
+  transform: translateX(19px);
+}
+.gsgf-free .gsc-webhook-editor__enable.is-locked {
+  cursor: not-allowed;
+}
+.gsgf-free .gsc-webhook-editor__enable.is-locked .gsc-webhook-editor__switch {
+  opacity: 0.5;
+}
+.gsgf-free .gsc-webhook-editor__enable input:focus-visible + .gsc-webhook-editor__switch {
+  outline: 2px solid #2271b1;
+  outline-offset: 2px;
+}
+
+/* Inputs */
+.gsgf-free .gsc-webhook-editor__field {
+  margin: 0 0 18px;
+}
+.gsgf-free .gsc-webhook-editor__field > label,
+.gsgf-free .gsc-webhook-editor__format legend {
+  color: #1f2937;
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  margin: 0 0 6px;
+  padding: 0;
+}
+.gsgf-free .gsc-webhook-editor input[type="url"],
+.gsgf-free .gsc-webhook-editor input[type="text"],
+.gsgf-free .gsc-webhook-editor select {
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #1f2937;
+  font-size: 14px;
+  height: 38px;
+  line-height: 20px;
+  margin: 0;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0 13px;
+  text-transform: none;
+  width: 100%;
+}
+.gsgf-free .gsc-webhook-editor select,
+.gsgf-free .gsc-webhook-editor select:disabled {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #fff url(../image/arrow-down.svg) no-repeat right 8px center;
+  background-size: 22px auto;
+  border-color: #d1d5db;
+  color: #1f2937;
+  opacity: 1;
+  padding-right: 36px;
+}
+
+/* Request method (read only) */
+.gsgf-free .gsc-webhook-editor__method {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.gsgf-free .gsc-webhook-editor__method-label {
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.gsgf-free .gsc-webhook-editor__method-value {
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  padding: 2px 10px;
+}
+
+/* Field mapping */
+.gsgf-free .gsc-webhook-editor__mapping {
+  margin-top: 18px;
+}
+.gsgf-free .gsc-webhook-editor__mapping h3 {
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  margin: 0 0 2px;
+}
+.gsgf-free .gsc-webhook-editor__mapping > p {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 20px;
+  margin: 0 0 8px;
+}
+.gsgf-free .gsc-webhook-editor__table-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.gsgf-free .gsc-webhook-editor__mapping table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+.gsgf-free .gsc-webhook-editor__mapping th,
+.gsgf-free .gsc-webhook-editor__mapping td {
+  padding: 6px 0;
+  text-align: left;
+  vertical-align: middle;
+}
+.gsgf-free .gsc-webhook-editor__mapping th {
+  background: #f9fafb;
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
+  height: 39px;
+}
+.gsgf-free .gsc-webhook-editor__mapping td {
+  border-top: 1px solid #e5e7eb;
+  height: 50px;
+}
+.gsgf-free .gsc-webhook-editor__mapping th:first-child,
+.gsgf-free .gsc-webhook-editor__mapping td:first-child {
+  padding-left: 20px;
+}
+.gsgf-free .gsc-webhook-editor__mapping th:nth-child(2),
+.gsgf-free .gsc-webhook-editor__mapping td:nth-child(2) {
+  text-align: center;
+  width: 62px;
+}
+.gsgf-free .gsc-webhook-editor__mapping th:last-child,
+.gsgf-free .gsc-webhook-editor__mapping td:last-child {
+  padding-right: 20px;
+  text-align: left;
+}
+.gsgf-free .gsc-webhook-editor__arrow {
+  color: #6b7280;
+}
+.gsgf-free .gsc-webhook-editor__custom {
+  margin-top: 6px;
+  position: relative;
+}
+.gsgf-free .gsc-webhook-editor__custom[hidden] {
+  display: none;
+}
+.gsgf-free .gsc-webhook-editor__custom input {
+  box-sizing: border-box;
+  padding-right: 44px;
+  width: 100%;
+}
+/* The {··} button sits inside the right edge of the custom value box. */
+.gsgf-free .gsc-webhook-editor__merge-btn {
+  background: #fff;
+  border: 1px solid #5b5f97;
+  border-radius: 3px;
+  color: #1f2937;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 5px;
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.gsgf-free .gsc-webhook-editor__merge-btn:hover,
+.gsgf-free .gsc-webhook-editor__merge-btn:focus {
+  background: #eef0fb;
+  outline: none;
+}
+
+/* Merge tag picker; appended to <body>, so it is not scoped to .gsgf-free. */
+.gsc-mt-popup {
+  background: #fff;
+  border: 1px solid #9ca0c8;
+  border-radius: 3px;
+  box-shadow: 0 6px 18px rgba(31, 41, 55, 0.18);
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 100000;
+}
+.gsc-mt-popup[hidden] {
+  display: none;
+}
+.gsc-mt-popup .gsc-mt-search {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px;
+  position: relative;
+}
+.gsc-mt-popup .gsc-mt-search input {
+  border: 1px solid #9ca0c8;
+  border-radius: 3px;
+  box-shadow: none;
+  box-sizing: border-box;
+  font-size: 13px;
+  height: 36px;
+  padding: 0 34px 0 12px;
+  width: 100%;
+}
+.gsc-mt-popup .gsc-mt-search svg {
+  color: #6b7280;
+  pointer-events: none;
+  position: absolute;
+  right: 20px;
+  top: 19px;
+}
+.gsc-mt-popup .gsc-mt-list {
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.gsc-mt-popup .gsc-mt-heading {
+  color: #1f2937;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 16px 4px;
+}
+.gsc-mt-popup .gsc-mt-item {
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: #1f2937;
+  cursor: pointer;
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px 16px 8px 21px;
+  text-align: left;
+  width: 100%;
+}
+.gsc-mt-popup .gsc-mt-item[hidden],
+.gsc-mt-popup .gsc-mt-group[hidden],
+.gsc-mt-popup .gsc-mt-empty[hidden] {
+  display: none;
+}
+.gsc-mt-popup .gsc-mt-item.is-active {
+  background: #f4f6fb;
+  border-left-color: #5b5f97;
+}
+.gsc-mt-popup .gsc-mt-empty {
+  color: #6b7280;
+  font-size: 13px;
+  padding: 12px 16px;
+}
+.gsgf-free .gsc-webhook-editor__remove {
+  background: transparent;
+  border: 0;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  padding: 2px 6px;
+}
+.gsgf-free .gsc-webhook-editor__table-footer {
+  border-top: 1px solid #e5e7eb;
+  padding: 11px 20px;
+}
+.gsgf-free .gsc-webhook-editor__add {
+  background: transparent;
+  border: 0;
+  color: #199436;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  padding: 0;
+}
+
+/* Format */
+.gsgf-free .gsc-webhook-editor__format {
+  border: 0;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.gsgf-free .gsc-webhook-editor__format label {
+  align-items: center;
+  color: #1f2937;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 400;
+  gap: 7px;
+  margin: 0 36px 0 0;
+}
+.gsgf-free .gsc-webhook-editor__format input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #fff;
+  border: 1px solid #9ca3af;
+  border-radius: 50%;
+  height: 16px;
+  margin: 0;
+  min-width: 16px;
+  width: 16px;
+}
+.gsgf-free .gsc-webhook-editor__format input[type="radio"]:checked {
+  border: 5px solid #199436;
+}
+.gsgf-free .gsc-webhook-editor__format input[type="radio"]::before {
+  content: none;
+}
+
+/* Messages and buttons */
+.gsgf-free .gsc-webhook-editor__ajax-message {
+  border: 1px solid transparent;
+  font-size: 16px;
+  margin-top: 18px;
+  padding: 10px 14px;
+}
+.gsgf-free .gsc-webhook-editor__ajax-message:empty {
+  display: none;
+}
+.gsgf-free .gsc-webhook-editor__ajax-message.is-success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.gsgf-free .gsc-webhook-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.gsgf-free .gsc-webhook-editor__button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  height: 38px;
+  justify-content: center;
+  min-width: 90px;
+  padding: 0 16px;
+  text-decoration: none;
+}
+.gsgf-free .gsc-webhook-editor__button:hover,
+.gsgf-free .gsc-webhook-editor__button:focus {
+  background: #f9fafb;
+  color: #1f2937;
+}
+.gsgf-free .gsc-webhook-editor__test,
+.gsgf-free .gsc-webhook-editor__test:hover,
+.gsgf-free .gsc-webhook-editor__test:focus {
+  border-color: #199436;
+  color: #199436;
+  min-width: 148px;
+}
+.gsgf-free .gsc-webhook-editor__test:hover,
+.gsgf-free .gsc-webhook-editor__test:focus {
+  background: #f0fdf4;
+}
+.gsgf-free .gs-edit-webhook,
+.gsgf-free .gs-edit-webhook:hover,
+.gsgf-free .gs-edit-webhook:focus {
+  background: #199436;
+  border-color: #199436;
+  color: #fff;
+  min-width: 133px;
+}
+.gsgf-free .gs-edit-webhook:hover {
+  opacity: 0.9;
+}
+.gsgf-free .gsc-webhook-editor__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Notes */
+.gsgf-free .gsc-webhook-editor__notes {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+}
+.gsgf-free .gsc-webhook-editor__notes h3 {
+  color: #1f2937;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  margin: 0 0 16px;
+}
+.gsgf-free .gsc-webhook-editor__notes ul {
+  list-style: disc;
+  margin: 0;
+  padding-left: 18px;
+}
+.gsgf-free .gsc-webhook-editor__notes li {
+  color: #4b5563;
+  font-size: 14px;
+  line-height: 21px;
+  margin: 0 0 8px;
+}
+@media (max-width: 900px) {
+  .gsgf-free .gsc-webhook-editor__columns {
+    grid-template-columns: 1fr;
   }
-
-  @media (max-width: 768px) {
-    /****Start PRO Version for Integration tab manual and service***/
-    .gsgf-free .gsc-pro-card {
-      padding: 25px 20px;
-      border-radius: 16px;
-    }
-
-    .gsgf-free .gsc-pro-headers .main-popup-heading {
-      font-size: 20px;
-    }
-
-    .gsgf-free .gsc-pro-headers p {
-      font-size: 14px;
-    }
-
-    .gsgf-free .gsc-feature-item {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .gsgf-free .gsc-feature-icon {
-      width: 38px;
-      height: 38px;
-    }
-
-    .gsgf-free .gsc-pro-actions {
-      flex-direction: column;
-    }
-
-    .gsgf-free .gsc-pro-actions a {
-      width: 100%;
-      text-align: center;
-    }
-    /****End PRO Version for Integration tab manual and service***/
-    /***Start Pro Feed Setting Features***/
-    .gsgf-free .gsc-pro-promo {
-      padding: 20px;
-    }
-    .gsgf-free .gsc-pro-header h2 {
-      font-size: 18px;
-    }
-    .gsgf-free .gsc-pro-tabs {
-      flex-direction: column;
-    }
-    .gsgf-free .gsc-pro-tabs div {
-      border-right: none;
-      text-align: left;
-    }
-    .gsgf-free .gsc-pro-tabs div:last-child {
-      border-bottom: none;
-    }
-    .gsgf-free .gsc-pro-grid ul {
-      padding-inline-start: 20px;
-    }
-    /***End Pro Feed Setting Features***/
+}
+@media (max-width: 600px) {
+  .gsgf-free .gsc-webhook-editor__card {
+    padding: 16px;
   }
-
-  @media (max-width: 480px) {
-    /****Start PRO Version for Integration tab manual and service***/
-    .gsgf-free .gsc-pro-card {
-      padding: 20px 15px;
-    }
-
-    .gsgf-free .gsc-pro-headers .main-popup-heading {
-      font-size: 18px;
-    }
-    /****End PRO Version for Integration tab manual and service***/
-    /***Start Pro Feed Setting Features***/
-    .gsgf-free .gsc-pro-header h2 {
-      font-size: 16px;
-    }
-    .gsgf-free .gsc-pro-badge {
-      font-size: 11px;
-    }
-    .gsgf-free .gsc-pro-tabs div {
-      font-size: 12px;
-    }
-    .gsgf-free .gsc-pro-grid li {
-      font-size: 12px;
-    }
-    /***End Pro Feed Setting Features***/
+  .gsgf-free .gsc-webhook-editor__mapping table {
+    min-width: 520px;
   }
+  .gsgf-free .gsc-webhook-editor__actions {
+    flex-direction: column-reverse;
+  }
+}
+/***End Webhook Editor***/
+
+.gsgf-free .import-form-feed-table {
+  background-color: #fff;
+  color: var(--primary) !important;
+  border-color: var(--primary);
+}
+
+/* Webhook Key is read-only (free version). */
+.gsgf-free .gsc-webhook-editor input.gsc-webhook-editor__key[readonly] {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* Form Field select is read-only (free version). */
+.gsgf-free .gsc-webhook-editor select.gsc-webhook-editor__field-select:disabled {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+}

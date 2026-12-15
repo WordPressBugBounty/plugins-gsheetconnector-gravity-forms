@@ -2,9 +2,9 @@
 Contributors: westerndeal, abdullah17
 Tags: gravity forms, gravity forms google sheets, gravity forms to google sheets, export gravity forms entries, gravity forms sync
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Author URI: https://www.gsheetconnector.com/
@@ -60,6 +60,9 @@ Automatically record the entry submission date in your spreadsheet.
 
 = View Connected Spreadsheet =
 Access and open your connected Google Sheet directly from the plugin settings.
+
+= Webhooks =
+Send every Gravity Forms submission to any HTTPS webhook URL as JSON or WordWrap text, map your own keys, and send test data before going live. One webhook feed is included in the free version; upgrade to Pro for multiple webhook feeds.
 
 = Secure Google Authentication =
 Uses Google APIs to provide secure and reliable connectivity with Google Sheets.
@@ -208,6 +211,12 @@ Your Gravity Forms submissions will now sync automatically to Google Sheets in r
 
 
 == Changelog ==
+
+= 1.7.1 (14-12-2026) =
+* Added: Webhook for custom integrations, messaging platforms, automation tools and CRM platforms (JSON and WordWrap Format). 
+* Added: Feed import/export.
+* Fixed: Security added capability checks to AJAX handlers and restricted nonce output to admin screens.
+
 
 = 1.7.0 (27-11-2026) =
 * Added: Chart.

@@ -4259,3 +4259,33 @@ p.gscgff-download-btn {
   opacity: 1;
   width: 35%;
 }
+
+/***Start Import Feed Upload Box***/
+.gsgf-free.gscgff-import .gsc-upload-box {
+  position: relative;
+  justify-content: center;
+  text-align: left;
+}
+/* Hidden but still focusable, so keyboard use and the "required" message keep working. */
+.gsgf-free.gscgff-import .gscgff-import__file {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.gsgf-free.gscgff-import .gsc-upload-box:focus-within {
+  border-color: #0d6efd;
+}
+.gsgf-free.gscgff-import .gscgff-import__filename {
+  word-break: break-all;
+}
+.gsgf-free.gscgff-import .gscgff-import__message {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.gsgf-free.gscgff-import .popup-actions {
+  align-items: center;
+}
+/***End Import Feed Upload Box***/

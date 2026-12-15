@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Gravity Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 16:10+0530\n"
-"PO-Revision-Date: 2026-11-27 17:22+0530\n"
+"POT-Creation-Date: 2026-12-14 18:00+0530\n"
+"PO-Revision-Date: 2026-12-14 20:00+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: zh_CN <noreply@poforge.com>\n"
 "Language: zh_CN\n"
@@ -13,8 +13,64 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "You do not have permission to export this feed."
+msgstr "您没有权限导出此数据源。"
+
+msgid "Upload a GSheetConnector for Gravity Forms feed file to import."
+msgstr "上传一个 GSheetConnector 用于 Gravity Forms 数据源文件以进行导入。"
+
+msgid "You do not have permission to import feeds."
+msgstr "您没有权限导入数据源。"
+
+msgid ""
+"This feed was exported from a different form. Import it from the feed list of "
+"the form it was exported from."
+msgstr "此数据源是从不同的表单导出的。请从该表单的数据源列表中导入。"
+
+msgid "Feed imported."
+msgstr "数据源导入成功。"
+
+msgid "Webhooks need a newer version of Gravity Forms."
+msgstr "Webhooks 需要更新版本的 Gravity Forms。"
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "将每个表单字段与您的 webhook 所期望的键匹配。"
+
+msgid "Send Gravity form data to external services with webhooks."
+msgstr "通过 webhooks 将 Gravity 表单数据发送到外部服务。"
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Webhook 数据源删除成功。"
+
+msgid "Configure webhook feeds to send your Gravity Forms submissions"
+msgstr "配置 webhook 数据源以发送您的 Gravity Forms 提交。"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ 添加 Webhook 数据源"
+
+msgid "- Close"
+msgstr "- 关闭"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Gravity Form you "
+"want to connect."
+msgstr "通过输入 webhook 名称并选择您要连接的 Gravity 表单来创建一个 webhook。"
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services. "
+msgstr ""
+"免费版本包含一个 webhook 数据源。升级到 Pro 可以连接更多表单并将条目发送到多个集"
+"成服务。"
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Webhook 数据源名称和 URL 是必需的。"
+
+msgid "Webhook Feed updated successfully."
+msgstr "Webhook 数据源更新成功。"
+
 msgid "Feed Name"
-msgstr "Feed 名称"
+msgstr "订阅源名称"
 
 msgid "Enter a feed name to uniquely identify this setup."
 msgstr "输入一个数据源名称以唯一标识此设置。"
@@ -185,7 +241,7 @@ msgstr ""
 "输入到 Google 表格的第 1 行，如图所示。"
 
 msgid "Google Sheets"
-msgstr "Google 表格"
+msgstr "Google Sheets"
 
 msgid "Now available for popular"
 msgstr "现在可用于热门"
@@ -345,6 +401,48 @@ msgstr "十分钟"
 
 msgid "Name"
 msgstr "名称"
+
+msgid "Export Feed"
+msgstr "导出 Feed"
+
+msgid "Feed not found."
+msgstr "未找到数据源。"
+
+msgid "Import Feed"
+msgstr "导入 Feed"
+
+msgid "Something went wrong. Please try again."
+msgstr "发生了错误。请重试。"
+
+msgid "Upload JSON File"
+msgstr "上传 JSON 文件"
+
+msgid "Click to select your .json file"
+msgstr "点击选择您的 .json 文件"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Invalid security token. Reload the page and try again."
+msgstr "无效的安全令牌。请重新加载页面并再试一次。"
+
+msgid "The form could not be loaded. Reload the page and try again."
+msgstr "无法加载表单。请重新加载页面并再试一次。"
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "导入文件无效或无法上传。"
+
+msgid "This file does not contain a Google Sheets feed."
+msgstr "此文件不包含 Google Sheets feed。"
+
+msgid "Imported Feed"
+msgstr "导入的馈送"
+
+msgid "The feed could not be saved. Please try again."
+msgstr "无法保存 feed。请再试一次。"
 
 msgid "View Documentation"
 msgstr "查看文档"
@@ -959,9 +1057,6 @@ msgstr "停用插件"
 msgid " Are you sure you want to deactivate this plugin?"
 msgstr "您确定要停用此插件吗？"
 
-msgid "Cancel"
-msgstr "取消"
-
 msgid ""
 "You`re using GSheetConnector for Gravity Forms. To unlock more features consider "
 msgstr "您正在使用 GSheetConnector for Gravity Forms。要解锁更多功能，请考虑"
@@ -1254,7 +1349,7 @@ msgstr ""
 "步。"
 
 msgid "Create New Feed"
-msgstr "创建新 Feed"
+msgstr "创建新订阅源"
 
 msgid "Select Google Spreadsheet"
 msgstr "选择 Google 电子表格"
@@ -1345,7 +1440,7 @@ msgstr "自定义 API 凭证"
 msgid ""
 "Connect using your own Google Cloud Client ID and Client Secret for full "
 "authentication control."
-msgstr "使用您自己的 Google Cloud 客户端 ID 和客户端密钥进行完整的认证控制。"
+msgstr "使用您自己的 Google Cloud Client ID 和客户端密钥进行完整的认证控制。"
 
 msgid "Secure Authentication"
 msgstr "安全认证"
@@ -1742,6 +1837,130 @@ msgstr "自定义映射"
 msgid "Video Tutorials"
 msgstr "视频教程"
 
+msgid "The requested webhook could not be found."
+msgstr "请求的 Webhook 找不到。"
+
+msgid "The form for this webhook could not be loaded."
+msgstr "无法加载此 Webhook 的表单。"
+
+msgid "Form Field"
+msgstr "表单字段"
+
+msgid "Select a field"
+msgstr "选择一个字段"
+
+msgid "Webhook Key"
+msgstr "Webhook 密钥"
+
+msgid "Back to List"
+msgstr "返回列表"
+
+msgid "Edit Webhook Feed"
+msgstr "编辑 Webhook Feed"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "选择一个表单并设置其条目的发送位置。"
+
+msgid "Documentation"
+msgstr "文档"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "输入 Webhook 名称和 URL 以启用此 Webhook。"
+
+msgid "Enable Webhook Feed"
+msgstr "启用 Webhook Feed"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "打开以将表单数据发送到 webhook URL。"
+
+msgid "Webhook Name"
+msgstr "Webhook 名称"
+
+msgid "Enter webhook name"
+msgstr "输入 Webhook 名称"
+
+msgid "Please fill out this field"
+msgstr "请填写此字段"
+
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+msgid "Method"
+msgstr "方法"
+
+msgid "Select Gravity Form"
+msgstr "选择 Gravity 表单"
+
+msgid "Form Field Mapping"
+msgstr "表单字段映射"
+
+msgid "Maps to"
+msgstr "映射到"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "换行"
+
+msgid "Webhook Notes"
+msgstr "Webhook 注释"
+
+msgid "Keep your webhook URL private."
+msgstr "请保持您的 Webhook URL 私密。"
+
+msgid "The webhook URL must start with https://"
+msgstr "Webhook URL 必须以 https:// 开头。"
+
+msgid "Select a form before mapping its fields."
+msgstr "在映射字段之前，请选择一个表单。"
+
+msgid "Each webhook key should be unique."
+msgstr "每个 Webhook 密钥应为唯一。"
+
+msgid "Repeater fields are sent as a list of rows, with field labels as keys."
+msgstr "重复字段以行列表的形式发送，字段标签作为密钥。"
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL "
+"is not blank, otherwise you can not turn it on."
+msgstr ""
+"打开启用 Webhook，否则条目将无法发送。确保 Webhook URL 不能为空，否则无法打开。"
+
+msgid "JSON:"
+msgstr "JSON:"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools "
+"and CRM platforms. Do not use WordWrap with these, because the data will be sent "
+"blank."
+msgstr ""
+"以结构化数据的 JSON 格式发送条目。用于自动化工具和 CRM 平台。请勿在这些工具中使"
+"用 WordWrap，因为数据将发送为空。"
+
+msgid "WordWrap:"
+msgstr "换行："
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr "将长文本拆分为更短的行，以便更容易阅读。适用于消息平台中的文本消息。"
+
+msgid "To Test:"
+msgstr "测试："
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "从 %s 粘贴一个 URL，然后提交表单。"
+
+msgid "Sending..."
+msgstr "发送中..."
+
+msgid "Send Test Data"
+msgstr "发送测试数据"
+
 msgid "GSheetConnector"
 msgstr "GSheetConnector"
 
@@ -1981,6 +2200,9 @@ msgstr "常规设置"
 
 msgid "Version Control"
 msgstr "版本控制"
+
+msgid "Webhooks"
+msgstr "Webhooks"
 
 msgid "You do not have permission to access this page."
 msgstr "您没有权限访问此页面。"
@@ -2249,6 +2471,149 @@ msgstr "主题目录"
 
 msgid "Debug Log"
 msgstr "调试日志"
+
+msgid "Webhooks Integrations"
+msgstr "Webhooks 集成"
+
+msgid "Select Form"
+msgstr "选择表单"
+
+msgid "Please select this field"
+msgstr "请选择此字段"
+
+msgid "Submit"
+msgstr "提交"
+
+msgid "Gravity Form"
+msgstr "Gravity 表单"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "No webhooks found."
+msgstr "未找到 Webhook。"
+
+msgid "URL not set"
+msgstr "URL 未设置"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "设置 Webhook URL 以启用此 Webhook。"
+
+msgid "Enable or disable this webhook"
+msgstr "启用或禁用此 Webhook"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "%d webhook"
+msgstr "%d 个 Webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "解锁多个 webhook feeds"
+
+msgid "Delete Webhook Feed"
+msgstr "删除 Webhook Feed"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "您确定要删除此 webhook Feed 吗？"
+
+msgid "Enter a valid public https:// URL."
+msgstr "请输入有效的公共 https:// URL."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "Webhook URL 返回 HTTP 状态 %d。"
+
+msgid "Entry Properties"
+msgstr "条目属性"
+
+msgid "Form ID"
+msgstr "表单 ID"
+
+msgid "Entry Meta"
+msgstr "条目元数据"
+
+msgid "Full Name"
+msgstr "全名"
+
+msgid "Full"
+msgstr "全名"
+
+msgid "Selected"
+msgstr "已选择"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "您没有权限管理 Webhook。"
+
+msgid "Please enter a Webhook name and select a gravity form."
+msgstr "请输入 Webhook 名称并选择一个 Gravity 表单。"
+
+msgid "The selected form does not exist."
+msgstr "所选表单不存在。"
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr "免费版本仅支持一个 webhook feed。升级到专业版可创建多个 webhook feeds。"
+
+msgid "Webhook feed saved successfully."
+msgstr "Webhook feed 保存成功。"
+
+msgid "Invalid webhook ID."
+msgstr "无效的 Webhook ID。"
+
+msgid "Gravity Forms is not available."
+msgstr "Gravity Forms 不可用。"
+
+msgid "Webhook feed not found."
+msgstr "未找到 Webhook 数据源。"
+
+msgid "The selected form could not be loaded."
+msgstr "无法加载所选表单。"
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "输入有效的公共 HTTPS URL。"
+
+msgid "Choose a supported webhook format."
+msgstr "选择一个支持的 Webhook 格式。"
+
+msgid "Invalid field mapping data."
+msgstr "无效的字段映射数据。"
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr "选择一个表单字段并为每个映射输入 Webhook 密钥。"
+
+msgid "Each webhook key must be unique."
+msgstr "每个 Webhook 密钥必须唯一。"
+
+msgid "Each form field can only be mapped once."
+msgstr "每个表单字段只能映射一次。"
+
+msgid "Add at least one form field mapping."
+msgstr "添加至少一个表单字段映射。"
+
+msgid "Could not save the webhook. Please try again."
+msgstr "无法保存 Webhook。请再试一次。"
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "打开启用 Webhook Feed 以发送测试数据。"
+
+msgid "Sample value for %s"
+msgstr "%s 的示例值"
+
+msgid "Test data sent successfully."
+msgstr "测试数据成功发送。"
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "在启用此 Webhook 之前，请设置 Webhook URL。"
+
+msgid "Could not update the webhook status. Please try again."
+msgstr "无法更新 Webhook 状态。请再试一次。"
 
 msgid "display"
 msgstr "显示"

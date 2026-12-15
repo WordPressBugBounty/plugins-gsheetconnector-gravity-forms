@@ -34,7 +34,8 @@ switch ($active_tab) {
             'general_settings' => esc_html__('General Settings', 'gsheetconnector-gravity-forms'),
             'role_settings' => esc_html__('Role Permissions', 'gsheetconnector-gravity-forms'),
             'beta_version' => esc_html__('Version Control', 'gsheetconnector-gravity-forms'),
-            // 'system_status' => esc_html__('System Status', 'gsheetconnector-gravity-forms'),
+            'webhook' => esc_html__('Webhooks', 'gsheetconnector-gravity-forms'),
+           
         );
 
         foreach ($sub_tabs as $sub => $label) {
@@ -53,6 +54,14 @@ switch ($active_tab) {
                 break;
             case 'beta_version':
                 include(GRAVITY_GOOGLESHEET_PATH . "includes/pages/gs-gravityform-beta-version.php");
+                break;
+            case 'webhook':
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only IDs used to choose the screen.
+                if (isset($_GET['webhook_id'], $_GET['form_id'])) {
+                    include(GRAVITY_GOOGLESHEET_PATH . "includes/pages/gs-gravityform-edit-webhook.php");
+                } else {
+                    include(GRAVITY_GOOGLESHEET_PATH . "includes/pages/gs-gravityform-webhook.php");
+                }
                 break;
         }
         echo '</div>';

@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GSheetConnector For Gravity Forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 16:10+0530\n"
-"PO-Revision-Date: 2026-11-27 17:21+0530\n"
+"POT-Creation-Date: 2026-12-14 18:00+0530\n"
+"PO-Revision-Date: 2026-12-14 19:59+0530\n"
 "Last-Translator: POForge <noreply@poforge.com>\n"
 "Language-Team: fr_FR <noreply@poforge.com>\n"
 "Language: fr_FR\n"
@@ -12,6 +12,69 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
+
+msgid "You do not have permission to export this feed."
+msgstr "Vous n'avez pas la permission d'exporter ce flux."
+
+msgid "Upload a GSheetConnector for Gravity Forms feed file to import."
+msgstr "Téléchargez un fichier feed GSheetConnector pour Gravity Forms à importer."
+
+msgid "You do not have permission to import feeds."
+msgstr "Vous n'avez pas la permission d'importer des flux."
+
+msgid ""
+"This feed was exported from a different form. Import it from the feed list of the "
+"form it was exported from."
+msgstr ""
+"Ce flux a été exporté depuis un autre formulaire. Importez-le depuis la liste des "
+"flux du formulaire dont il a été exporté."
+
+msgid "Feed imported."
+msgstr "Flux importé."
+
+msgid "Webhooks need a newer version of Gravity Forms."
+msgstr "Les webhooks nécessitent une version plus récente de Gravity Forms."
+
+msgid "Match each form field with the key your webhook expects."
+msgstr "Associez chaque champ de formulaire à la clé attendue par votre webhook."
+
+msgid "Send Gravity form data to external services with webhooks."
+msgstr ""
+"Envoyez les données des formulaires Gravity vers des services externes avec des "
+"webhooks."
+
+msgid "Webhook Feed deleted successfully."
+msgstr "Flux Webhook supprimé avec succès."
+
+msgid "Configure webhook feeds to send your Gravity Forms submissions"
+msgstr "Configurez les flux webhook pour envoyer vos soumissions Gravity Forms"
+
+msgid "+ Add Webhook Feed"
+msgstr "+ Ajouter un flux Webhook"
+
+msgid "- Close"
+msgstr "- Fermer"
+
+msgid ""
+"Create a webhook by entering a webhook name and selecting the Gravity Form you "
+"want to connect."
+msgstr ""
+"Créez un webhook en entrant un nom de webhook et en sélectionnant le formulaire "
+"Gravity que vous souhaitez connecter."
+
+msgid ""
+"The free version includes one webhook feed. Upgrade to Pro to connect more forms "
+"and send entries to multiple integrations services. "
+msgstr ""
+"La version gratuite inclut un flux webhook. Mettez à niveau vers Pro pour "
+"connecter plus de formulaires et envoyer des entrées à plusieurs services "
+"d'intégration."
+
+msgid "Webhook Feed name and URL are required."
+msgstr "Le nom et l'URL du flux Webhook sont requis."
+
+msgid "Webhook Feed updated successfully."
+msgstr "Flux Webhook mis à jour avec succès."
 
 msgid "Feed Name"
 msgstr "Nom du flux"
@@ -360,6 +423,48 @@ msgstr "Dix Minutes"
 
 msgid "Name"
 msgstr "Nom"
+
+msgid "Export Feed"
+msgstr "Exporter le flux"
+
+msgid "Feed not found."
+msgstr "Flux introuvable."
+
+msgid "Import Feed"
+msgstr "Importer le flux"
+
+msgid "Something went wrong. Please try again."
+msgstr "Une erreur s’est produite. Veuillez réessayer."
+
+msgid "Upload JSON File"
+msgstr "Télécharger le fichier JSON"
+
+msgid "Click to select your .json file"
+msgstr "Cliquez pour sélectionner votre fichier .json"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Import"
+msgstr "Importer"
+
+msgid "Invalid security token. Reload the page and try again."
+msgstr "Jeton de sécurité invalide. Rechargez la page et réessayez."
+
+msgid "The form could not be loaded. Reload the page and try again."
+msgstr "Le formulaire n'a pas pu être chargé. Rechargez la page et réessayez."
+
+msgid "The import file is invalid or could not be uploaded."
+msgstr "Le fichier d'importation est invalide ou n'a pas pu être téléchargé."
+
+msgid "This file does not contain a Google Sheets feed."
+msgstr "Ce fichier ne contient pas de flux Google Sheets."
+
+msgid "Imported Feed"
+msgstr "Flux importé"
+
+msgid "The feed could not be saved. Please try again."
+msgstr "Le flux n'a pas pu être enregistré. Veuillez réessayer."
 
 msgid "View Documentation"
 msgstr "Voir la documentation"
@@ -1033,9 +1138,6 @@ msgstr "Désactiver le plugin"
 
 msgid " Are you sure you want to deactivate this plugin?"
 msgstr "Êtes-vous sûr de vouloir désactiver ce plugin ?"
-
-msgid "Cancel"
-msgstr "Annuler"
 
 msgid ""
 "You`re using GSheetConnector for Gravity Forms. To unlock more features consider "
@@ -1882,6 +1984,135 @@ msgstr "Mapping personnalisé"
 msgid "Video Tutorials"
 msgstr "Tutoriels vidéo"
 
+msgid "The requested webhook could not be found."
+msgstr "Le webhook demandé n'a pas pu être trouvé."
+
+msgid "The form for this webhook could not be loaded."
+msgstr "Le formulaire pour ce webhook n'a pas pu être chargé."
+
+msgid "Form Field"
+msgstr "Champ de formulaire"
+
+msgid "Select a field"
+msgstr "Sélectionnez un champ"
+
+msgid "Webhook Key"
+msgstr "Clé de webhook"
+
+msgid "Back to List"
+msgstr "Retour à la liste"
+
+msgid "Edit Webhook Feed"
+msgstr "Modifier le flux webhook"
+
+msgid "Choose a form and set where its entries are sent."
+msgstr "Choisissez un formulaire et définissez où ses entrées sont envoyées."
+
+msgid "Documentation"
+msgstr "Documentation"
+
+msgid "Enter the webhook name and URL to enable this webhook."
+msgstr "Entrez le nom du webhook et l'URL pour activer ce webhook."
+
+msgid "Enable Webhook Feed"
+msgstr "Activer le flux webhook"
+
+msgid "Turn on to send form data to the webhook URL."
+msgstr "Activez pour envoyer les données du formulaire à l'URL du webhook."
+
+msgid "Webhook Name"
+msgstr "Nom du Webhook"
+
+msgid "Enter webhook name"
+msgstr "Entrez le nom du webhook"
+
+msgid "Please fill out this field"
+msgstr "Veuillez remplir ce champ"
+
+msgid "Webhook URL"
+msgstr "URL du Webhook"
+
+msgid "Method"
+msgstr "Méthode"
+
+msgid "Select Gravity Form"
+msgstr "Sélectionner un formulaire Gravity"
+
+msgid "Form Field Mapping"
+msgstr "Mappage des champs de formulaire"
+
+msgid "Maps to"
+msgstr "Mappe vers"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "JSON"
+msgstr "JSON"
+
+msgid "WordWrap"
+msgstr "WordWrap"
+
+msgid "Webhook Notes"
+msgstr "Notes du Webhook"
+
+msgid "Keep your webhook URL private."
+msgstr "Gardez votre URL de webhook privée."
+
+msgid "The webhook URL must start with https://"
+msgstr "L'URL du webhook doit commencer par https://"
+
+msgid "Select a form before mapping its fields."
+msgstr "Sélectionnez un formulaire avant de mapper ses champs."
+
+msgid "Each webhook key should be unique."
+msgstr "Chaque clé de webhook doit être unique."
+
+msgid "Repeater fields are sent as a list of rows, with field labels as keys."
+msgstr ""
+"Les champs répéteurs sont envoyés sous forme de liste de lignes, avec les "
+"étiquettes de champ comme clés."
+
+msgid ""
+"Turn on Enable Webhook, or entries will not be sent. Make sure the Webhook URL is "
+"not blank, otherwise you can not turn it on."
+msgstr ""
+"Activez le Webhook, sinon les entrées ne seront pas envoyées. Assurez-vous que "
+"l'URL du Webhook n'est pas vide, sinon vous ne pourrez pas l'activer."
+
+msgid "JSON:"
+msgstr "JSON :"
+
+msgid ""
+"Sends the entry as structured data in JSON format. Use it for automation tools and "
+"CRM platforms. Do not use WordWrap with these, because the data will be sent blank."
+msgstr ""
+"Envoie l'entrée sous forme de données structurées au format JSON. Utilisez-le pour "
+"des outils d'automatisation et des plateformes CRM. Ne pas utiliser WordWrap avec "
+"ceux-ci, car les données seront envoyées vides."
+
+msgid "WordWrap:"
+msgstr "WordWrap :"
+
+msgid ""
+"Breaks long text into shorter lines, so it is easier to read. Use it for text "
+"messages in messaging platforms."
+msgstr ""
+"Divise le texte long en lignes plus courtes, facilitant la lecture. Utilisez-le "
+"pour les messages texte dans les plateformes de messagerie."
+
+msgid "To Test:"
+msgstr "Pour tester :"
+
+msgid "Paste a URL from %s, then submit the form."
+msgstr "Collez une URL depuis %s, puis soumettez le formulaire."
+
+msgid "Sending..."
+msgstr "Envoi..."
+
+msgid "Send Test Data"
+msgstr "Envoyer des données de test"
+
 msgid "GSheetConnector"
 msgstr "GSheetConnector"
 
@@ -2156,6 +2387,9 @@ msgstr "Paramètres généraux"
 msgid "Version Control"
 msgstr "Contrôle de version"
 
+msgid "Webhooks"
+msgstr "Webhooks"
+
 msgid "You do not have permission to access this page."
 msgstr "Vous n'avez pas la permission d'accéder à cette page."
 
@@ -2426,6 +2660,152 @@ msgstr "Le répertoire des thèmes"
 
 msgid "Debug Log"
 msgstr "Journal de débogage"
+
+msgid "Webhooks Integrations"
+msgstr "Intégrations Webhooks"
+
+msgid "Select Form"
+msgstr "Sélectionner le formulaire"
+
+msgid "Please select this field"
+msgstr "Veuillez sélectionner ce champ"
+
+msgid "Submit"
+msgstr "Soumettre"
+
+msgid "Gravity Form"
+msgstr "Gravity Form"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "No webhooks found."
+msgstr "Aucun webhook trouvé."
+
+msgid "URL not set"
+msgstr "URL non définie"
+
+msgid "Set the webhook URL to enable this webhook."
+msgstr "Définissez l'URL du webhook pour activer ce webhook."
+
+msgid "Enable or disable this webhook"
+msgstr "Activer ou désactiver ce webhook"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "%d webhook"
+msgstr "%d webhook"
+
+msgid "Unlock multiple webhook feeds"
+msgstr "Déverrouiller plusieurs flux webhook"
+
+msgid "Delete Webhook Feed"
+msgstr "Supprimer le flux webhook"
+
+msgid "Are you sure you want to delete this webhook Feed?"
+msgstr "Êtes-vous sûr de vouloir supprimer ce flux webhook ?"
+
+msgid "Enter a valid public https:// URL."
+msgstr "Entrez une URL https:// publique valide."
+
+msgid "The webhook URL returned HTTP status %d."
+msgstr "L'URL du webhook a renvoyé le statut HTTP %d."
+
+msgid "Entry Properties"
+msgstr "Propriétés de l'entrée"
+
+msgid "Form ID"
+msgstr "ID du formulaire"
+
+msgid "Entry Meta"
+msgstr "Métadonnées de l'entrée"
+
+msgid "Full Name"
+msgstr "Nom complet"
+
+msgid "Full"
+msgstr "Complet"
+
+msgid "Selected"
+msgstr "Sélectionné"
+
+msgid "You do not have permission to manage webhooks."
+msgstr "Vous n'avez pas la permission de gérer les webhooks."
+
+msgid "Please enter a Webhook name and select a gravity form."
+msgstr "Veuillez entrer un nom de webhook et sélectionner un formulaire Gravity."
+
+msgid "The selected form does not exist."
+msgstr "Le formulaire sélectionné n'existe pas."
+
+msgid ""
+"The free version supports only one webhook feed. Upgrade to the Pro version to "
+"create multiple webhook feeds."
+msgstr ""
+"La version gratuite ne prend en charge qu'un seul flux webhook. Passez à la "
+"version Pro pour créer plusieurs flux webhook."
+
+msgid "Webhook feed saved successfully."
+msgstr "Flux webhook enregistré avec succès."
+
+msgid "Invalid webhook ID."
+msgstr "ID de webhook invalide."
+
+msgid "Gravity Forms is not available."
+msgstr "Gravity Forms n'est pas disponible."
+
+msgid "Webhook feed not found."
+msgstr "Flux de webhook non trouvé."
+
+msgid "The selected form could not be loaded."
+msgstr "Le formulaire sélectionné n'a pas pu être chargé."
+
+msgid "Enter a valid public HTTPS URL."
+msgstr "Entrez une URL HTTPS publique valide."
+
+msgid "Choose a supported webhook format."
+msgstr "Choisissez un format de webhook pris en charge."
+
+msgid "Invalid field mapping data."
+msgstr "Données de mappage de champ invalides."
+
+msgid "Choose a form field and enter a webhook key for each mapping."
+msgstr ""
+"Choisissez un champ de formulaire et entrez une clé de webhook pour chaque mappage."
+
+msgid "Each webhook key must be unique."
+msgstr "Chaque clé de webhook doit être unique."
+
+msgid "Each form field can only be mapped once."
+msgstr "Chaque champ de formulaire ne peut être mappé qu'une seule fois."
+
+msgid "Add at least one form field mapping."
+msgstr "Ajoutez au moins un mappage de champ de formulaire."
+
+msgid "Could not save the webhook. Please try again."
+msgstr "Impossible d'enregistrer le webhook. Veuillez réessayer."
+
+msgid "Turn on Enable Webhook Feed to send test data."
+msgstr "Activez l'option Activer le flux webhook pour envoyer des données de test."
+
+msgid "Sample value for %s"
+msgstr "Valeur d'exemple pour %s"
+
+msgid "Test data sent successfully."
+msgstr "Données de test envoyées avec succès."
+
+msgid "Set the webhook URL before enabling this webhook."
+msgstr "Définissez l'URL du webhook avant d'activer ce webhook."
+
+msgid "Could not update the webhook status. Please try again."
+msgstr "Impossible de mettre à jour le statut du webhook. Veuillez réessayer."
 
 msgid "display"
 msgstr "afficher"
